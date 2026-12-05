@@ -45,7 +45,7 @@ export function SongPhase({ puzzle, catalog, player, slots, onSpend, onDone }: P
     const answer = `${puzzle.song}, de ${puzzle.band}`
     onDone(
       line,
-      guessed ? { stamp: `¡Bien! +${line.points}`, detail: answer } : { stamp: 'No salió +0', detail: `Era ${answer}` },
+      guessed ? { stamp: `¡Bien! +${line.points}`, detail: answer } : { stamp: 'No salió', detail: `Era ${answer}` },
     )
   }
 

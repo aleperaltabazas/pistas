@@ -19,7 +19,7 @@
     "number": 2,
     "id": "de-musica-ligera-sodastereo",
     "source": { "type": "itunes", "itunesId": 321882958 },
-    "clips": [{ "start": 22, "end": 23 }, { "start": 22, "end": 25 }, { "start": 22, "end": 28 }, { "start": 15, "end": 30 }],
+    "clips": [{ "start": 21.8, "end": 23.8 }, { "start": 0.82, "end": 1.45 }, { "start": 16.3, "end": 18.7 }, { "start": 0.85, "end": 5 }],
     "band": "Soda Stereo",
     "song": "De Música Ligera",
     "hints": ["Posiblemente la canción más popular del rock argentino", "«gracias totales»", "No es pesada"],

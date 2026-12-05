@@ -255,6 +255,8 @@ test('al cambiar de pantalla la anterior sale antes de que entre la siguiente', 
   await click('Continuar')
   await screen.findByRole('heading', { name: '¿En qué disco salió?' })
   expect(screenEl().classList.contains('fx-right')).toBe(true)
+  expect(screen.getByText('1 de 5 · Persiana Americana')).toBeTruthy()
+  expect(screen.queryByText(/Fase 2/)).toBeNull()
 })
 
 const score = () => screen.getByTestId('score').textContent
@@ -279,7 +281,7 @@ test('recargar apenas se responde conserva la respuesta, y se puede seguir', asy
   await giveUp()
   // sin esperar a que termine la transición
   reload()
-  expect(await screen.findByText('No salió +0')).toBeTruthy()
+  expect(await screen.findByText('No salió')).toBeTruthy()
   await click('Continuar')
   await screen.findByRole('heading', { name: '¿En qué disco salió?' })
   reload()
@@ -415,7 +417,7 @@ describe('oportunidades de la canción', () => {
     for (let i = 0; i < 3; i++) await wrong()
     for (const name of ['Revelar pista', 'Pedir clip']) expect(screen.queryByRole('button', { name })).toBeNull()
     await wrong()
-    expect(await screen.findByText('No salió +0')).toBeTruthy()
+    expect(await screen.findByText('No salió')).toBeTruthy()
   })
 
   test('antes del último intento no se ofrece rendirse', async () => {
@@ -474,7 +476,7 @@ describe('puntaje', () => {
     served = { ...puzzle, puzzles: [{ type: 'year', answer: 1986 }] }
     render(<App />)
     await giveUp()
-    await screen.findByText('No salió +0')
+    await screen.findByText('No salió')
     expect(score()).toBe('Puntaje: 0')
     expect(change()).toBe('−14')
     await click('Continuar')

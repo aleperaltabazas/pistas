@@ -65,7 +65,7 @@ export function Game(game: Loaded) {
         className={`screen fx-${effectFor({ type: screen })}${leaving ? ' leaving' : ''}`}
         inert={leaving}
       >
-        {step > 0 && challenge && <p className="soft">Fase 2 · {step} de {puzzle.puzzles.length} · {puzzle.song}</p>}
+        {step > 0 && challenge && <p className="soft">{`${step} de ${puzzle.puzzles.length} · ${puzzle.song}`}</p>}
         {view()}
       </div>
     </main>
