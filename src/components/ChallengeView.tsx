@@ -1,6 +1,6 @@
 import { isOtherSong, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import type { Loaded } from '../lib/load'
-import type { Feedback } from './Answer'
+import type { Feedback } from '../lib/progress'
 import { Arrange } from './Arrange'
 import { DiscPicker } from './DiscPicker'
 import { Question } from './Question'

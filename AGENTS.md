@@ -73,7 +73,10 @@ Se juega el último de la lista, o uno puntual con `?n=<number>`. Ordenar los de
 - Rutas relativas (`base: './'`): usar `import.meta.env.BASE_URL` para archivos de `public/`.
 - La configuración del repositorio remoto y de GitHub la maneja el dueño del proyecto; trabajar solo en local salvo pedido explícito.
 
+## Progreso
+
+Se guarda por puzzle en `localStorage` (`src/lib/progress.ts`): intentos gastados, puntos y pantalla actual. Se descarta si cambian la fuente o los desafíos de ese puzzle. En desarrollo, `?reset` vuelve a empezar (por ejemplo `?n=2&reset`). Los órdenes aleatorios y lo escrito sin enviar no se guardan.
+
 ## Pendiente conocido
 
-- El progreso no se guarda: recargar permite reintentar.
 - Sin probar en Safari, Firefox ni celulares.

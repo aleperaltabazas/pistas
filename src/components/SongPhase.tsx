@@ -2,14 +2,21 @@ import { useMemo, useState } from 'react'
 import { bandOptions, bandsPlaying, songOptions, type Catalog } from '../lib/catalog'
 import { isSame, scoreSong, SONG_POINTS, type Line, type Puzzle } from '../lib/game'
 import type { Player } from '../lib/load'
-import type { Feedback } from './Answer'
+import type { Feedback } from '../lib/progress'
 import { Combobox } from './Combobox'
 import { Turntable } from './Turntable'
 
-type Props = { puzzle: Puzzle; catalog: Catalog; player: Player; onDone: (line: Line, feedback: Feedback) => void }
+type Props = {
+  puzzle: Puzzle
+  catalog: Catalog
+  player: Player
+  /** Intentos ya gastados */
+  attempt: number
+  onMiss: () => void
+  onDone: (line: Line, feedback: Feedback) => void
+}
 
-export function SongPhase({ puzzle, catalog, player, onDone }: Props) {
-  const [attempt, setAttempt] = useState(0)
+export function SongPhase({ puzzle, catalog, player, attempt, onMiss, onDone }: Props) {
   const total = SONG_POINTS.length
   const [song, setSong] = useState('')
   // auto: la completó el juego a partir de la canción, no la eligió la persona
@@ -41,7 +48,7 @@ export function SongPhase({ puzzle, catalog, player, onDone }: Props) {
     setBand({ name: '', auto: false })
     setSong('')
     if (attempt === total - 1) finish(null)
-    else setAttempt(attempt + 1)
+    else onMiss()
   }
 
   return (

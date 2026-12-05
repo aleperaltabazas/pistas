@@ -71,6 +71,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   cleanup()
+  localStorage.clear()
   vi.unstubAllGlobals()
   start.mockClear()
   stop.mockClear()
@@ -251,4 +252,43 @@ test('al cambiar de pantalla la anterior sale antes de que entre la siguiente', 
   await click('Continuar')
   await screen.findByRole('heading', { name: '¿En qué disco salió?' })
   expect(screenEl().classList.contains('fx-right')).toBe(true)
+})
+
+const reload = () => {
+  cleanup()
+  render(<App />)
+}
+
+test('recargar no devuelve los intentos gastados', async () => {
+  render(<App />)
+  await click('Pasar')
+  await click('Pasar')
+  reload()
+  expect(await screen.findByText('Es de rock')).toBeTruthy()
+  expect(screen.getByLabelText('Intento 3 de 4')).toBeTruthy()
+})
+
+test('recargar apenas se responde conserva la respuesta, y se puede seguir', async () => {
+  render(<App />)
+  for (let i = 0; i < 4; i++) await click('Pasar')
+  // sin esperar a que termine la transición
+  reload()
+  expect(await screen.findByText('No salió +0')).toBeTruthy()
+  await click('Continuar')
+  await screen.findByRole('heading', { name: '¿En qué disco salió?' })
+  reload()
+  expect(await screen.findByRole('heading', { name: '¿En qué disco salió?' })).toBeTruthy()
+})
+
+test('un puzzle terminado se abre en el resultado', async () => {
+  served = { ...puzzle, puzzles: [{ type: 'year', answer: 1986 }] }
+  render(<App />)
+  for (let i = 0; i < 4; i++) await click('Pasar')
+  await click('Continuar')
+  await screen.findByLabelText('Año')
+  await click('Responder')
+  await click('Continuar')
+  const result = (await screen.findByTestId('share')).textContent
+  reload()
+  expect((await screen.findByTestId('share')).textContent).toBe(result)
 })

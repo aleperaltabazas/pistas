@@ -1,6 +1,7 @@
 import type { Catalog } from './catalog'
 import { resolveClip, type Puzzle } from './game'
 import { get } from './http'
+import { clearProgress } from './progress'
 import { resolveSource, type Album, type ResolvedSource } from './source'
 
 export type Player = { play: (onEnded: () => void) => void; pause: () => void }
@@ -46,6 +47,8 @@ async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
 export async function loadGame(number: number): Promise<Loaded> {
   const puzzles: Puzzle[] = await (await get(`${import.meta.env.BASE_URL}puzzles.json`)).json()
   const puzzle = puzzles.find((p) => p.number === number) ?? puzzles[puzzles.length - 1]
+  // solo en desarrollo: ?reset vuelve a empezar, para probar puzzles
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('reset')) clearProgress(puzzle)
   const source = await resolveSource(puzzle.source)
   const player = await loadPlayer(source.audioUrl, puzzle)
   // Sin la lista del disco el juego sigue; solo se saltea ese desafío

@@ -1,7 +1,6 @@
+import type { Feedback } from '../lib/progress'
 import type { Album } from '../lib/source'
 import { Sleeve } from './Sleeve'
-
-export type Feedback = { stamp: string; detail: string }
 
 type Props = Feedback & { album: Album | null; onContinue: () => void }
 

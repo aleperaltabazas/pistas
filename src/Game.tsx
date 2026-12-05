@@ -1,18 +1,18 @@
 import { useState } from 'react'
-import { Answer, type Feedback } from './components/Answer'
+import { Answer } from './components/Answer'
 import { ChallengeView } from './components/ChallengeView'
 import { Result } from './components/Result'
 import { SongPhase } from './components/SongPhase'
 import type { Line } from './lib/game'
 import type { Loaded } from './lib/load'
+import { loadProgress, saveProgress, type Feedback, type Progress } from './lib/progress'
 import { effectFor, type ScreenType } from './lib/transitions'
 import { useTransition } from './components/useTransition'
 
 export function Game(game: Loaded) {
   const { puzzle, player, album } = game
-  const [step, setStep] = useState(0) // 0: canción; 1..n: desafíos
-  const [lines, setLines] = useState<Line[]>([])
-  const [feedback, setFeedback] = useState<Feedback | null>(null)
+  const [progress, setProgress] = useState(() => loadProgress(puzzle))
+  const { step, attempt, lines, feedback } = progress
   const challenge = puzzle.puzzles[step - 1]
   const { leaving, leaveThen } = useTransition()
   const screen: ScreenType = feedback ? 'answer' : step === 0 ? 'song' : (challenge?.type ?? 'result')
@@ -20,23 +20,31 @@ export function Game(game: Loaded) {
   const pending = puzzle.puzzles.slice(feedback ? step : Math.max(step - 1, 0))
   const revealAlbum = !pending.some((c) => c.type === 'disc')
 
-  function done(line: Line | null, next: Feedback) {
-    leaveThen(() => {
-      if (line) setLines((current) => [...current, line])
-      setFeedback(next)
-    })
+  // se guarda en el momento, antes de la transición: recargar no permite responder de nuevo
+  function advance(next: Progress) {
+    saveProgress(puzzle, next)
+    leaveThen(() => setProgress(next))
   }
 
-  function next() {
-    leaveThen(() => {
-      setFeedback(null)
-      setStep((current) => current + 1)
-    })
+  function done(line: Line | null, answer: Feedback) {
+    // un segundo click durante la salida no debe contar
+    if (!leaving) advance({ ...progress, lines: line ? [...lines, line] : lines, feedback: answer })
+  }
+
+  const next = () => {
+    if (!leaving) advance({ ...progress, step: step + 1, feedback: null })
+  }
+
+  // un intento errado no cambia de pantalla
+  function miss() {
+    const missed = { ...progress, attempt: attempt + 1 }
+    saveProgress(puzzle, missed)
+    setProgress(missed)
   }
 
   function view() {
     if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} onContinue={next} />
-    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} onDone={done} />
+    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} attempt={attempt} onMiss={miss} onDone={done} />
     if (!challenge) return <Result number={puzzle.number} lines={lines} album={album} caption={`${puzzle.song} · ${puzzle.band}`} />
     return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
   }
