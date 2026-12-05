@@ -7,7 +7,7 @@ const puzzle: Puzzle = {
   number: 1, id: 'a', source: { type: 'itunes', itunesId: 1 }, band: 'B', song: 'S', hints: ['1', '2', '3'],
   puzzles: [{ type: 'year', answer: 1986 }],
 }
-const advanced = { ...FRESH, step: 1, attempt: 2 }
+const advanced = { ...FRESH, step: 1, slots: [{ type: 'miss' as const, guess: 'Signos' }, { type: 'audio' as const }] }
 
 afterEach(() => {
   localStorage.clear()
@@ -30,6 +30,7 @@ describe('progreso', () => {
     saveProgress(puzzle, advanced)
     expect(loadProgress({ ...puzzle, puzzles: [{ type: 'year', answer: 1990 }] })).toEqual(FRESH)
     expect(loadProgress({ ...puzzle, source: { type: 'itunes', itunesId: 2 } })).toEqual(FRESH)
+    expect(loadProgress({ ...puzzle, clips: [{ start: 0, end: 2 }] })).toEqual(FRESH)
   })
   test('corregir un hint no borra el progreso', () => {
     saveProgress(puzzle, advanced)

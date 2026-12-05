@@ -1,23 +1,30 @@
 import { useMemo, useState } from 'react'
 import { bandOptions, bandsPlaying, songOptions, type Catalog } from '../lib/catalog'
-import { isSame, scoreSong, SONG_POINTS, type Line, type Puzzle } from '../lib/game'
+import { isSame, SLOT_COUNT, SLOT_EMOJI, songLine, songValue, type Line, type Puzzle, type Slot } from '../lib/game'
 import type { Player } from '../lib/load'
 import type { Feedback } from '../lib/progress'
 import { Combobox } from './Combobox'
+import { HintRow } from './HintRow'
 import { Turntable } from './Turntable'
+import { useClips } from './useClips'
 
 type Props = {
   puzzle: Puzzle
   catalog: Catalog
   player: Player
-  /** Intentos ya gastados */
-  attempt: number
-  onMiss: () => void
+  /** Oportunidades ya gastadas */
+  slots: Slot[]
+  onSpend: (slot: Slot) => void
   onDone: (line: Line, feedback: Feedback) => void
 }
 
-export function SongPhase({ puzzle, catalog, player, attempt, onMiss, onDone }: Props) {
-  const total = SONG_POINTS.length
+export function SongPhase({ puzzle, catalog, player, slots, onSpend, onDone }: Props) {
+  const unlocked = Math.min(1 + slots.filter((slot) => slot.type === 'audio').length, player.clips)
+  const audio = useClips(player)
+  const full = slots.length >= SLOT_COUNT
+  const [missed, setMissed] = useState(false)
+  const left = SLOT_COUNT + 1 - slots.length
+  const value = songValue(slots)
   const [song, setSong] = useState('')
   // auto: la completó el juego a partir de la canción, no la eligió la persona
   const [band, setBand] = useState({ name: '', auto: false })
@@ -34,44 +41,64 @@ export function SongPhase({ puzzle, catalog, player, attempt, onMiss, onDone }: 
     setBand(playing.length === 1 ? { name: playing[0], auto: true } : { name: '', auto: false })
   }
 
-  function finish(guessed: number | null) {
-    const points = scoreSong(guessed)
-    const mark = `${guessed === null ? 'X' : guessed + 1}/${total}`
+  function finish(guessed: boolean) {
+    const line = songLine(slots, guessed)
     const answer = `${puzzle.song}, de ${puzzle.band}`
     onDone(
-      { emoji: '🎵', mark, points, max: SONG_POINTS[0] },
-      guessed === null ? { stamp: 'No salió +0', detail: `Era ${answer}` } : { stamp: `¡Bien! +${points}`, detail: answer },
+      line,
+      guessed ? { stamp: `¡Bien! +${line.points}`, detail: answer } : { stamp: 'No salió +0', detail: `Era ${answer}` },
     )
   }
 
+  // arriesgar y errar gasta una oportunidad sin revelar nada; en la última, se acabó
   function miss() {
+    const guess = `${song} · ${band.name}`
+    // enviando con Enter el foco queda en un campo y su lista taparía el aviso
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur()
     setBand({ name: '', auto: false })
     setSong('')
-    if (attempt === total - 1) finish(null)
-    else onMiss()
+    if (full) return finish(false)
+    setMissed(true)
+    onSpend({ type: 'miss', guess })
+  }
+
+  // pedir una pista conserva lo que se estaba escribiendo
+  function ask(type: 'text' | 'audio') {
+    setMissed(false)
+    onSpend({ type })
+    if (type === 'audio') audio.play(unlocked)
   }
 
   return (
     <>
-      <Turntable player={player} />
-      <div className="tries" aria-label={`Intento ${attempt + 1} de ${total}`}>
-        {SONG_POINTS.map((points, i) => (
-          <span key={points} className={i < attempt ? 'missed' : i === attempt ? 'current' : ''}>
-            {i < attempt ? '✕' : i === attempt ? `${points} pts` : points}
+      <Turntable spinning={audio.playing !== null} playing={audio.playing === 0} onToggle={() => audio.toggle(0)} />
+      <div className="tries" aria-label={`Intento ${slots.length + 1} de ${SLOT_COUNT + 1}, vale ${value} puntos`}>
+        <strong>Vale {value}</strong>
+        {Array.from({ length: SLOT_COUNT }, (_, i) => (
+          <span key={i} className={slots[i] ? 'used' : i === slots.length ? 'current' : ''}>
+            {slots[i] ? SLOT_EMOJI[slots[i].type] : i + 1}
           </span>
         ))}
       </div>
-      {puzzle.hints.map((hint, i) =>
-        i < attempt ? (
-          <div key={hint} className="hint">{hint}</div>
-        ) : (
-          <div key={hint} className="hint locked">Pista {i + 1} bloqueada</div>
-        ),
+      {puzzle.hints.map((hint, i) => {
+        // cada oportunidad ocupa el lugar de la pista que le toca en orden: si no se pidió texto, esa pista se pierde
+        const clip = slots.slice(0, i + 1).filter((slot) => slot.type === 'audio').length
+        return (
+          <HintRow key={i} number={i + 1} hint={hint} slot={slots[i]} next={i === slots.length}
+            clip={{ number: clip + 1, playing: audio.playing === clip, onToggle: () => audio.toggle(clip) }}
+            canAskClip={unlocked < player.clips} onAsk={ask} />
+        )
+      })}
+      {missed && (
+        // la clave reinicia la sacudida en cada error
+        <p key={slots.length} role="status" className="miss">
+          No es. {left === 1 ? 'Te queda 1 intento.' : `Te quedan ${left} intentos.`}
+        </p>
       )}
       <form
         onSubmit={(event) => {
           event.preventDefault()
-          if (isSame(band.name, puzzle.band) && isSame(song, puzzle.song)) finish(attempt)
+          if (isSame(band.name, puzzle.band) && isSame(song, puzzle.song)) finish(true)
           else miss()
         }}
       >
@@ -79,9 +106,9 @@ export function SongPhase({ puzzle, catalog, player, attempt, onMiss, onDone }: 
           <Combobox label="Canción" options={songs} value={song} onChange={chooseSong} />
           <Combobox label="Banda" options={bands} value={band.name} onChange={(name) => setBand({ name, auto: false })} />
         </div>
-        <div className="row">
+        <div className="actions">
           <button className="primary">Responder</button>
-          <button type="button" onClick={miss}>Pasar</button>
+          {full && <button type="button" onClick={() => finish(false)}>Rendirse</button>}
         </div>
       </form>
     </>

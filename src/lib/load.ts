@@ -1,11 +1,16 @@
 import type { Catalog } from './catalog'
-import { resolveClip, type Puzzle } from './game'
+import { resolveClips, type Puzzle } from './game'
 import { get } from './http'
 import { clearProgress } from './progress'
 import { dateKey, pickPuzzle, type Schedule } from './schedule'
 import { resolveSource, type Album, type ResolvedSource } from './source'
 
-export type Player = { play: (onEnded: () => void) => void; pause: () => void }
+export type Player = {
+  /** Cuántos clips tiene el puzzle */
+  clips: number
+  play: (clip: number, onEnded: () => void) => void
+  pause: () => void
+}
 export type Loaded = {
   puzzle: Puzzle
   catalog: Catalog
@@ -18,7 +23,7 @@ export type Loaded = {
 async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
   const context = new AudioContext()
   const buffer = await context.decodeAudioData(await (await get(url)).arrayBuffer())
-  const { start, end } = resolveClip(puzzle.clip, buffer.duration)
+  const clips = resolveClips(puzzle.clips, buffer.duration)
   let source: AudioBufferSourceNode | undefined
 
   function pause() {
@@ -29,7 +34,8 @@ async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
   }
 
   // Siempre arranca desde el inicio del recorte, también después de pausar
-  function play(onEnded: () => void) {
+  function play(clip: number, onEnded: () => void) {
+    const { start, end } = clips[clip]
     pause()
     void context.resume()
     source = context.createBufferSource()
@@ -42,7 +48,7 @@ async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
     source.start(0, start, end - start)
   }
 
-  return { play, pause }
+  return { clips: clips.length, play, pause }
 }
 
 export class NoPuzzle extends Error {}

@@ -41,7 +41,6 @@ input { width: 100%; font-weight: 400; }
 .primary { background: var(--accent); color: var(--on); box-shadow: 3px 3px 0 var(--ink); }
 .foot { margin-top: auto; }
 .fields, .actions { display: grid; gap: 8px; }
-.row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
 
 /* listas desplegables: abren hacia arriba porque los campos están al pie */
 .combobox { position: relative; }
@@ -65,12 +64,29 @@ input { width: 100%; font-weight: 400; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .play { padding: 12px 30px; }
 
-.tries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.tries span { text-align: center; padding: 5px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 6px; }
-.tries .missed { background: var(--ink); color: var(--on); }
+.tries { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 6px; }
+.tries span, .tries strong { text-align: center; padding: 5px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 6px; }
+.tries strong { font: 15px var(--display); border-color: transparent; text-align: left; }
+.tries .used { background: var(--ink); color: var(--on); }
 .tries .current { background: var(--accent); color: var(--on); }
+.miss { text-align: center; font-weight: 700; color: var(--accent); animation: sacudir 300ms; }
+@keyframes sacudir { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+small { font-size: 12px; opacity: .65; }
 .hint { padding: 9px 12px; font-size: 14px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
+.hint { min-height: 48px; display: flex; align-items: center; gap: 8px; }
 .locked { opacity: .45; border-style: dashed; }
+.hint.wrong { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+/* la cajita y, afuera, sus dos acciones */
+.hint-row { display: flex; gap: 8px; }
+.hint-row .hint { flex: 1; font-weight: 700; }
+.hint-row button { width: 52px; flex: none; padding: 0; font-size: 20px; box-shadow: 3px 3px 0 var(--ink); }
+.hint-row button { position: relative; }
+.hint-row button::after { content: attr(data-tip); position: absolute; z-index: 4; right: 0; bottom: calc(100% + 8px); padding: 6px 10px; border-radius: 6px; background: var(--ink); color: var(--on); font: 500 12px var(--body); white-space: nowrap; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity 120ms, transform 120ms; }
+/* solo con mouse o teclado: en pantallas táctiles el hover queda pegado después de tocar */
+@media (hover: hover) { .hint-row button:hover::after { opacity: 1; transform: none; } }
+.hint-row button:focus-visible::after { opacity: 1; transform: none; }
+.hint.extra { width: 100%; text-align: left; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
+.hint.extra span { margin-left: auto; }
 
 /* tapas */
 img { display: block; aspect-ratio: 1; border-radius: 3px; background: #d9ccb4; -webkit-user-drag: none; }
@@ -116,4 +132,4 @@ ol button { width: 100%; display: flex; align-items: center; gap: 10px; text-ali
 .score small { font-size: 26px; color: var(--soft); }
 pre { margin: 0; font: 17px/1.55 var(--body); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 18px; }
 
-@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .order.sorting li, .tracks.sorting button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .order.sorting li, .tracks.sorting button { transition: none; } }

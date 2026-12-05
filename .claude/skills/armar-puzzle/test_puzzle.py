@@ -11,7 +11,7 @@ TRACK = {"wrapperType": "track", "trackId": 7, "artistId": 1, "artistName": "La 
 
 
 def build(track=TRACK, catalog=CATALOG, existing=(), seed=0, **kw):
-    args = {"start": 2.0, "end": 7.0, "hints": ["a", "b", "c"], **kw}
+    args = {"clips": [(2.0, 3.0), (2.0, 7.0), (0.0, 10.5), (12.0, 30.0)], "hints": ["a", "b", "c"], **kw}
     return puzzle.build(track, catalog, list(existing), rng=random.Random(seed), fetch_albums=lambda _: [], **args)
 
 
@@ -21,7 +21,7 @@ class Build(unittest.TestCase):
         self.assertEqual(p["number"], 5)
         self.assertEqual((p["band"], p["song"], p["id"]), ("La Banda", "Tema", "tema-labanda"))
         self.assertEqual(p["source"], {"type": "itunes", "itunesId": 7})
-        self.assertEqual(p["clip"], {"start": 2, "end": 7})
+        self.assertEqual(p["clips"], [{"start": 2, "end": 3}, {"start": 2, "end": 7}, {"start": 0, "end": 10.5}, {"start": 12, "end": 30}])
 
     def test_tres_desafios_distintos_con_disco_primero(self):
         vistos = set()
@@ -60,7 +60,8 @@ class Build(unittest.TestCase):
         self.assertTrue(any("año" in a.lower() for a in avisos))
 
     def test_rechaza_clip_imposible_hints_y_repetidos(self):
-        for kw in ({"start": 5, "end": 5}, {"start": 0, "end": 31}, {"hints": ["a"]}):
+        ok = [(0, 1)] * 3
+        for kw in ({"clips": ok + [(5, 5)]}, {"clips": ok + [(0, 31)]}, {"clips": ok}, {"hints": ["a"]}):
             with self.assertRaises(ValueError):
                 build(**kw)
         with self.assertRaises(ValueError):

@@ -2,7 +2,8 @@
 """Busca canciones en iTunes y agrega puzzles a public/puzzles.json.
 
   python3 puzzle.py search "soda stereo persiana americana"
-  python3 puzzle.py add TRACK_ID --start 0 --end 5 --hint "..." --hint "..." --hint "..." [--dry-run]
+  python3 puzzle.py add TRACK_ID --clip 22-23 --clip 22-25 --clip 22-28 --clip 15-30 \
+      --hint "..." --hint "..." --hint "..." [--date AAAA-MM-DD] [--dry-run]
 """
 import argparse, json, random, re, sys, unicodedata, urllib.parse, urllib.request
 from datetime import date, timedelta
@@ -13,6 +14,7 @@ PUZZLES = ROOT / "public" / "puzzles.json"
 CATALOG = ROOT / "public" / "catalog.json"
 SCHEDULE = ROOT / "public" / "schedule.json"
 PREVIEW_SECONDS = 30
+CLIPS = 4  # el inicial y los tres que se pueden pedir
 NOT_STUDIO = re.compile(r"en vivo|\blive\b|unplugged|grandes [eé]xitos|\bhits\b|antolog|colecci|esencial|cumbres|remix|- single|- ep", re.I)
 
 
@@ -44,10 +46,13 @@ def itunes_albums(artist_id):
             and not NOT_STUDIO.search(r["collectionName"])]
 
 
-def build(track, catalog, existing, start, end, hints, rng=random, fetch_albums=itunes_albums, year=None):
+def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itunes_albums, year=None):
     """Devuelve (puzzle, avisos). Lanza ValueError si los datos no sirven."""
-    if not 0 <= start < end <= PREVIEW_SECONDS:
-        raise ValueError(f"clip inválido: {start}-{end}; el preview dura {PREVIEW_SECONDS} s")
+    if len(clips) != CLIPS:
+        raise ValueError(f"hacen falta exactamente {CLIPS} clips")
+    for start, end in clips:
+        if not 0 <= start < end <= PREVIEW_SECONDS:
+            raise ValueError(f"clip inválido: {start}-{end}; el preview dura {PREVIEW_SECONDS} s")
     if len(hints) != 3:
         raise ValueError("hacen falta exactamente 3 hints")
     if not track.get("previewUrl"):
@@ -106,7 +111,7 @@ def build(track, catalog, existing, start, end, hints, rng=random, fetch_albums=
         "number": number,
         "id": f"{kebab(song)}-{kebab(band).replace('-', '')}",
         "source": {"type": "itunes", "itunesId": track["trackId"]},
-        "clip": {"start": whole(start), "end": whole(end)},
+        "clips": [{"start": whole(start), "end": whole(end)} for start, end in clips],
         "band": band,
         "song": song,
         "hints": hints,
@@ -118,7 +123,9 @@ def render(puzzle):
     """Mismo estilo que el archivo escrito a mano: un campo por línea y un desafío por línea."""
     line = lambda v: json.dumps(v, ensure_ascii=False)
     spaced = lambda v: re.sub(r"^\{(.*)\}$", r"{ \1 }", line(v))
-    fields = [f'    "{k}": {spaced(v) if isinstance(v, dict) else line(v)}' for k, v in puzzle.items() if k != "puzzles"]
+    inline = lambda v: spaced(v) if isinstance(v, dict) else "[" + ", ".join(map(spaced, v)) + "]" if k_is_clips(v) else line(v)
+    k_is_clips = lambda v: isinstance(v, list) and bool(v) and isinstance(v[0], dict)
+    fields = [f'    "{k}": {inline(v)}' for k, v in puzzle.items() if k != "puzzles"]
     challenges = ",\n".join(f"      {spaced(c)}" for c in puzzle["puzzles"])
     fields.append(f'    "puzzles": [\n{challenges}\n    ]')
     return "  {\n" + ",\n".join(fields) + "\n  }"
@@ -151,6 +158,14 @@ def schedule(path, day, puzzle_id):
     path.write_text(json.dumps(dict(sorted(plan.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def clip_range(text):
+    try:
+        start, end = (float(part) for part in text.split("-"))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"clip mal escrito: {text} (usar inicio-fin, por ejemplo 22-23.5)")
+    return start, end
+
+
 def search(query):
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     studio = {a["itunesId"]: a["year"] for artist in catalog for a in artist["albums"]}
@@ -170,8 +185,7 @@ def main():
     sub.add_parser("search").add_argument("query")
     add = sub.add_parser("add")
     add.add_argument("track_id", type=int)
-    add.add_argument("--start", type=float, required=True)
-    add.add_argument("--end", type=float, required=True)
+    add.add_argument("--clip", type=clip_range, action="append", default=[], dest="clips", help="inicio-fin; repetir 4 veces")
     add.add_argument("--hint", action="append", default=[], dest="hints")
     add.add_argument("--year", type=int, help="año original del disco, si iTunes da el de una reedición")
     add.add_argument("--date", help="día en que se juega (AAAA-MM-DD); por defecto, el primero libre desde hoy")
@@ -187,7 +201,7 @@ def main():
     try:
         puzzle, warnings = build(track, json.loads(CATALOG.read_text(encoding="utf-8")),
                                  json.loads(args.file.read_text(encoding="utf-8")),
-                                 start=args.start, end=args.end, hints=args.hints, year=args.year)
+                                 clips=args.clips, hints=args.hints, year=args.year)
         plan = json.loads(args.schedule.read_text(encoding="utf-8"))
         day = args.date or next_free(plan, date.today())
         if date.fromisoformat(day).isoformat() != day or day in plan:

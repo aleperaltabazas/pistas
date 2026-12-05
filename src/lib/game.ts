@@ -19,14 +19,22 @@ export type Puzzle = {
   number: number
   id: string
   source: Source
-  clip?: Clip
+  /** El primero suena de entrada; los demás se piden como pista, en orden */
+  clips?: Clip[]
   band: string
   song: string
   hints: string[]
   puzzles: Challenge[]
 }
 
-export const SONG_POINTS = [5, 3, 2, 1]
+/** En qué se gastó cada oportunidad: pedir una pista de texto, pedir un clip o arriesgar y errar */
+export type Slot = { type: 'text' } | { type: 'audio' } | { type: 'miss'; guess: string }
+
+export const SONG_MAX = 20
+/** Oportunidades antes del intento final */
+export const SLOT_COUNT = 3
+export const SLOT_COST: Record<Slot['type'], number> = { miss: 1, text: 2, audio: 4 }
+export const SLOT_EMOJI: Record<Slot['type'], string> = { miss: '❌', text: '📝', audio: '🔊' }
 
 export const normalize = (text: string) =>
   text
@@ -38,8 +46,15 @@ export const normalize = (text: string) =>
 
 export const isSame = (a: string, b: string) => normalize(a) !== '' && normalize(a) === normalize(b)
 
-/** attempt es el índice del intento acertado, o null si no se adivinó */
-export const scoreSong = (attempt: number | null) => (attempt === null ? 0 : SONG_POINTS[attempt])
+/** Lo que suma la canción si se la acierta ahora */
+export const songValue = (slots: Slot[]) => slots.reduce((points, slot) => points - SLOT_COST[slot.type], SONG_MAX)
+
+export const songLine = (slots: Slot[], guessed: boolean): Line => ({
+  emoji: '🎵',
+  mark: slots.map((slot) => SLOT_EMOJI[slot.type]).join('') + (guessed ? '✅' : '❌'),
+  points: guessed ? songValue(slots) : 0,
+  max: SONG_MAX,
+})
 
 export function scoreYear(guess: number, answer: number, margin = 5): Score & { diff: number } {
   const diff = Math.abs(guess - answer)
@@ -65,10 +80,12 @@ export function shareText(number: number, lines: Line[]) {
   ].join('\n')
 }
 
-/** Segundos dentro del preview; sin clip se reproduce entero */
-export function resolveClip(clip: Partial<Clip> | undefined, duration: number): Clip {
-  const { start = 0, end = duration } = clip ?? {}
-  if (!(start >= 0 && start < end && start < duration))
-    throw new Error(`clip inválido: ${start}-${end}, el preview dura ${duration.toFixed(1)} s`)
-  return { start, end }
+/** Segundos dentro del preview; sin clips se reproduce entero */
+export function resolveClips(clips: Clip[] | undefined, duration: number): Clip[] {
+  if (!clips?.length) return [{ start: 0, end: duration }]
+  return clips.map(({ start, end }, i) => {
+    if (!(start >= 0 && start < end && start < duration))
+      throw new Error(`clip ${i + 1} inválido: ${start}-${end}, el preview dura ${duration.toFixed(1)} s`)
+    return { start, end }
+  })
 }

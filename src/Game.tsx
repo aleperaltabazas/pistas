@@ -3,7 +3,7 @@ import { Answer } from './components/Answer'
 import { ChallengeView } from './components/ChallengeView'
 import { Result } from './components/Result'
 import { SongPhase } from './components/SongPhase'
-import type { Line } from './lib/game'
+import type { Line, Slot } from './lib/game'
 import type { Loaded } from './lib/load'
 import { loadProgress, saveProgress, type Feedback, type Progress } from './lib/progress'
 import { effectFor, type ScreenType } from './lib/transitions'
@@ -12,7 +12,7 @@ import { useTransition } from './components/useTransition'
 export function Game(game: Loaded) {
   const { puzzle, player, album } = game
   const [progress, setProgress] = useState(() => loadProgress(puzzle))
-  const { step, attempt, lines, feedback } = progress
+  const { step, slots, lines, feedback } = progress
   const challenge = puzzle.puzzles[step - 1]
   const { leaving, leaveThen } = useTransition()
   const screen: ScreenType = feedback ? 'answer' : step === 0 ? 'song' : (challenge?.type ?? 'result')
@@ -35,16 +35,16 @@ export function Game(game: Loaded) {
     if (!leaving) advance({ ...progress, step: step + 1, feedback: null })
   }
 
-  // un intento errado no cambia de pantalla
-  function miss() {
-    const missed = { ...progress, attempt: attempt + 1 }
-    saveProgress(puzzle, missed)
-    setProgress(missed)
+  // pedir una pista no cambia de pantalla
+  function spend(slot: Slot) {
+    const spent = { ...progress, slots: [...slots, slot] }
+    saveProgress(puzzle, spent)
+    setProgress(spent)
   }
 
   function view() {
     if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} onContinue={next} />
-    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} attempt={attempt} onMiss={miss} onDone={done} />
+    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} onSpend={spend} onDone={done} />
     if (!challenge) return <Result number={puzzle.number} lines={lines} album={album} caption={`${puzzle.song} · ${puzzle.band}`} />
     return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
   }

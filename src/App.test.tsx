@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import App from './App'
 import type { Puzzle } from './lib/game'
 
@@ -9,7 +9,7 @@ const puzzle: Puzzle = {
   number: 1,
   id: 'x',
   source: { type: 'itunes', itunesId: 10 },
-  clip: { start: 1, end: 6 },
+  clips: [{ start: 1, end: 6 }, { start: 1, end: 10 }, { start: 0, end: 15 }, { start: 20, end: 30 }],
   band: 'Soda Stereo',
   song: 'Persiana Americana',
   hints: ['Es de Argentina', 'Es de rock', 'Es un trío'],
@@ -100,18 +100,19 @@ test('cuando el recorte termina el botón vuelve a ofrecer escuchar', async () =
   expect(screen.getByRole('button', { name: '▶ Escuchar' })).toBeTruthy()
 })
 
-test('cada error revela un hint y sin adivinar igual se pasa a la segunda fase', async () => {
+test('sin adivinar igual se pasa a la segunda fase', async () => {
   render(<App />)
-  await click('Pasar')
-  expect(screen.getByText('Es de Argentina')).toBeTruthy()
-  expect(screen.queryByText('Es de rock')).toBeNull()
-  await click('Pasar')
-  await click('Pasar')
-  await click('Pasar')
+  await giveUp()
   expect(await screen.findByText(/Era Persiana Americana, de Soda Stereo/)).toBeTruthy()
   await click('Continuar')
   expect(await screen.findByRole('heading', { name: '¿En qué disco salió?' })).toBeTruthy()
 })
+
+/** gasta las tres oportunidades pidiendo pistas y se rinde */
+async function giveUp() {
+  for (let i = 0; i < 3; i++) await click('Revelar pista')
+  await click('Rendirse')
+}
 
 test('el tocadiscos gira solo mientras suena', async () => {
   render(<App />)
@@ -135,7 +136,7 @@ test('al salir de la fase de la canción se corta el audio', async () => {
 test('no muestra la tapa del disco si todavía falta adivinarlo', async () => {
   served = { ...puzzle, puzzles: [{ type: 'year', answer: 1986 }, { type: 'disc', answer: 20, options: [1, 20] }] }
   render(<App />)
-  for (let i = 0; i < 4; i++) await click('Pasar')
+  await giveUp()
   await click('Continuar')
   expect(await screen.findByLabelText('Año')).toBeTruthy()
   expect(screen.queryByRole('img')).toBeNull()
@@ -144,7 +145,7 @@ test('no muestra la tapa del disco si todavía falta adivinarlo', async () => {
 
 test('partida completa y resultado sin la diferencia de años', async () => {
   render(<App />)
-  await click('Pasar')
+  await click('Revelar pista')
   await type('Banda', 'soda stereo')
   await type('Canción', 'persiana americana')
   await click('Responder')
@@ -182,7 +183,7 @@ test('partida completa y resultado sin la diferencia de años', async () => {
   await click('Responder')
   await click('Continuar')
   expect((await screen.findByTestId('share')).textContent).toBe(
-    'Pistas #1 — 14/18\n🎵 2/4\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅',
+    'Pistas #1 — 29/33\n🎵 📝✅\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅',
   )
 })
 
@@ -204,7 +205,7 @@ test('una canción de una sola banda completa la banda', async () => {
   await pick('Persiana Americana')
   expect((await field('Banda')).value).toBe('Soda Stereo')
   await click('Responder')
-  expect(await screen.findByText('¡Bien! +5')).toBeTruthy()
+  expect(await screen.findByText('¡Bien! +20')).toBeTruthy()
 })
 
 test('una canción de varias bandas deja elegir solo entre ellas', async () => {
@@ -244,7 +245,7 @@ test('al cambiar de pantalla la anterior sale antes de que entre la siguiente', 
   const screenEl = () => screen.getByTestId('screen')
   await screen.findByTestId('turntable')
   expect(screenEl().classList.contains('fx-fade')).toBe(true)
-  for (let i = 0; i < 4; i++) await click('Pasar')
+  await giveUp()
   // sale la canción: sigue a la vista, pero ya no se puede tocar
   expect(screenEl().classList.contains('leaving')).toBe(true)
   expect(screenEl().hasAttribute('inert')).toBe(true)
@@ -263,16 +264,16 @@ const reload = () => {
 
 test('recargar no devuelve los intentos gastados', async () => {
   render(<App />)
-  await click('Pasar')
-  await click('Pasar')
+  await click('Revelar pista')
+  await click('Revelar pista')
   reload()
   expect(await screen.findByText('Es de rock')).toBeTruthy()
-  expect(screen.getByLabelText('Intento 3 de 4')).toBeTruthy()
+  expect(screen.getByLabelText('Intento 3 de 4, vale 16 puntos')).toBeTruthy()
 })
 
 test('recargar apenas se responde conserva la respuesta, y se puede seguir', async () => {
   render(<App />)
-  for (let i = 0; i < 4; i++) await click('Pasar')
+  await giveUp()
   // sin esperar a que termine la transición
   reload()
   expect(await screen.findByText('No salió +0')).toBeTruthy()
@@ -285,7 +286,7 @@ test('recargar apenas se responde conserva la respuesta, y se puede seguir', asy
 test('un puzzle terminado se abre en el resultado', async () => {
   served = { ...puzzle, puzzles: [{ type: 'year', answer: 1986 }] }
   render(<App />)
-  for (let i = 0; i < 4; i++) await click('Pasar')
+  await giveUp()
   await click('Continuar')
   await screen.findByLabelText('Año')
   await click('Responder')
@@ -299,4 +300,141 @@ test('sin ningún puzzle programado hasta hoy, lo avisa', async () => {
   plan = { '2999-01-01': 'x' }
   render(<App />)
   expect(await screen.findByText('Todavía no hay puzzle para hoy.')).toBeTruthy()
+})
+
+describe('oportunidades de la canción', () => {
+  const guess = async (song: string, band: string) => {
+    const songInput = await screen.findByLabelText('Canción')
+    await user.clear(songInput)
+    await user.type(songInput, song)
+    await user.clear(screen.getByLabelText('Banda'))
+    await user.type(screen.getByLabelText('Banda'), band)
+    await click('Responder')
+  }
+  const wrong = () => guess('otra', 'otra')
+  const right = () => guess('persiana americana', 'soda stereo')
+
+  test('arriesgar y errar gasta una oportunidad y resta 1 sin revelar nada', async () => {
+    render(<App />)
+    await wrong()
+    expect(screen.getByRole('status').textContent).toBe('No es. Te quedan 3 intentos.')
+    expect(screen.getByLabelText('Intento 2 de 4, vale 19 puntos')).toBeTruthy()
+    expect(screen.queryByText('Es de Argentina')).toBeNull()
+    expect((screen.getByLabelText('Canción') as HTMLInputElement).value).toBe('')
+  })
+
+  test('al errar enviando con Enter se cierra la lista, así se ve el aviso', async () => {
+    render(<App />)
+    await user.type(await screen.findByLabelText('Canción'), 'otra')
+    await user.type(screen.getByLabelText('Banda'), 'vir{Enter}')
+    expect(screen.getByRole('status')).toBeTruthy()
+    expect(screen.queryAllByRole('option')).toEqual([])
+  })
+
+  const rows = () => [...document.querySelectorAll('.hint')].map((row) => row.textContent)
+
+  test('cada oportunidad ocupa en orden el lugar de una pista', async () => {
+    render(<App />)
+    await guess('La grasa de las capitales', 'Serú Girán')
+    expect(rows()[0]).toBe('❌ La grasa de las capitales · Serú Girán')
+    expect(rows()[1]).toBe('Pista 2')
+    expect(rows()[2]).toBe('Pista 3')
+    await click('Revelar pista')
+    await click('Pedir clip')
+    expect(rows()[0]).toBe('❌ La grasa de las capitales · Serú Girán')
+    expect(rows()[1]).toBe('Es de rock')
+    expect(rows()[2]).toMatch(/Clip 2/)
+    expect(screen.queryByText('Es de Argentina')).toBeNull()
+    expect(screen.getByLabelText('Intento 4 de 4, vale 13 puntos')).toBeTruthy()
+  })
+
+  test('las respuestas erradas siguen a la vista al recargar', async () => {
+    render(<App />)
+    await guess('Signos', 'Soda Stereo')
+    reload()
+    expect(await screen.findByText('❌ Signos · Soda Stereo')).toBeTruthy()
+  })
+
+  test('pista, error, clip y acierto', async () => {
+    render(<App />)
+    await click('Revelar pista')
+    await wrong()
+    await click('Pedir clip')
+    await right()
+    expect(await screen.findByText('¡Bien! +13')).toBeTruthy()
+  })
+
+  const button = (name: string) => screen.getByRole('button', { name })
+  const boxBeside = (name: string) => button(name).closest('.hint-row')?.querySelector('.hint')?.textContent
+
+  test('solo el lugar que sigue ofrece revelar la pista o pedir clip', async () => {
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(screen.getAllByRole('button', { name: 'Revelar pista' })).toHaveLength(1)
+    // los botones van al lado de la cajita, no adentro
+    expect(button('Revelar pista').closest('.hint')).toBeNull()
+    expect(boxBeside('Revelar pista')).toBe('Pista 1')
+    expect(button('Revelar pista').textContent).toBe('💡')
+    expect(button('Pedir clip').textContent).toBe('🔊')
+    expect(button('Pedir clip').classList.contains('primary')).toBe(true)
+    expect(button('Revelar pista').dataset.tip).toBe('Revelar una pista')
+    expect(button('Pedir clip').dataset.tip).toBe('Escuchar otro clip')
+    await click('Revelar pista')
+    expect(screen.getAllByRole('button', { name: 'Pedir clip' })).toHaveLength(1)
+    expect(boxBeside('Pedir clip')).toBe('Pista 2')
+  })
+
+  test('pedir clip lo deja en su lugar y lo reproduce', async () => {
+    render(<App />)
+    await click('Pedir clip')
+    expect(start.mock.calls).toEqual([[0, 1, 9]])
+    expect(button('Pausar clip 2').closest('.hint')).toBeTruthy()
+    // el botón de arriba sigue siendo el del clip original
+    expect(button('▶ Escuchar')).toBeTruthy()
+    expect(screen.getByTestId('turntable').classList.contains('playing')).toBe(true)
+    expect(screen.getByLabelText('Intento 2 de 4, vale 16 puntos')).toBeTruthy()
+  })
+
+  test('arriba suena el clip original y en su lugar cada clip pedido', async () => {
+    render(<App />)
+    await click('Pedir clip')
+    await click('▶ Escuchar')
+    expect(button('Escuchar clip 2')).toBeTruthy()
+    await click('⏸ Pausar')
+    await click('Escuchar clip 2')
+    await click('Pausar clip 2')
+    expect(screen.getByTestId('turntable').classList.contains('playing')).toBe(false)
+    expect(start.mock.calls).toEqual([[0, 1, 9], [0, 1, 5], [0, 1, 9]])
+  })
+
+  test('en el último intento no se pide más nada: se responde o se rinde', async () => {
+    render(<App />)
+    for (let i = 0; i < 3; i++) await wrong()
+    for (const name of ['Revelar pista', 'Pedir clip']) expect(screen.queryByRole('button', { name })).toBeNull()
+    await wrong()
+    expect(await screen.findByText('No salió +0')).toBeTruthy()
+  })
+
+  test('antes del último intento no se ofrece rendirse', async () => {
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(screen.queryByRole('button', { name: 'Rendirse' })).toBeNull()
+  })
+
+  test('pedir pista o clip no borra lo que se estaba escribiendo', async () => {
+    render(<App />)
+    await user.type(await screen.findByLabelText('Canción'), 'persi')
+    await click('Pedir clip')
+    await click('Revelar pista')
+    expect((screen.getByLabelText('Canción') as HTMLInputElement).value).toBe('persi')
+  })
+
+  test('recargar conserva lo gastado', async () => {
+    render(<App />)
+    await click('Pedir clip')
+    await wrong()
+    reload()
+    expect(await screen.findByRole('button', { name: 'Escuchar clip 2' })).toBeTruthy()
+    expect(screen.getByLabelText('Intento 3 de 4, vale 15 puntos')).toBeTruthy()
+  })
 })

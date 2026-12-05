@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { isOtherSong, isSame, resolveClip, scoreSong, scoreTrack, scoreYear, shareText } from './game'
+import { isOtherSong, isSame, resolveClips, songLine, scoreTrack, scoreYear, shareText } from './game'
 
 describe('isSame', () => {
   test('ignora tildes, mayúsculas y puntuación', () => {
@@ -16,8 +16,18 @@ describe('isSame', () => {
   })
 })
 
-test('scoreSong da 5, 3, 2, 1 según el intento y 0 si no se adivina', () => {
-  expect([0, 1, 2, 3, null].map(scoreSong)).toEqual([5, 3, 2, 1, 0])
+describe('songLine', () => {
+  test('acertar de una suma 20', () => {
+    expect(songLine([], true)).toEqual({ emoji: '🎵', mark: '✅', points: 20, max: 20 })
+  })
+  test('errar resta 1, una pista 2 y un clip 4', () => {
+    expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], true)).toMatchObject({ mark: '📝❌🔊✅', points: 13 })
+    expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }], true).points).toBe(17)
+    expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true).points).toBe(8)
+  })
+  test('sin adivinar suma 0', () => {
+    expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], false)).toMatchObject({ mark: '📝❌🔊❌', points: 0, max: 20 })
+  })
 })
 
 describe('scoreYear', () => {
@@ -56,15 +66,16 @@ test('shareText arma el resultado con puntaje sobre máximo', () => {
   expect(text).toBe('Pistas #1 — 6/10\n🎵 2/4\n🗓️ 🟨')
 })
 
-describe('resolveClip', () => {
-  test('sin clip usa el preview entero', () => {
-    expect(resolveClip(undefined, 30)).toEqual({ start: 0, end: 30 })
+describe('resolveClips', () => {
+  test('sin clips usa el preview entero', () => {
+    expect(resolveClips(undefined, 30)).toEqual([{ start: 0, end: 30 }])
   })
-  test('respeta inicio y fin', () => {
-    expect(resolveClip({ start: 2, end: 7.5 }, 30)).toEqual({ start: 2, end: 7.5 })
+  test('respeta inicio y fin de cada uno, en orden', () => {
+    const clips = [{ start: 22, end: 23 }, { start: 2, end: 7.5 }]
+    expect(resolveClips(clips, 30)).toEqual(clips)
   })
-  test('rechaza rangos imposibles', () => {
-    expect(() => resolveClip({ start: 8, end: 4 }, 30)).toThrow('clip inválido')
-    expect(() => resolveClip({ start: 31, end: 40 }, 30)).toThrow('clip inválido')
+  test('rechaza rangos imposibles, diciendo cuál', () => {
+    expect(() => resolveClips([{ start: 0, end: 1 }, { start: 8, end: 4 }], 30)).toThrow('clip 2 inválido')
+    expect(() => resolveClips([{ start: 31, end: 40 }], 30)).toThrow('clip 1 inválido')
   })
 })

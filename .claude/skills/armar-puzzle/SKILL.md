@@ -5,7 +5,7 @@ description: Use when the user wants to add or create a puzzle for the Pistas ga
 
 # Armar un puzzle
 
-El usuario elige la canción, el recorte y los hints. Los 3 desafíos los sortea el script.
+El usuario elige la canción, los 4 clips y los hints. Los 3 desafíos los sortea el script.
 
 Los comandos se corren desde la raíz del proyecto.
 
@@ -16,15 +16,15 @@ Los comandos se corren desde la raíz del proyecto.
    python3 .claude/skills/armar-puzzle/puzzle.py search "banda canción"
    ```
 2. **Mostrar el preview y frenar.** Responder con la versión recomendada (la marcada `ESTUDIO`), su link de preview completo y el disco y año. Si hay más de una candidata razonable, listarlas. En el mismo mensaje pedir:
-   - inicio y fin del clip, en segundos dentro del preview (0 a 30);
+   - 4 clips (inicio y fin en segundos dentro del preview, 0 a 30): el que suena de entrada y los 3 que el jugador puede pedir, en ese orden;
    - los 3 hints, del más difícil al más fácil. Se pueden proponer, pero se usan solo si el usuario los aprueba.
 
-   Esperar la respuesta: el clip solo lo puede elegir quien escucha.
+   Esperar la respuesta: los clips solo los puede elegir quien escucha.
 
    Si el usuario pidió una fecha, agregar `--date AAAA-MM-DD`; si no, el script usa el primer día libre desde hoy.
 3. **Agregar:**
    ```bash
-   python3 .claude/skills/armar-puzzle/puzzle.py add TRACK_ID --start 0 --end 5 \
+   python3 .claude/skills/armar-puzzle/puzzle.py add TRACK_ID --clip 22-23 --clip 22-25 --clip 22-28 --clip 15-30 \
      --hint "primero" --hint "segundo" --hint "tercero"
    ```
 4. **Informar** el número del puzzle, la fecha programada, los 3 desafíos sorteados con sus respuestas, cada `AVISO` del script y el link para probarlo: `npm run dev` y `?n=NÚMERO&reset` (`reset` borra el progreso guardado).

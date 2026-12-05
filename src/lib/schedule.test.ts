@@ -36,3 +36,15 @@ test('el schedule publicado solo usa fechas válidas y puzzles que existen', () 
     expect(ids).toContain(id)
   }
 })
+
+test('cada puzzle publicado tiene sus 4 clips y 3 hints', () => {
+  for (const puzzle of puzzles) {
+    expect(puzzle.clips).toHaveLength(4)
+    expect(puzzle.hints).toHaveLength(3)
+    for (const { start, end } of puzzle.clips) {
+      expect(start).toBeGreaterThanOrEqual(0)
+      expect(end).toBeGreaterThan(start)
+      expect(end).toBeLessThanOrEqual(30)
+    }
+  }
+})

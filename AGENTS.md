@@ -24,7 +24,7 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 
 ## Reglas del juego
 
-**Fase 1:** adivinar banda y canción en 4 intentos (5, 3, 2, 1 puntos). Cada error o "Pasar" revela un hint. Si no se adivina, se muestra la respuesta, suma 0 y se pasa igual a la fase 2.
+**Fase 1:** adivinar banda y canción. Vale 20 puntos. Hay 3 oportunidades más un intento final; cada oportunidad se gasta en arriesgar y errar (−1, no revela nada), pedir una pista de texto (−2) o pedir un clip más (−4), y ocupa en orden uno de los 3 lugares de pista: ahí se ve la respuesta errada, el texto o el clip. La pista de texto es la de ese lugar; las de lugares ocupados por otra cosa se pierden. Solo el lugar que toca ofrece "Revelar" y "Clip". El botón de arriba reproduce siempre el clip original; cada clip pedido se escucha tocando su lugar. En el intento final solo se puede responder o rendirse; si falla, suma 0 y se pasa igual a la fase 2. El resultado compartible muestra el camino: ❌ error, 📝 pista, 🔊 clip, ✅ acierto (`📝❌🔊✅`).
 
 **Fase 2:** una sola oportunidad por desafío. Cada puzzle elige cuáles usa y en qué orden (`puzzles[]`).
 
@@ -58,8 +58,8 @@ La canción se pide antes que la banda. Sin banda elegida se listan todas las ca
 
 - Cada puzzle declara `source`. Hoy: `{ "type": "itunes", "itunesId": 123 }`, el preview de 30 s (`country=AR`).
 - Para sumar una fuente: agregar la variante a `Source` en `game.ts` y resolverla en `source.ts`.
-- `clip.start` y `clip.end` son segundos dentro del audio de la fuente; sin `clip` suena entero.
-- Mientras suena, el botón pausa. Volver a escuchar arranca siempre desde `clip.start`.
+- `clips` son 4 tramos `{ start, end }` en segundos dentro del audio de la fuente: el inicial y los 3 que se pueden pedir. Los habilitados se pueden volver a escuchar. Sin `clips` suena entero.
+- Mientras suena, el mismo botón pausa. Volver a escuchar arranca siempre desde el inicio del clip.
 
 ## Puzzles
 
@@ -76,7 +76,7 @@ Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skil
 
 ## Progreso
 
-Se guarda por puzzle en `localStorage` (`src/lib/progress.ts`): intentos gastados, puntos y pantalla actual. Se descarta si cambian la fuente o los desafíos de ese puzzle. En desarrollo, `?reset` vuelve a empezar (por ejemplo `?n=2&reset`). Los órdenes aleatorios y lo escrito sin enviar no se guardan.
+Se guarda por puzzle en `localStorage` (`src/lib/progress.ts`): oportunidades gastadas, puntos y pantalla actual. Se descarta si cambian la fuente o los desafíos de ese puzzle. En desarrollo, `?reset` vuelve a empezar (por ejemplo `?n=2&reset`). Los órdenes aleatorios y lo escrito sin enviar no se guardan.
 
 ## Pendiente conocido
 
