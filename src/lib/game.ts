@@ -10,10 +10,13 @@ export type Challenge =
   | { type: 'arrange'; answer: string[] }
   | { type: 'anotherSong'; answers: string[] }
 
+/** De dónde sale el audio. Para sumar una fuente: agregar su variante acá y resolverla en source.ts */
+export type Source = { type: 'itunes'; itunesId: number }
+
 export type Puzzle = {
   number: number
   id: string
-  itunesId: number
+  source: Source
   clip?: Clip
   band: string
   song: string

@@ -8,7 +8,7 @@ import type { Puzzle } from './lib/game'
 const puzzle: Puzzle = {
   number: 1,
   id: 'x',
-  itunesId: 10,
+  source: { type: 'itunes', itunesId: 10 },
   clip: { start: 1, end: 6 },
   band: 'Soda Stereo',
   song: 'Persiana Americana',
@@ -41,7 +41,7 @@ beforeEach(() => {
       ? [puzzle]
       : url.includes('entity=song')
         ? { results: [{ wrapperType: 'collection' }, { wrapperType: 'track', trackName: 'Signos' }] }
-        : { results: [{ previewUrl: 'https://preview', collectionId: 20 }] }
+        : { results: url.includes('id=10&') ? [{ previewUrl: 'https://preview', collectionId: 20 }] : [] }
     return { ok: true, json: async () => body, arrayBuffer: async () => new ArrayBuffer(0) }
   })
 })

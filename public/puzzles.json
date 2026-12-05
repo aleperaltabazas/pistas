@@ -2,7 +2,7 @@
   {
     "number": 1,
     "id": "persiana-americana-sodastereo",
-    "itunesId": 321882520,
+    "source": { "type": "itunes", "itunesId": 321882520 },
     "clip": { "start": 0, "end": 5 },
     "band": "Soda Stereo",
     "song": "Persiana Americana",

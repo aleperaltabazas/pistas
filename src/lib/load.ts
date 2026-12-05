@@ -1,20 +1,9 @@
-import { isSame, resolveClip, type Puzzle } from './game'
+import { resolveClip, type Puzzle } from './game'
+import { get } from './http'
+import { resolveSource } from './source'
 
 export type Player = { play: (onEnded: () => void) => void; pause: () => void }
 export type Loaded = { puzzle: Puzzle; player: Player; albumSongs: string[] }
-
-type ItunesResult = { wrapperType?: string; trackName?: string; previewUrl?: string; collectionId?: number }
-
-async function get(url: string) {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`${response.status} ${url}`)
-  return response
-}
-
-async function lookup(query: string): Promise<ItunesResult[]> {
-  const response = await get(`https://itunes.apple.com/lookup?${query}&country=AR`)
-  return (await response.json()).results
-}
 
 async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
   const context = new AudioContext()
@@ -46,21 +35,12 @@ async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
   return { play, pause }
 }
 
-async function loadAlbumSongs(albumId: number, current: string) {
-  const results = await lookup(`id=${albumId}&entity=song`)
-  return results
-    .filter((r) => r.wrapperType === 'track')
-    .map((r) => r.trackName!)
-    .filter((name) => !isSame(name, current))
-}
-
 export async function loadGame(number: number): Promise<Loaded> {
   const puzzles: Puzzle[] = await (await get(`${import.meta.env.BASE_URL}puzzles.json`)).json()
   const puzzle = puzzles.find((p) => p.number === number) ?? puzzles[puzzles.length - 1]
-  const [track] = await lookup(`id=${puzzle.itunesId}`)
-  if (!track?.previewUrl) throw new Error(`iTunes no tiene preview para ${puzzle.itunesId}`)
-  const player = await loadPlayer(track.previewUrl, puzzle)
+  const source = await resolveSource(puzzle.source)
+  const player = await loadPlayer(source.audioUrl, puzzle)
   // Sin la lista del disco el juego sigue; solo se saltea ese desafío
-  const albumSongs = await loadAlbumSongs(track.collectionId!, puzzle.song).catch(() => [])
+  const albumSongs = await source.albumSongs(puzzle.song).catch(() => [])
   return { puzzle, player, albumSongs }
 }
