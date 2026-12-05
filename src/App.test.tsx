@@ -55,6 +55,7 @@ function itunes(url: string) {
 }
 
 let served: Puzzle
+let plan: Record<string, string>
 
 const catalog = [
   { band: 'Soda Stereo', itunesArtistId: 1, albums: [{ itunesId: 20, title: 'Signos', year: 1986, songs: ['Persiana Americana', 'Prófugos'] }] },
@@ -63,9 +64,10 @@ const catalog = [
 
 beforeEach(() => {
   served = puzzle
+  plan = { '2000-01-01': 'x' }
   vi.stubGlobal('AudioContext', FakeAudioContext)
   vi.stubGlobal('fetch', async (url: string) => {
-    const body = url.endsWith('puzzles.json') ? [served] : url.endsWith('catalog.json') ? catalog : { results: itunes(url) }
+    const body = url.endsWith('puzzles.json') ? [served] : url.endsWith('catalog.json') ? catalog : url.endsWith('schedule.json') ? plan : { results: itunes(url) }
     return { ok: true, json: async () => body, arrayBuffer: async () => new ArrayBuffer(0) }
   })
 })
@@ -291,4 +293,10 @@ test('un puzzle terminado se abre en el resultado', async () => {
   const result = (await screen.findByTestId('share')).textContent
   reload()
   expect((await screen.findByTestId('share')).textContent).toBe(result)
+})
+
+test('sin ningún puzzle programado hasta hoy, lo avisa', async () => {
+  plan = { '2999-01-01': 'x' }
+  render(<App />)
+  expect(await screen.findByText('Todavía no hay puzzle para hoy.')).toBeTruthy()
 })

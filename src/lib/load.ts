@@ -2,6 +2,7 @@ import type { Catalog } from './catalog'
 import { resolveClip, type Puzzle } from './game'
 import { get } from './http'
 import { clearProgress } from './progress'
+import { dateKey, pickPuzzle, type Schedule } from './schedule'
 import { resolveSource, type Album, type ResolvedSource } from './source'
 
 export type Player = { play: (onEnded: () => void) => void; pause: () => void }
@@ -44,9 +45,17 @@ async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
   return { play, pause }
 }
 
+export class NoPuzzle extends Error {}
+
 export async function loadGame(number: number): Promise<Loaded> {
   const puzzles: Puzzle[] = await (await get(`${import.meta.env.BASE_URL}puzzles.json`)).json()
-  const puzzle = puzzles.find((p) => p.number === number) ?? puzzles[puzzles.length - 1]
+  // ?n= pide un puzzle puntual; sin eso manda el calendario
+  let puzzle = puzzles.find((p) => p.number === number)
+  if (!puzzle) {
+    const schedule: Schedule = await (await get(`${import.meta.env.BASE_URL}schedule.json`)).json()
+    puzzle = pickPuzzle(puzzles, schedule, dateKey(new Date()))
+  }
+  if (!puzzle) throw new NoPuzzle('no hay puzzle programado hasta hoy')
   // solo en desarrollo: ?reset vuelve a empezar, para probar puzzles
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('reset')) clearProgress(puzzle)
   const source = await resolveSource(puzzle.source)

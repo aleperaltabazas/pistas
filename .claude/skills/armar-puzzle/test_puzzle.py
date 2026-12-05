@@ -1,4 +1,5 @@
 import json, random, tempfile, unittest
+from datetime import date
 from pathlib import Path
 import puzzle
 
@@ -64,6 +65,24 @@ class Build(unittest.TestCase):
                 build(**kw)
         with self.assertRaises(ValueError):
             build(existing=[{"number": 1, "source": {"type": "itunes", "itunesId": 7}}])
+
+
+class Schedule(unittest.TestCase):
+    def test_toma_el_primer_dia_libre_desde_hoy(self):
+        plan = {"2026-12-04": "a", "2026-12-05": "b", "2026-12-07": "c"}
+        self.assertEqual(puzzle.next_free(plan, date(2026, 12, 5)), "2026-12-06")
+        self.assertEqual(puzzle.next_free({}, date(2026, 12, 31)), "2026-12-31")
+
+    def test_programa_ordenado_y_no_pisa_una_fecha_ocupada(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "schedule.json")
+            f.write_text('{"2026-12-07": "c"}\n', encoding="utf-8")
+            puzzle.schedule(f, "2026-12-05", "n")
+            self.assertEqual(list(json.loads(f.read_text()).items()), [("2026-12-05", "n"), ("2026-12-07", "c")])
+            with self.assertRaises(ValueError):
+                puzzle.schedule(f, "2026-12-07", "otro")
+            with self.assertRaises(ValueError):
+                puzzle.schedule(f, "7/12/2026", "otro")
 
 
 class Write(unittest.TestCase):

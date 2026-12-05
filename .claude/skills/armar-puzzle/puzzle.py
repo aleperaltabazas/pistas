@@ -5,11 +5,13 @@
   python3 puzzle.py add TRACK_ID --start 0 --end 5 --hint "..." --hint "..." --hint "..." [--dry-run]
 """
 import argparse, json, random, re, sys, unicodedata, urllib.parse, urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 PUZZLES = ROOT / "public" / "puzzles.json"
 CATALOG = ROOT / "public" / "catalog.json"
+SCHEDULE = ROOT / "public" / "schedule.json"
 PREVIEW_SECONDS = 30
 NOT_STUDIO = re.compile(r"en vivo|\blive\b|unplugged|grandes [eé]xitos|\bhits\b|antolog|colecci|esencial|cumbres|remix|- single|- ep", re.I)
 
@@ -132,6 +134,23 @@ def append(path, puzzle):
     path.write_text(result, encoding="utf-8")
 
 
+def next_free(plan, today):
+    day = today
+    while day.isoformat() in plan:
+        day += timedelta(days=1)
+    return day.isoformat()
+
+
+def schedule(path, day, puzzle_id):
+    if date.fromisoformat(day).isoformat() != day:
+        raise ValueError(f"fecha inválida: {day} (usar AAAA-MM-DD)")
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    if day in plan:
+        raise ValueError(f"el {day} ya tiene el puzzle {plan[day]}")
+    plan[day] = puzzle_id
+    path.write_text(json.dumps(dict(sorted(plan.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def search(query):
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     studio = {a["itunesId"]: a["year"] for artist in catalog for a in artist["albums"]}
@@ -155,7 +174,9 @@ def main():
     add.add_argument("--end", type=float, required=True)
     add.add_argument("--hint", action="append", default=[], dest="hints")
     add.add_argument("--year", type=int, help="año original del disco, si iTunes da el de una reedición")
+    add.add_argument("--date", help="día en que se juega (AAAA-MM-DD); por defecto, el primero libre desde hoy")
     add.add_argument("--file", type=Path, default=PUZZLES)
+    add.add_argument("--schedule", type=Path, default=SCHEDULE)
     add.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     if args.command == "search":
@@ -167,14 +188,19 @@ def main():
         puzzle, warnings = build(track, json.loads(CATALOG.read_text(encoding="utf-8")),
                                  json.loads(args.file.read_text(encoding="utf-8")),
                                  start=args.start, end=args.end, hints=args.hints, year=args.year)
+        plan = json.loads(args.schedule.read_text(encoding="utf-8"))
+        day = args.date or next_free(plan, date.today())
+        if date.fromisoformat(day).isoformat() != day or day in plan:
+            raise ValueError(f"la fecha {day} es inválida o ya está ocupada")
         if not args.dry_run:
             append(args.file, puzzle)
+            schedule(args.schedule, day, puzzle["id"])
     except ValueError as error:
         sys.exit(f"error: {error}")
     print(render(puzzle))
     for warning in warnings:
         print(f"AVISO: {warning}")
-    print("(simulación: no se escribió)" if args.dry_run else f"agregado como #{puzzle['number']} en {args.file}")
+    print(f"(simulación: no se escribió; quedaría para el {day})" if args.dry_run else f"agregado como #{puzzle['number']}, programado para el {day}")
 
 
 if __name__ == "__main__":

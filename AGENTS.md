@@ -12,6 +12,7 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 ## Estructura
 
 - `public/puzzles.json`: los puzzles
+- `public/schedule.json`: qué puzzle se juega cada día
 - `src/lib/game.ts`: tipos, reglas y puntaje (funciones puras)
 - `src/lib/source.ts`: fuentes de audio (hoy solo iTunes)
 - `src/lib/load.ts`: carga del puzzle y audio (Web Audio)
@@ -64,7 +65,7 @@ La canción se pide antes que la banda. Sin banda elegida se listan todas las ca
 
 Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skills/armar-puzzle/`).
 
-Se juega el último de la lista, o uno puntual con `?n=<number>`. Ordenar los desafíos de modo que uno no revele la respuesta de otro (por ejemplo, `arrange` después de `disc`).
+`public/schedule.json` mapea fecha (`AAAA-MM-DD`) a `id` de puzzle. Se juega el de la fecha local del jugador; si ese día no tiene, el último anterior (nunca uno futuro). `?n=<number>` pide uno puntual. Ordenar los desafíos de modo que uno no revele la respuesta de otro (por ejemplo, `arrange` después de `disc`).
 
 ## Convenciones
 

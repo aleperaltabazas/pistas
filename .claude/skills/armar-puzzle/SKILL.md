@@ -20,22 +20,24 @@ Los comandos se corren desde la raíz del proyecto.
    - los 3 hints, del más difícil al más fácil. Se pueden proponer, pero se usan solo si el usuario los aprueba.
 
    Esperar la respuesta: el clip solo lo puede elegir quien escucha.
+
+   Si el usuario pidió una fecha, agregar `--date AAAA-MM-DD`; si no, el script usa el primer día libre desde hoy.
 3. **Agregar:**
    ```bash
    python3 .claude/skills/armar-puzzle/puzzle.py add TRACK_ID --start 0 --end 5 \
      --hint "primero" --hint "segundo" --hint "tercero"
    ```
-4. **Informar** el número del puzzle, los 3 desafíos sorteados con sus respuestas, cada `AVISO` del script y el link para probarlo: `npm run dev` y `?n=NÚMERO&reset` (`reset` borra el progreso guardado).
+4. **Informar** el número del puzzle, la fecha programada, los 3 desafíos sorteados con sus respuestas, cada `AVISO` del script y el link para probarlo: `npm run dev` y `?n=NÚMERO&reset` (`reset` borra el progreso guardado).
 
 ## Cosas a saber
 
 | Situación | Qué hacer |
 |---|---|
-| El usuario quiere otro sorteo | Borrar el puzzle recién agregado de `public/puzzles.json` y repetir el paso 3 (`--dry-run` muestra sin escribir) |
+| El usuario quiere otro sorteo | Borrar el puzzle recién agregado de `public/puzzles.json` y su fecha de `public/schedule.json`, y repetir el paso 3 (`--dry-run` muestra sin escribir) |
 | AVISO de año de iTunes | Confirmar el año original con el usuario y volver a agregar con `--year` |
 | La canción solo aparece como `otro` | Advertir que puede ser un compilado o un vivo: disco y año serían los de esa edición |
 | Banda fuera de `catalog.json` | El puzzle funciona; para el autocompletado hay que sumarla en `tools/catalogo.py` |
 
-La app muestra el **último** puzzle de la lista: uno recién agregado pasa a ser el que se juega por defecto.
+La app muestra el puzzle que `public/schedule.json` asigna a la fecha de hoy. Para verlo publicado hay que commitear y pushear, solo si el usuario lo pide.
 
 Pruebas del script: `python3 -B -m unittest discover .claude/skills/armar-puzzle`
