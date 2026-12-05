@@ -1,34 +1,43 @@
 import { useState } from 'react'
+import { move, shuffleAway, swap } from '../lib/order'
+import type { Album } from '../lib/source'
+import { useDrag } from './useDrag'
 
-function shuffle(items: string[]) {
-  let shuffled: string[]
-  do shuffled = [...items].sort(() => Math.random() - 0.5)
-  while (items.length > 1 && shuffled.every((item, i) => item === items[i]))
-  return shuffled
-}
+type Props = { answer: number[]; albums: Record<number, Album>; onAnswer: (order: number[]) => void }
 
-export function Arrange({ answer, onAnswer }: { answer: string[]; onAnswer: (order: string[]) => void }) {
-  const [order, setOrder] = useState(() => shuffle(answer))
+export function Arrange({ answer, albums, onAnswer }: Props) {
+  const [order, setOrder] = useState(() => shuffleAway(answer))
+  const [selected, setSelected] = useState<number | null>(null)
+  const drag = useDrag((from, to) => {
+    setSelected(null)
+    setOrder((current) => move(current, from, to))
+  })
 
-  function move(index: number, step: number) {
-    const next = [...order]
-    ;[next[index], next[index + step]] = [next[index + step], next[index]]
-    setOrder(next)
+  function tap(index: number) {
+    if (drag.wasDrag()) return
+    if (selected === null) return setSelected(index)
+    setOrder(swap(order, selected, index))
+    setSelected(null)
   }
 
   return (
     <>
-      <h2>Ordená del más viejo al más nuevo</h2>
-      <ol>
-        {order.map((disc, i) => (
-          <li key={disc} data-disc={disc}>
-            {disc}
-            <button aria-label={`Subir ${disc}`} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
-            <button aria-label={`Bajar ${disc}`} disabled={i === order.length - 1} onClick={() => move(i, 1)}>↓</button>
+      <h2>Del más viejo al más nuevo</h2>
+      <p className="soft">Arrastrá, o tocá dos discos para intercambiarlos</p>
+      <ol className="order">
+        {order.map((id, i) => (
+          <li key={id}>
+            <button data-index={i} aria-pressed={selected === i} onPointerDown={(e) => drag.start(e, i)} onClick={() => tap(i)}>
+              <img src={albums[id].cover} alt="" draggable={false} />
+              {albums[id].title}
+              <span className="grip" aria-hidden="true">☰</span>
+            </button>
           </li>
         ))}
       </ol>
-      <button onClick={() => onAnswer(order)}>Responder</button>
+      <div className="foot actions">
+        <button className="primary" onClick={() => onAnswer(order)}>Responder</button>
+      </div>
     </>
   )
 }

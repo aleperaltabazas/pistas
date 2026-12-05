@@ -1,0 +1,73 @@
+import { useId, useState, type KeyboardEvent } from 'react'
+import { search } from '../lib/catalog'
+
+type Props = {
+  label: string
+  options: string[]
+  value: string
+  onChange: (value: string) => void
+}
+
+export function Combobox({ label, options, value, onChange }: Props) {
+  const listId = useId()
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(-1)
+  // con una opción ya elegida se vuelve a mostrar todo, para poder cambiarla
+  const matches = open ? search(options, options.includes(value) ? '' : value) : []
+
+  function pick(option: string) {
+    onChange(option)
+    setOpen(false)
+    setActive(-1)
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      setOpen(true)
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      setActive((current) => Math.min(Math.max(current + step, 0), matches.length - 1))
+    } else if (event.key === 'Enter' && matches[active]) {
+      event.preventDefault()
+      pick(matches[active])
+    } else if (event.key === 'Escape') setOpen(false)
+  }
+
+  return (
+    <div className="combobox">
+      <input
+        role="combobox"
+        aria-label={label}
+        aria-expanded={matches.length > 0}
+        aria-controls={listId}
+        aria-activedescendant={matches[active] ? `${listId}-${active}` : undefined}
+        placeholder={label}
+        autoComplete="off"
+        spellCheck={false}
+        required
+        value={value}
+        onChange={(event) => {
+          onChange(event.target.value)
+          setOpen(true)
+          setActive(-1)
+        }}
+        onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={onKeyDown}
+      />
+      {matches.length > 0 && (
+        // preventDefault: elegir una opción no debe sacar el foco antes del click
+        <ul id={listId} role="listbox" aria-label={`Opciones de ${label}`} onMouseDown={(event) => event.preventDefault()}>
+          {matches.map((option, i) => (
+            <li key={option} id={`${listId}-${i}`} role="option" aria-selected={i === active}
+              ref={i === active ? (node) => node?.scrollIntoView?.({ block: 'nearest' }) : undefined}
+              onClick={() => pick(option)}>
+              {option}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}

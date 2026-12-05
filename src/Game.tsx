@@ -1,45 +1,46 @@
 import { useState } from 'react'
+import { Answer, type Feedback } from './components/Answer'
 import { ChallengeView } from './components/ChallengeView'
-import { PlayButton } from './components/PlayButton'
 import { Result } from './components/Result'
 import { SongPhase } from './components/SongPhase'
-import { shareText, type Line } from './lib/game'
+import type { Line } from './lib/game'
 import type { Loaded } from './lib/load'
 
-export function Game({ puzzle, player, albumSongs }: Loaded) {
+export function Game(game: Loaded) {
+  const { puzzle, player, album } = game
   const [step, setStep] = useState(0) // 0: canción; 1..n: desafíos
   const [lines, setLines] = useState<Line[]>([])
-  const [message, setMessage] = useState<string | null>(null)
+  const [feedback, setFeedback] = useState<Feedback | null>(null)
+  const challenge = puzzle.puzzles[step - 1]
+  // La tapa recién se muestra cuando no queda ningún desafío de disco por responder
+  const pending = puzzle.puzzles.slice(feedback ? step : Math.max(step - 1, 0))
+  const revealAlbum = !pending.some((c) => c.type === 'disc')
 
-  function done(line: Line | null, text: string) {
+  function done(line: Line | null, next: Feedback) {
     if (line) setLines([...lines, line])
-    setMessage(text)
+    setFeedback(next)
   }
 
   function next() {
-    setMessage(null)
+    setFeedback(null)
     setStep(step + 1)
   }
 
   function view() {
-    if (message !== null)
-      return (
-        <>
-          <p>{message}</p>
-          <button autoFocus onClick={next}>Continuar</button>
-        </>
-      )
-    if (step === 0) return <SongPhase puzzle={puzzle} onDone={done} />
-    const challenge = puzzle.puzzles[step - 1]
-    if (!challenge) return <Result text={shareText(puzzle.number, lines)} />
-    return <ChallengeView key={step} challenge={challenge} song={puzzle.song} albumSongs={albumSongs} onDone={done} />
+    if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} onContinue={next} />
+    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} onDone={done} />
+    if (!challenge) return <Result number={puzzle.number} lines={lines} album={album} caption={`${puzzle.song} · ${puzzle.band}`} />
+    return <ChallengeView key={step} {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
   }
 
   return (
-    <>
-      <h1>Pistas #{puzzle.number}</h1>
-      <PlayButton player={player} />
+    <main className="app">
+      <header>
+        <h1>Pistas</h1>
+        <span className="soft">#{puzzle.number}</span>
+      </header>
+      {step > 0 && challenge && <p className="soft">Fase 2 · {step} de {puzzle.puzzles.length} · {puzzle.song}</p>}
       {view()}
-    </>
+    </main>
   )
 }

@@ -8,10 +8,10 @@
     "song": "Persiana Americana",
     "hints": ["Es de Argentina", "Es de rock", "Es un trío"],
     "puzzles": [
-      { "type": "disc", "answer": "Signos" },
+      { "type": "disc", "answer": 321882453, "options": [321883646, 321883378, 321882453, 321882524, 321882757, 309452426] },
       { "type": "year", "answer": 1986 },
       { "type": "trackNumber", "answer": 5 },
-      { "type": "arrange", "answer": ["Soda Stereo", "Signos", "Canción Animal", "Sueño Stereo"] },
+      { "type": "arrange", "answer": [321883646, 321882453, 321882757, 309452426] },
       { "type": "anotherSong", "answers": [] }
     ]
   }

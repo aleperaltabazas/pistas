@@ -2,9 +2,9 @@ import type { InputHTMLAttributes, ReactNode } from 'react'
 
 export type Field = InputHTMLAttributes<HTMLInputElement> & { label: string }
 
-type Props = { title: string; fields: Field[]; onAnswer: (values: string[]) => void; children?: ReactNode }
+type Props = { title: ReactNode; fields: Field[]; onAnswer: (values: string[]) => void; hint?: string }
 
-export function Question({ title, fields, onAnswer, children }: Props) {
+export function Question({ title, fields, onAnswer, hint }: Props) {
   return (
     <form
       onSubmit={(event) => {
@@ -15,10 +15,15 @@ export function Question({ title, fields, onAnswer, children }: Props) {
       }}
     >
       <h2>{title}</h2>
-      {fields.map(({ label, ...input }, index) => (
-        <input key={label} name={label} aria-label={label} placeholder={label} required autoComplete="off" autoFocus={index === 0} {...input} />
-      ))}
-      <button>Responder</button> {children}
+      <div className="fields">
+        {fields.map(({ label, ...input }) => (
+          <input key={label} name={label} aria-label={label} placeholder={label} required autoComplete="off" {...input} />
+        ))}
+      </div>
+      {hint && <p className="soft">{hint}</p>}
+      <div className="foot actions">
+        <button className="primary">Responder</button>
+      </div>
     </form>
   )
 }

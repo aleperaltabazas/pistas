@@ -15,6 +15,8 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 - `src/lib/game.ts`: tipos, reglas y puntaje (funciones puras)
 - `src/lib/source.ts`: fuentes de audio (hoy solo iTunes)
 - `src/lib/load.ts`: carga del puzzle y audio (Web Audio)
+- `public/catalog.json`: bandas, discos de estudio y canciones para autocompletar; se regenera con `tools/catalogo.py`
+- `src/lib/catalog.ts`: opciones y búsqueda del autocompletado
 - `src/Game.tsx`: flujo de la partida
 - `src/components/`: pantallas y controles
 - `.github/workflows/deploy.yml`: deploy a Pages en cada push a `main`
@@ -27,13 +29,23 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 
 | `type` | Puntos |
 |---|---|
-| `disc` | 1 |
+| `disc` | 1; `answer` y `options` son IDs de disco de iTunes (`collectionId`), se eligen por tapa |
 | `year` | `max(0, margin - diferencia)`, `margin` por defecto 5 |
-| `trackNumber` | exacto 3, a uno de distancia 1 |
-| `arrange` | 2, todo o nada; `answer` va del más viejo al más nuevo |
+| `trackNumber` | exacto 3, a uno de distancia 1; se ubica la canción en la lista del disco |
+| `arrange` | 2, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
 | `anotherSong` | 2; con `answers: []` se toman los temas del disco desde iTunes |
 
 El resultado compartible muestra `puntos/máximo` y una línea por fase o desafío. La diferencia de años (`±N`) se muestra durante el juego, nunca en el texto compartido.
+
+## Diseño
+
+Estilo "Vinilo" (`src/index.css`): papel crema, disco que gira y púa que baja mientras suena. Pensado primero para celular.
+
+La tapa y el nombre del disco de la canción no se muestran mientras quede un desafío `disc` sin responder. Las tapas salen de iTunes; no se guardan imágenes en el repo.
+
+## Autocompletado
+
+La canción se pide antes que la banda. Sin banda elegida se listan todas las canciones. Si la canción es de una sola banda del catálogo, la banda se completa sola; si es de varias, la lista de bandas se limita a ellas. Una banda autocompletada se descarta al cambiar de canción.
 
 ## Audio
 

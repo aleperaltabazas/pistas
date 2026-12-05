@@ -1,17 +1,46 @@
 import { isSame, type Source } from './game'
 import { get } from './http'
 
+export type Album = { title: string; cover: string }
+
 export type ResolvedSource = {
   audioUrl: string
+  /** Disco de la canción */
+  album: Album & { trackCount: number }
   /** Otros temas del disco; vacío si la fuente no los conoce */
   albumSongs: (current: string) => Promise<string[]>
+  /** Discos por ID, para los desafíos que muestran tapas */
+  albums: (ids: number[]) => Promise<Record<number, Album>>
 }
 
-type ItunesResult = { wrapperType?: string; trackName?: string; previewUrl?: string; collectionId?: number }
+type ItunesResult = {
+  wrapperType?: string
+  trackName?: string
+  previewUrl?: string
+  collectionId?: number
+  collectionName?: string
+  artworkUrl100?: string
+  trackCount?: number
+}
 
 async function lookup(query: string): Promise<ItunesResult[]> {
   const response = await get(`https://itunes.apple.com/lookup?${query}&country=AR`)
   return (await response.json()).results
+}
+
+// Apple devuelve la tapa a 100 px; la misma ruta sirve tamaños mayores (no documentado)
+const toAlbum = (result: ItunesResult): Album => ({
+  title: result.collectionName!,
+  cover: result.artworkUrl100!.replace('100x100bb', '600x600bb'),
+})
+
+async function itunesAlbums(ids: number[]) {
+  if (!ids.length) return {}
+  const results = await lookup(`id=${ids.join(',')}`)
+  const found = new Map(results.filter((r) => r.wrapperType === 'collection').map((r) => [r.collectionId!, toAlbum(r)]))
+  const missing = ids.filter((id) => !found.has(id))
+  if (missing.length) throw new Error(`iTunes no devolvió los discos ${missing.join(', ')}`)
+  return Object.fromEntries(found)
 }
 
 async function itunes(id: number): Promise<ResolvedSource> {
@@ -19,6 +48,7 @@ async function itunes(id: number): Promise<ResolvedSource> {
   if (!track?.previewUrl) throw new Error(`iTunes no tiene preview para ${id}`)
   return {
     audioUrl: track.previewUrl,
+    album: { ...toAlbum(track), trackCount: track.trackCount! },
     albumSongs: async (current) => {
       const results = await lookup(`id=${track.collectionId}&entity=song`)
       return results
@@ -26,6 +56,7 @@ async function itunes(id: number): Promise<ResolvedSource> {
         .map((r) => r.trackName!)
         .filter((name) => !isSame(name, current))
     },
+    albums: itunesAlbums,
   }
 }
 

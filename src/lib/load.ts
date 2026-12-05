@@ -1,9 +1,17 @@
+import type { Catalog } from './catalog'
 import { resolveClip, type Puzzle } from './game'
 import { get } from './http'
-import { resolveSource } from './source'
+import { resolveSource, type Album, type ResolvedSource } from './source'
 
 export type Player = { play: (onEnded: () => void) => void; pause: () => void }
-export type Loaded = { puzzle: Puzzle; player: Player; albumSongs: string[] }
+export type Loaded = {
+  puzzle: Puzzle
+  catalog: Catalog
+  player: Player
+  album: ResolvedSource['album']
+  albums: Record<number, Album>
+  albumSongs: string[]
+}
 
 async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
   const context = new AudioContext()
@@ -42,5 +50,9 @@ export async function loadGame(number: number): Promise<Loaded> {
   const player = await loadPlayer(source.audioUrl, puzzle)
   // Sin la lista del disco el juego sigue; solo se saltea ese desafío
   const albumSongs = await source.albumSongs(puzzle.song).catch(() => [])
-  return { puzzle, player, albumSongs }
+  const ids = puzzle.puzzles.flatMap((c) => (c.type === 'disc' ? c.options : c.type === 'arrange' ? c.answer : []))
+  const albums = await source.albums([...new Set(ids)])
+  // Sin catálogo se puede escribir la respuesta igual, solo que sin sugerencias
+  const catalog: Catalog = await get(`${import.meta.env.BASE_URL}catalog.json`).then((r) => r.json()).catch(() => [])
+  return { puzzle, catalog, player, album: source.album, albums, albumSongs }
 }

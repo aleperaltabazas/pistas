@@ -4,10 +4,12 @@ export type Line = { emoji: string; mark: string; points: number; max: number }
 export type Clip = { start: number; end: number }
 
 export type Challenge =
-  | { type: 'disc'; answer: string }
+  /** answer y options son IDs de disco de la fuente */
+  | { type: 'disc'; answer: number; options: number[] }
   | { type: 'year'; answer: number; margin?: number }
   | { type: 'trackNumber'; answer: number }
-  | { type: 'arrange'; answer: string[] }
+  /** IDs de disco, del más viejo al más nuevo */
+  | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
 
 /** De dónde sale el audio. Para sumar una fuente: agregar su variante acá y resolverla en source.ts */
@@ -26,7 +28,7 @@ export type Puzzle = {
 
 export const SONG_POINTS = [5, 3, 2, 1]
 
-const normalize = (text: string) =>
+export const normalize = (text: string) =>
   text
     .replace(/\s*[([].*?[)\]]/g, '')
     .normalize('NFD')
