@@ -60,6 +60,20 @@ input { width: 100%; font-weight: 400; }
 .combobox li { padding: 10px; border-radius: 4px; font-size: 15px; cursor: pointer; content-visibility: auto; contain-intrinsic-height: auto 22px; }
 .combobox li:hover, .combobox li[aria-selected='true'] { background: var(--accent); color: var(--on); outline: 0; }
 
+.meta { display: flex; align-items: baseline; gap: 2px; }
+/* se lee como el número de juego; el relleno agranda el área para tocar sin mover nada */
+.help { font: 13px var(--body); color: var(--soft); background: none; border: 0; padding: 8px; margin: -8px 0; }
+.help:hover { color: var(--accent); }
+
+/* reglas */
+.overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: #2b1d14b3; animation: velar 160ms backwards; }
+.rules { width: 100%; max-width: 22rem; display: grid; gap: 12px; padding: 22px; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); font-size: 14px; line-height: 1.45; animation: abrir 240ms var(--rebote) backwards; }
+.rules ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rules li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
+.rules li b { margin-left: auto; font: 18px var(--display); color: var(--accent); }
+@keyframes velar { from { opacity: 0; } }
+@keyframes abrir { from { opacity: 0; transform: scale(.88); } }
+
 /* tocadiscos */
 .turntable { display: grid; justify-items: center; gap: 10px; }
 .deck { position: relative; width: 240px; height: 180px; display: grid; place-items: center; }
@@ -83,15 +97,17 @@ small { font-size: 12px; opacity: .65; }
 .hint { min-height: 48px; display: flex; align-items: center; gap: 8px; }
 .locked { opacity: .45; border-style: dashed; }
 .hint.wrong { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-/* la cajita y, afuera, sus dos acciones */
-.hint-row { display: flex; gap: 8px; }
-.hint-row .hint { flex: 1; font-weight: 700; }
-.hint-row button { width: 52px; flex: none; padding: 0; font-size: 20px; box-shadow: 3px 3px 0 var(--ink); }
-.hint-row button { position: relative; }
-.hint-row button::after { content: attr(data-tip); position: absolute; z-index: 4; right: 0; bottom: calc(100% + 8px); padding: 6px 10px; border-radius: 6px; background: var(--ink); color: var(--on); font: 500 12px var(--body); white-space: nowrap; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity 120ms, transform 120ms; }
+.hint.next { font-weight: 700; }
+.hint.next, .hint.locked { letter-spacing: .3em; }
+
+/* responder, revelar y pedir clip */
+.turn { display: flex; gap: 8px; }
+.turn > :first-child { flex: 1; }
+.turn .ask { position: relative; width: 52px; flex: none; padding: 0; font-size: 20px; box-shadow: 3px 3px 0 var(--ink); }
+.ask::after { content: attr(data-tip); position: absolute; z-index: 4; right: 0; bottom: calc(100% + 8px); padding: 6px 10px; border-radius: 6px; background: var(--ink); color: var(--on); font: 500 12px var(--body); white-space: nowrap; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity 120ms, transform 120ms; }
 /* solo con mouse o teclado: en pantallas táctiles el hover queda pegado después de tocar */
-@media (hover: hover) { .hint-row button:hover::after { opacity: 1; transform: none; } }
-.hint-row button:focus-visible::after { opacity: 1; transform: none; }
+@media (hover: hover) { .ask:hover::after { opacity: 1; transform: none; } }
+.ask:focus-visible::after { opacity: 1; transform: none; }
 .hint.extra { width: 100%; text-align: left; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
 .hint.extra span { margin-left: auto; }
 
@@ -139,4 +155,4 @@ ol button { width: 100%; display: flex; align-items: center; gap: 10px; text-ali
 .score small { font-size: 26px; color: var(--soft); }
 pre { margin: 0; font: 17px/1.55 var(--body); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 18px; }
 
-@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .points .hit b { animation: none; } .change { display: none; } .order.sorting li, .tracks.sorting button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .points .hit b { animation: none; } .change { display: none; } .overlay, .rules { animation: none; } .order.sorting li, .tracks.sorting button { transition: none; } }

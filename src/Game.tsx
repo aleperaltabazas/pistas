@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { Answer } from './components/Answer'
 import { ChallengeView } from './components/ChallengeView'
 import { Result } from './components/Result'
+import { Rules } from './components/Rules'
 import { Score } from './components/Score'
 import { SongPhase } from './components/SongPhase'
 import { songValue, type Line, type Slot } from './lib/game'
 import type { Loaded } from './lib/load'
-import { loadProgress, saveProgress, type Feedback, type Progress } from './lib/progress'
+import { hasSeenRules, loadProgress, markRulesSeen, saveProgress, type Feedback, type Progress } from './lib/progress'
 import { effectFor, type ScreenType } from './lib/transitions'
 import { useTransition } from './components/useTransition'
 
@@ -14,6 +15,12 @@ export function Game(game: Loaded) {
   const { puzzle, player, album } = game
   const [progress, setProgress] = useState(() => loadProgress(puzzle))
   const { step, slots, lines, feedback } = progress
+  const [showRules, setShowRules] = useState(() => !hasSeenRules())
+
+  function closeRules() {
+    markRulesSeen()
+    setShowRules(false)
+  }
   const challenge = puzzle.puzzles[step - 1]
   // mientras la canción sigue en juego, cuenta lo que todavía vale
   const score = lines.length ? lines.reduce((sum, line) => sum + line.points, 0) : songValue(slots)
@@ -53,21 +60,27 @@ export function Game(game: Loaded) {
   }
 
   return (
-    <main className="app">
-      <header>
-        <h1>Pistas</h1>
-        <span className="soft">#{puzzle.number}</span>
-      </header>
-      <Score value={score} />
-      <div
-        key={`${step}-${screen}`}
-        data-testid="screen"
-        className={`screen fx-${effectFor({ type: screen })}${leaving ? ' leaving' : ''}`}
-        inert={leaving}
-      >
-        {step > 0 && challenge && <p className="soft">{`${step} de ${puzzle.puzzles.length} · ${puzzle.song}`}</p>}
-        {view()}
-      </div>
-    </main>
+    <>
+      <main className="app" inert={showRules}>
+        <header>
+          <h1>Pistas</h1>
+          <div className="meta">
+            <button className="help" aria-label="Cómo se juega" onClick={() => setShowRules(true)}>?</button>
+            <span className="soft">#{puzzle.number}</span>
+          </div>
+        </header>
+        <Score value={score} />
+        <div
+          key={`${step}-${screen}`}
+          data-testid="screen"
+          className={`screen fx-${effectFor({ type: screen })}${leaving ? ' leaving' : ''}`}
+          inert={leaving}
+        >
+          {step > 0 && challenge && <p className="soft">{`${step} de ${puzzle.puzzles.length} · ${puzzle.song}`}</p>}
+          {view()}
+        </div>
+      </main>
+      {showRules && <Rules onClose={closeRules} />}
+    </>
   )
 }

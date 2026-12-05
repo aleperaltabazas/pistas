@@ -8,11 +8,9 @@ type Props = {
   /** Es el lugar que toca llenar ahora */
   next: boolean
   clip: { number: number; playing: boolean; onToggle: () => void }
-  canAskClip: boolean
-  onAsk: (type: 'text' | 'audio') => void
 }
 
-export function HintRow({ number, slot, hint, next, clip, canAskClip, onAsk }: Props) {
+export function HintRow({ number, slot, hint, next, clip }: Props) {
   if (slot?.type === 'text') return <div className="hint">{hint}</div>
   if (slot?.type === 'miss') return <div className="hint wrong">{`${SLOT_EMOJI.miss} ${slot.guess}`}</div>
   if (slot?.type === 'audio')
@@ -22,16 +20,10 @@ export function HintRow({ number, slot, hint, next, clip, canAskClip, onAsk }: P
         <span>{clip.playing ? '⏸' : '▶'}</span>
       </button>
     )
-  if (!next) return <div className="hint locked">Pista {number}</div>
+  // no se nombra como pista: ese lugar también se puede gastar arriesgando
   return (
-    <div className="hint-row">
-      <div className="hint next">Pista {number}</div>
-      <button type="button" aria-label="Revelar pista" data-tip="Revelar una pista" onClick={() => onAsk('text')}>
-        💡
-      </button>
-      <button type="button" className="primary" aria-label="Pedir clip" data-tip="Escuchar otro clip" disabled={!canAskClip} onClick={() => onAsk('audio')}>
-        {SLOT_EMOJI.audio}
-      </button>
+    <div className={next ? 'hint next' : 'hint locked'} aria-label={`Lugar ${number} sin usar`}>
+      ?????
     </div>
   )
 }

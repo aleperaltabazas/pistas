@@ -24,7 +24,7 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 
 ## Reglas del juego
 
-**Fase 1:** adivinar banda y canción. Vale 20 puntos. Hay 3 oportunidades más un intento final; cada oportunidad se gasta en arriesgar y errar (−1, no revela nada), pedir una pista de texto (−2) o pedir un clip más (−4), y ocupa en orden uno de los 3 lugares de pista: ahí se ve la respuesta errada, el texto o el clip. La pista de texto es la de ese lugar; las de lugares ocupados por otra cosa se pierden. Solo el lugar que toca ofrece "Revelar" y "Clip". El botón de arriba reproduce siempre el clip original; cada clip pedido se escucha tocando su lugar. En el intento final solo se puede responder o rendirse; si falla, suma 0 y se pasa igual a la fase 2. El resultado compartible muestra el camino: ❌ error, 📝 pista, 🔊 clip, ✅ acierto (`📝❌🔊✅`).
+**Fase 1:** adivinar banda y canción. Vale 20 puntos. Hay 3 oportunidades más un intento final; cada oportunidad se gasta en arriesgar y errar (−1, no revela nada), pedir una pista de texto (−2) o pedir un clip más (−4), y ocupa en orden uno de los 3 lugares de pista: ahí se ve la respuesta errada, el texto o el clip. La pista de texto es la de ese lugar; las de lugares ocupados por otra cosa se pierden. Revelar (💡) y pedir clip (🔊) están al lado de Responder y llenan el lugar que sigue; en el intento final los reemplaza "Rendirse". El botón de arriba reproduce siempre el clip original; cada clip pedido se escucha tocando su lugar. En el intento final solo se puede responder o rendirse; si falla, suma 0 y se pasa igual a la fase 2. El resultado compartible muestra el camino: ❌ error, 📝 pista, 🔊 clip, ✅ acierto (`📝❌🔊✅`).
 
 **Fase 2:** una sola oportunidad por desafío. Cada puzzle elige cuáles usa y en qué orden (`puzzles[]`).
 
@@ -73,6 +73,10 @@ Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skil
 - Las pruebas de pantalla (`src/App.test.tsx`) simulan `fetch` y `AudioContext`; el audio real se verifica a mano.
 - Rutas relativas (`base: './'`): usar `import.meta.env.BASE_URL` para archivos de `public/`.
 - La configuración del repositorio remoto y de GitHub la maneja el dueño del proyecto; trabajar solo en local salvo pedido explícito.
+
+## Reglas para quien juega
+
+La primera visita abre un cuadro "Cómo se juega" (`src/components/Rules.tsx`); el `?` antes del número lo vuelve a abrir. Los puntos que muestra salen de las constantes de `game.ts`; si cambian las reglas, revisar también el texto.
 
 ## Puntaje
 

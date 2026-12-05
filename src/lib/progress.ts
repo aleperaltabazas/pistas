@@ -48,3 +48,21 @@ export function clearProgress(puzzle: Puzzle) {
     // ídem
   }
 }
+
+const RULES_KEY = 'pistas:reglas-vistas'
+
+export function hasSeenRules() {
+  try {
+    return localStorage.getItem(RULES_KEY) !== null
+  } catch {
+    return false
+  }
+}
+
+export function markRulesSeen() {
+  try {
+    localStorage.setItem(RULES_KEY, '1')
+  } catch {
+    // sin almacenamiento se vuelven a mostrar la próxima vez
+  }
+}

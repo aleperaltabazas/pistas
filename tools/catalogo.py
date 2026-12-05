@@ -238,7 +238,37 @@ DISCOGRAFIAS = {
         (6811087307, "Canciones del Huracán", 2007), (1876306090, "Obsesionario", 2010),
         (1876246394, "Destinología", 2013), (1443796498, "Hola Mundo", 2015),
         (1849166103, "El Regreso", 2025)]),
+    # Artistas sumados a partir de una playlist: solo los discos que surgen de ella.
+    "AC/DC": (5040714, [(574050396, "Back in Black", 1980)]),
+    "Avenged Sevenfold": (6766228, [
+        (65621096, "City of Evil", 2005), (266612870, "Avenged Sevenfold", 2007),
+        (378658663, "Nightmare", 2010), (672046408, "Hail to the King", 2013)]),
+    "Deep Purple": (135532, [(696798568, "Deep Purple in Rock", 1970)]),
+    "Dire Straits": (648427, [(1565391787, "Brothers in Arms", 1985)]),
+    "Genesis": (95966, [(294810249, "Selling England by the Pound", 1973)]),
+    "Green Day": (954266, [
+        (210274067, "Kerplunk", 1991), (1160081985, "Dookie", 1994),
+        (1159778204, "Nimrod", 1997), (1160081195, "Warning", 2000),
+        (1161539183, "American Idiot", 2004), (1156547094, "¡Uno!", 2012),
+        (1156548651, "¡Dos!", 2012), (1156539533, "¡Tré!", 2012),
+        (1140560324, "Revolution Radio", 2016),
+        (1478976850, "Father of All Motherfuckers", 2020)]),
+    "Pink Floyd": (487143, [
+        (1665303755, "The Dark Side of the Moon", 1973), (1065975633, "The Wall", 1979)]),
+    "The Clash": (522000, [
+        # "I Fought the Law" salió en este EP; la edición estadounidense de "The Clash" no está.
+        (1606178446, "The Cost of Living", 1979), (684811762, "London Calling", 1979),
+        (685585931, "Combat Rock", 1982)]),
+    "The Doors": (1248588, [
+        (1622467535, "Morrison Hotel", 1970), (1622471682, "L.A. Woman", 1971)]),
 }
+
+# Ediciones ampliadas de las que solo interesan los primeros N temas. "Black Night" fue un
+# single suelto: es el octavo tema de la edición aniversario de "In Rock", antes de los extras.
+RECORTES = {696798568: 8}
+
+# Discos cuyo trackCount cuenta un ítem que no es una canción (están todos los temas).
+CON_EXTRAS = {574050396, 1065975633, 1478976850}
 
 # Erratas de acentuación recurrentes en los metadatos de la tienda.
 ERRATAS = {
@@ -249,7 +279,7 @@ ERRATAS = {
 }
 
 SUFIJO_EDICION = re.compile(
-    r"\s*[\(\[][^()\[\]]*(?:remaster|instrumental version|\bblank\b)[^()\[\]]*[\)\]]"
+    r"\s*[\(\[][^()\[\]]*(?:remaster|stereo mix|instrumental version|\bblank\b)[^()\[\]]*[\)\]]"
     r"|\s+-\s+[^-]*remaster[^-]*$",
     re.IGNORECASE)
 SUFIJO_EXTRA = re.compile(r"\s*[\(\[][^()\[\]]*(?:en vivo|\blive\b|\bdemo\b|bonus)[^()\[\]]*[\)\]]",
@@ -364,9 +394,10 @@ def main():
             if info.get("artistId") not in validos and banda not in info.get("artistName", ""):
                 if i != 859237114:  # La La La (Páez & Spinetta)
                     problemas.append(f"{banda}: '{titulo}' figura como {info.get('artistName')}")
-            if not completo(i, discos, temas):
+            if i not in CON_EXTRAS and not completo(i, discos, temas):
                 problemas.append(f"{banda}: '{titulo}' trae {len(temas[i])}/{info['trackCount']} temas")
-            canciones = depurar([limpiar(temas[i][k]) for k in sorted(temas[i])])
+            claves = sorted(temas[i])[:RECORTES.get(i)]
+            canciones = depurar([limpiar(temas[i][k]) for k in claves])
             albums.append({"itunesId": i, "title": titulo, "year": anio, "songs": canciones})
             real = int(info.get("releaseDate", "0000")[:4])
             if real != anio:

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { bandOptions, bandsPlaying, songOptions, type Catalog } from '../lib/catalog'
-import { isSame, SLOT_COUNT, songLine, type Line, type Puzzle, type Slot } from '../lib/game'
+import { isSame, SLOT_COUNT, SLOT_EMOJI, songLine, type Line, type Puzzle, type Slot } from '../lib/game'
 import type { Player } from '../lib/load'
 import type { Feedback } from '../lib/progress'
 import { Combobox } from './Combobox'
@@ -76,8 +76,7 @@ export function SongPhase({ puzzle, catalog, player, slots, onSpend, onDone }: P
         const clip = slots.slice(0, i + 1).filter((slot) => slot.type === 'audio').length
         return (
           <HintRow key={i} number={i + 1} hint={hint} slot={slots[i]} next={i === slots.length}
-            clip={{ number: clip + 1, playing: audio.playing === clip, onToggle: () => audio.toggle(clip) }}
-            canAskClip={unlocked < player.clips} onAsk={ask} />
+            clip={{ number: clip + 1, playing: audio.playing === clip, onToggle: () => audio.toggle(clip) }} />
         )
       })}
       {missed && (
@@ -97,9 +96,21 @@ export function SongPhase({ puzzle, catalog, player, slots, onSpend, onDone }: P
           <Combobox label="Canción" options={songs} value={song} onChange={chooseSong} />
           <Combobox label="Banda" options={bands} value={band.name} onChange={(name) => setBand({ name, auto: false })} />
         </div>
-        <div className="actions">
+        {/* las tres formas de gastar un turno, juntas */}
+        <div className="turn">
           <button className="primary">Responder</button>
-          {full && <button type="button" onClick={() => finish(false)}>Rendirse</button>}
+          {full ? (
+            <button type="button" onClick={() => finish(false)}>Rendirse</button>
+          ) : (
+            <>
+              <button type="button" className="ask" aria-label="Revelar pista" data-tip="Revelar una pista" onClick={() => ask('text')}>
+                💡
+              </button>
+              <button type="button" className="ask primary" aria-label="Pedir clip" data-tip="Escuchar otro clip" disabled={unlocked >= player.clips} onClick={() => ask('audio')}>
+                {SLOT_EMOJI.audio}
+              </button>
+            </>
+          )}
         </div>
       </form>
     </>

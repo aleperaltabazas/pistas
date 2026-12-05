@@ -63,6 +63,8 @@ const catalog = [
 ]
 
 beforeEach(() => {
+  // salvo en las pruebas de las reglas, quien juega ya las vio
+  localStorage.setItem('pistas:reglas-vistas', '1')
   served = puzzle
   plan = { '2000-01-01': 'x' }
   vi.stubGlobal('AudioContext', FakeAudioContext)
@@ -342,8 +344,8 @@ describe('oportunidades de la canción', () => {
     render(<App />)
     await guess('La grasa de las capitales', 'Serú Girán')
     expect(rows()[0]).toBe('❌ La grasa de las capitales · Serú Girán')
-    expect(rows()[1]).toBe('Pista 2')
-    expect(rows()[2]).toBe('Pista 3')
+    expect(rows()[1]).toBe('?????')
+    expect(rows()[2]).toBe('?????')
     await click('Revelar pista')
     await click('Pedir clip')
     expect(rows()[0]).toBe('❌ La grasa de las capitales · Serú Girán')
@@ -370,23 +372,24 @@ describe('oportunidades de la canción', () => {
   })
 
   const button = (name: string) => screen.getByRole('button', { name })
-  const boxBeside = (name: string) => button(name).closest('.hint-row')?.querySelector('.hint')?.textContent
+  const nextBox = () => [...document.querySelectorAll('.hint')].findIndex((box) => box.classList.contains('next'))
 
-  test('solo el lugar que sigue ofrece revelar la pista o pedir clip', async () => {
+  test('revelar y pedir clip están junto a Responder, y llenan el lugar que sigue', async () => {
     render(<App />)
     await screen.findByTestId('turntable')
-    expect(screen.getAllByRole('button', { name: 'Revelar pista' })).toHaveLength(1)
-    // los botones van al lado de la cajita, no adentro
-    expect(button('Revelar pista').closest('.hint')).toBeNull()
-    expect(boxBeside('Revelar pista')).toBe('Pista 1')
+    for (const name of ['Revelar pista', 'Pedir clip']) {
+      expect(screen.getAllByRole('button', { name })).toHaveLength(1)
+      expect(button(name).parentElement).toBe(button('Responder').parentElement)
+    }
     expect(button('Revelar pista').textContent).toBe('💡')
     expect(button('Pedir clip').textContent).toBe('🔊')
     expect(button('Pedir clip').classList.contains('primary')).toBe(true)
     expect(button('Revelar pista').dataset.tip).toBe('Revelar una pista')
     expect(button('Pedir clip').dataset.tip).toBe('Escuchar otro clip')
+    expect(screen.queryByText(/Pista \d/)).toBeNull()
+    expect(nextBox()).toBe(0)
     await click('Revelar pista')
-    expect(screen.getAllByRole('button', { name: 'Pedir clip' })).toHaveLength(1)
-    expect(boxBeside('Pedir clip')).toBe('Pista 2')
+    expect(nextBox()).toBe(1)
   })
 
   test('pedir clip lo deja en su lugar y lo reproduce', async () => {
@@ -416,6 +419,7 @@ describe('oportunidades de la canción', () => {
     render(<App />)
     for (let i = 0; i < 3; i++) await wrong()
     for (const name of ['Revelar pista', 'Pedir clip']) expect(screen.queryByRole('button', { name })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Rendirse' }).parentElement).toBe(screen.getByRole('button', { name: 'Responder' }).parentElement)
     await wrong()
     expect(await screen.findByText('No salió')).toBeTruthy()
   })
@@ -451,7 +455,7 @@ describe('puntaje', () => {
     expect(score()).toBe('Puntaje: 20')
     expect(change()).toBeNull()
     // la cabecera es una fila con el título y el número; el puntaje va debajo de toda ella
-    expect(screen.getByText('#1').parentElement!.tagName).toBe('HEADER')
+    expect(screen.getByText('#1').closest('header')).toBeTruthy()
     expect(screen.getByTestId('score').closest('header')).toBeNull()
   })
 
@@ -498,5 +502,54 @@ describe('puntaje', () => {
     await screen.findByTestId('turntable')
     expect(score()).toBe('Puntaje: 18')
     expect(change()).toBeNull()
+  })
+})
+
+describe('reglas', () => {
+  const firstVisit = () => localStorage.removeItem('pistas:reglas-vistas')
+  const rules = () => screen.queryByRole('dialog', { name: 'Cómo se juega' })
+
+  test('la primera vez se abren solas, con el juego bloqueado detrás', async () => {
+    firstVisit()
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(rules()).toBeTruthy()
+    expect(screen.getByRole('main', { hidden: true }).hasAttribute('inert')).toBe(true)
+    expect(rules()!.textContent).toMatch(/20 puntos.*−1.*−2.*−4/s)
+  })
+
+  test('una vez cerradas no vuelven a abrirse solas', async () => {
+    firstVisit()
+    render(<App />)
+    await click('¡A jugar!')
+    expect(rules()).toBeNull()
+    expect(screen.getByRole('main').hasAttribute('inert')).toBe(false)
+    reload()
+    await screen.findByTestId('turntable')
+    expect(rules()).toBeNull()
+  })
+
+  test('el signo de pregunta va antes del número de juego', async () => {
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(screen.getByText('#1').parentElement!.textContent).toBe('?#1')
+  })
+
+  test('el signo de pregunta las vuelve a mostrar, y Escape las cierra', async () => {
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(rules()).toBeNull()
+    await click('Cómo se juega')
+    expect(rules()).toBeTruthy()
+    await user.keyboard('{Escape}')
+    expect(rules()).toBeNull()
+  })
+
+  test('abrir las reglas no pierde lo que se estaba escribiendo', async () => {
+    render(<App />)
+    await user.type(await screen.findByLabelText('Canción'), 'persi')
+    await click('Cómo se juega')
+    await click('¡A jugar!')
+    expect((screen.getByLabelText('Canción') as HTMLInputElement).value).toBe('persi')
   })
 })
