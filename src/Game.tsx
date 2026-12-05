@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Answer } from './components/Answer'
 import { ChallengeView } from './components/ChallengeView'
 import { Result } from './components/Result'
+import { Score } from './components/Score'
 import { SongPhase } from './components/SongPhase'
-import type { Line, Slot } from './lib/game'
+import { songValue, type Line, type Slot } from './lib/game'
 import type { Loaded } from './lib/load'
 import { loadProgress, saveProgress, type Feedback, type Progress } from './lib/progress'
 import { effectFor, type ScreenType } from './lib/transitions'
@@ -14,6 +15,8 @@ export function Game(game: Loaded) {
   const [progress, setProgress] = useState(() => loadProgress(puzzle))
   const { step, slots, lines, feedback } = progress
   const challenge = puzzle.puzzles[step - 1]
+  // mientras la canción sigue en juego, cuenta lo que todavía vale
+  const score = lines.length ? lines.reduce((sum, line) => sum + line.points, 0) : songValue(slots)
   const { leaving, leaveThen } = useTransition()
   const screen: ScreenType = feedback ? 'answer' : step === 0 ? 'song' : (challenge?.type ?? 'result')
   // La tapa recién se muestra cuando no queda ningún desafío de disco por responder
@@ -55,6 +58,7 @@ export function Game(game: Loaded) {
         <h1>Pistas</h1>
         <span className="soft">#{puzzle.number}</span>
       </header>
+      <Score value={score} />
       <div
         key={`${step}-${screen}`}
         data-testid="screen"

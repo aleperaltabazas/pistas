@@ -74,6 +74,10 @@ Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skil
 - Rutas relativas (`base: './'`): usar `import.meta.env.BASE_URL` para archivos de `public/`.
 - La configuración del repositorio remoto y de GitHub la maneja el dueño del proyecto; trabajar solo en local salvo pedido explícito.
 
+## Puntaje
+
+Debajo de la cabecera, alineado a la derecha, se muestra "Puntaje: N" durante toda la partida (`src/components/Score.tsx`): mientras la canción está en juego es lo que todavía vale; después, lo acumulado. Cada baja muestra lo descontado en rojo, cayendo; cada suma, lo ganado en verde, subiendo. Los dos se desvanecen.
+
 ## Progreso
 
 Se guarda por puzzle en `localStorage` (`src/lib/progress.ts`): oportunidades gastadas, puntos y pantalla actual. Se descarta si cambian la fuente o los desafíos de ese puzzle. En desarrollo, `?reset` vuelve a empezar (por ejemplo `?n=2&reset`). Los órdenes aleatorios y lo escrito sin enviar no se guardan.

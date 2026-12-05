@@ -28,6 +28,18 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 
 header { display: flex; justify-content: space-between; align-items: baseline; }
 h1 { margin: 0; font: 34px/1 var(--display); }
+.points { position: relative; align-self: flex-end; margin-top: -10px; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.points b { display: inline-block; min-width: 1.4em; text-align: right; font: 19px var(--display); font-variant-numeric: tabular-nums; }
+.points .hit b { animation: golpe 260ms var(--rebote); }
+@keyframes golpe { from { transform: scale(1.7); color: var(--accent); } }
+.points .hit.gain b { animation-name: golpe-verde; }
+@keyframes golpe-verde { from { transform: scale(1.7); color: #23803f; } }
+/* lo perdido cae desde el número; lo ganado sube. Los dos se desvanecen */
+.change { position: absolute; z-index: 6; right: 0; font: 20px var(--display); pointer-events: none; }
+.change.loss { top: 75%; color: #c4231c; animation: caer 800ms cubic-bezier(.3, .5, .6, 1) forwards; }
+.change.gain { bottom: 75%; color: #23803f; animation: subir 800ms cubic-bezier(.3, .5, .6, 1) forwards; }
+@keyframes caer { from { opacity: 1; transform: translateY(0); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(34px); } }
+@keyframes subir { from { opacity: 1; transform: translateY(0); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-34px); } }
 h2 { margin: 0; font: 23px/1.2 var(--display); }
 p { margin: 0; }
 .soft { font-size: 13px; color: var(--soft); text-align: center; }
@@ -64,11 +76,6 @@ input { width: 100%; font-weight: 400; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .play { padding: 12px 30px; }
 
-.tries { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 6px; }
-.tries span, .tries strong { text-align: center; padding: 5px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 6px; }
-.tries strong { font: 15px var(--display); border-color: transparent; text-align: left; }
-.tries .used { background: var(--ink); color: var(--on); }
-.tries .current { background: var(--accent); color: var(--on); }
 .miss { text-align: center; font-weight: 700; color: var(--accent); animation: sacudir 300ms; }
 @keyframes sacudir { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 small { font-size: 12px; opacity: .65; }
@@ -132,4 +139,4 @@ ol button { width: 100%; display: flex; align-items: center; gap: 10px; text-ali
 .score small { font-size: 26px; color: var(--soft); }
 pre { margin: 0; font: 17px/1.55 var(--body); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 18px; }
 
-@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .order.sorting li, .tracks.sorting button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .points .hit b { animation: none; } .change { display: none; } .order.sorting li, .tracks.sorting button { transition: none; } }

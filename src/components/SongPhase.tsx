@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { bandOptions, bandsPlaying, songOptions, type Catalog } from '../lib/catalog'
-import { isSame, SLOT_COUNT, SLOT_EMOJI, songLine, songValue, type Line, type Puzzle, type Slot } from '../lib/game'
+import { isSame, SLOT_COUNT, songLine, type Line, type Puzzle, type Slot } from '../lib/game'
 import type { Player } from '../lib/load'
 import type { Feedback } from '../lib/progress'
 import { Combobox } from './Combobox'
@@ -24,7 +24,6 @@ export function SongPhase({ puzzle, catalog, player, slots, onSpend, onDone }: P
   const full = slots.length >= SLOT_COUNT
   const [missed, setMissed] = useState(false)
   const left = SLOT_COUNT + 1 - slots.length
-  const value = songValue(slots)
   const [song, setSong] = useState('')
   // auto: la completó el juego a partir de la canción, no la eligió la persona
   const [band, setBand] = useState({ name: '', auto: false })
@@ -72,14 +71,6 @@ export function SongPhase({ puzzle, catalog, player, slots, onSpend, onDone }: P
   return (
     <>
       <Turntable spinning={audio.playing !== null} playing={audio.playing === 0} onToggle={() => audio.toggle(0)} />
-      <div className="tries" aria-label={`Intento ${slots.length + 1} de ${SLOT_COUNT + 1}, vale ${value} puntos`}>
-        <strong>Vale {value}</strong>
-        {Array.from({ length: SLOT_COUNT }, (_, i) => (
-          <span key={i} className={slots[i] ? 'used' : i === slots.length ? 'current' : ''}>
-            {slots[i] ? SLOT_EMOJI[slots[i].type] : i + 1}
-          </span>
-        ))}
-      </div>
       {puzzle.hints.map((hint, i) => {
         // cada oportunidad ocupa el lugar de la pista que le toca en orden: si no se pidió texto, esa pista se pierde
         const clip = slots.slice(0, i + 1).filter((slot) => slot.type === 'audio').length

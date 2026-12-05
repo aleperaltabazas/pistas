@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import App from './App'
@@ -257,6 +257,9 @@ test('al cambiar de pantalla la anterior sale antes de que entre la siguiente', 
   expect(screenEl().classList.contains('fx-right')).toBe(true)
 })
 
+const score = () => screen.getByTestId('score').textContent
+const change = () => screen.queryByTestId('score-change')?.textContent ?? null
+
 const reload = () => {
   cleanup()
   render(<App />)
@@ -268,7 +271,7 @@ test('recargar no devuelve los intentos gastados', async () => {
   await click('Revelar pista')
   reload()
   expect(await screen.findByText('Es de rock')).toBeTruthy()
-  expect(screen.getByLabelText('Intento 3 de 4, vale 16 puntos')).toBeTruthy()
+  expect(score()).toBe('Puntaje: 16')
 })
 
 test('recargar apenas se responde conserva la respuesta, y se puede seguir', async () => {
@@ -318,7 +321,7 @@ describe('oportunidades de la canción', () => {
     render(<App />)
     await wrong()
     expect(screen.getByRole('status').textContent).toBe('No es. Te quedan 3 intentos.')
-    expect(screen.getByLabelText('Intento 2 de 4, vale 19 puntos')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 19')
     expect(screen.queryByText('Es de Argentina')).toBeNull()
     expect((screen.getByLabelText('Canción') as HTMLInputElement).value).toBe('')
   })
@@ -345,7 +348,7 @@ describe('oportunidades de la canción', () => {
     expect(rows()[1]).toBe('Es de rock')
     expect(rows()[2]).toMatch(/Clip 2/)
     expect(screen.queryByText('Es de Argentina')).toBeNull()
-    expect(screen.getByLabelText('Intento 4 de 4, vale 13 puntos')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 13')
   })
 
   test('las respuestas erradas siguen a la vista al recargar', async () => {
@@ -392,7 +395,7 @@ describe('oportunidades de la canción', () => {
     // el botón de arriba sigue siendo el del clip original
     expect(button('▶ Escuchar')).toBeTruthy()
     expect(screen.getByTestId('turntable').classList.contains('playing')).toBe(true)
-    expect(screen.getByLabelText('Intento 2 de 4, vale 16 puntos')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 16')
   })
 
   test('arriba suena el clip original y en su lugar cada clip pedido', async () => {
@@ -435,6 +438,63 @@ describe('oportunidades de la canción', () => {
     await wrong()
     reload()
     expect(await screen.findByRole('button', { name: 'Escuchar clip 2' })).toBeTruthy()
-    expect(screen.getByLabelText('Intento 3 de 4, vale 15 puntos')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 15')
+  })
+})
+
+describe('puntaje', () => {
+  test('arranca en 20, sin cambios a la vista', async () => {
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(score()).toBe('Puntaje: 20')
+    expect(change()).toBeNull()
+    // la cabecera es una fila con el título y el número; el puntaje va debajo de toda ella
+    expect(screen.getByText('#1').parentElement!.tagName).toBe('HEADER')
+    expect(screen.getByTestId('score').closest('header')).toBeNull()
+  })
+
+  test('cada descuento aparece en el momento y se va al terminar la animación', async () => {
+    render(<App />)
+    await click('Revelar pista')
+    expect(change()).toBe('−2')
+    expect(screen.getByTestId('score-change').classList.contains('loss')).toBe(true)
+    await click('Pedir clip')
+    expect(change()).toBe('−4')
+    // jsdom no tiene AnimationEvent, así que React escucha el nombre con prefijo
+    fireEvent(screen.getByTestId('score-change'), new Event('webkitAnimationEnd', { bubbles: true }))
+    expect(change()).toBeNull()
+    await user.type(screen.getByLabelText('Canción'), 'otra')
+    await user.type(screen.getByLabelText('Banda'), 'otra')
+    await click('Responder')
+    expect(change()).toBe('−1')
+    expect(score()).toBe('Puntaje: 13')
+  })
+
+  test('sigue entre fases: no adivinar lo deja en 0 y los desafíos suman', async () => {
+    served = { ...puzzle, puzzles: [{ type: 'year', answer: 1986 }] }
+    render(<App />)
+    await giveUp()
+    await screen.findByText('No salió +0')
+    expect(score()).toBe('Puntaje: 0')
+    expect(change()).toBe('−14')
+    await click('Continuar')
+    await user.clear(await screen.findByLabelText('Año'))
+    await type('Año', '1986')
+    await click('Responder')
+    // en la segunda fase el sello no repite los puntos: ya se ven arriba
+    await screen.findByText('¡Bien!')
+    expect(score()).toBe('Puntaje: 5')
+    // lo ganado se muestra en verde
+    expect(change()).toBe('+5')
+    expect(screen.getByTestId('score-change').classList.contains('gain')).toBe(true)
+  })
+
+  test('al recargar no repite el descuento', async () => {
+    render(<App />)
+    await click('Revelar pista')
+    reload()
+    await screen.findByTestId('turntable')
+    expect(score()).toBe('Puntaje: 18')
+    expect(change()).toBeNull()
   })
 })

@@ -19,7 +19,7 @@ const STAMPS = { '✅': '¡Bien!', '🟨': '¡Casi!', '❌': 'No' }
 
 export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, albumSongs, onDone }: Props) {
   function done(emoji: string, { points, max, mark }: Score, detail: string) {
-    onDone({ emoji, mark, points, max }, { stamp: `${STAMPS[mark]} +${points}`, detail })
+    onDone({ emoji, mark, points, max }, { stamp: STAMPS[mark], detail })
   }
   const allOrNothing = (ok: boolean, max: number): Score => ({ points: ok ? max : 0, max, mark: ok ? '✅' : '❌' })
   const sleeve = revealAlbum && <Sleeve album={album} />
