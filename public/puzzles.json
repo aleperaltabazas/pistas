@@ -1,0 +1,18 @@
+[
+  {
+    "number": 1,
+    "id": "persiana-americana-sodastereo",
+    "itunesId": 321882520,
+    "clip": { "start": 0, "end": 5 },
+    "band": "Soda Stereo",
+    "song": "Persiana Americana",
+    "hints": ["Es de Argentina", "Es de rock", "Es un trío"],
+    "puzzles": [
+      { "type": "disc", "answer": "Signos" },
+      { "type": "year", "answer": 1986 },
+      { "type": "trackNumber", "answer": 5 },
+      { "type": "arrange", "answer": ["Soda Stereo", "Signos", "Canción Animal", "Sueño Stereo"] },
+      { "type": "anotherSong", "answers": [] }
+    ]
+  }
+]

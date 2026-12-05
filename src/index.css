@@ -1,0 +1,8 @@
+body { font-family: system-ui, sans-serif; max-width: 30rem; margin: 2rem auto; padding: 0 1rem; background: #14161c; color: #eee; }
+button, input { font: inherit; padding: .6rem .9rem; border-radius: .4rem; border: 1px solid #555; background: #242834; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+input { width: 100%; box-sizing: border-box; margin-bottom: .5rem; }
+li { margin-bottom: .4rem; }
+li button { padding: .1rem .6rem; margin-left: .4rem; }
+pre { background: #242834; padding: 1rem; border-radius: .4rem; }
