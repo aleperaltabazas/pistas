@@ -14,5 +14,19 @@
       { "type": "arrange", "answer": [321883646, 321882453, 321882757, 309452426] },
       { "type": "anotherSong", "answers": [] }
     ]
+  },
+  {
+    "number": 2,
+    "id": "de-musica-ligera-sodastereo",
+    "source": { "type": "itunes", "itunesId": 321882958 },
+    "clip": { "start": 22, "end": 23 },
+    "band": "Soda Stereo",
+    "song": "De Música Ligera",
+    "hints": ["Posiblemente la canción más popular del rock argentino", "«gracias totales»", "No es pesada"],
+    "puzzles": [
+      { "type": "arrange", "answer": [321883646, 321882453, 321882757, 321884222] },
+      { "type": "year", "answer": 1990 },
+      { "type": "anotherSong", "answers": [] }
+    ]
   }
 ]

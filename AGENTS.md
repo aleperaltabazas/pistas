@@ -62,6 +62,8 @@ La canción se pide antes que la banda. Sin banda elegida se listan todas las ca
 
 ## Puzzles
 
+Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skills/armar-puzzle/`).
+
 Se juega el último de la lista, o uno puntual con `?n=<number>`. Ordenar los desafíos de modo que uno no revele la respuesta de otro (por ejemplo, `arrange` después de `disc`).
 
 ## Convenciones

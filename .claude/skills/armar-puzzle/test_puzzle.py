@@ -1,0 +1,82 @@
+import json, random, tempfile, unittest
+from pathlib import Path
+import puzzle
+
+STUDIO = [{"itunesId": 100 + i, "title": f"Disco {i}", "year": 1980 + i, "songs": ["Uno", "Dos"]} for i in range(8)]
+CATALOG = [{"band": "La Banda", "itunesArtistId": 1, "albums": STUDIO}]
+TRACK = {"wrapperType": "track", "trackId": 7, "artistId": 1, "artistName": "La Banda", "trackName": "Tema (Remasterizado)",
+         "collectionId": 103, "collectionName": "Disco 3 (Remastered)", "trackNumber": 5, "trackCount": 10, "discCount": 1,
+         "releaseDate": "2007-01-01T00:00:00Z", "previewUrl": "https://preview"}
+
+
+def build(track=TRACK, catalog=CATALOG, existing=(), seed=0, **kw):
+    args = {"start": 2.0, "end": 7.0, "hints": ["a", "b", "c"], **kw}
+    return puzzle.build(track, catalog, list(existing), rng=random.Random(seed), fetch_albums=lambda _: [], **args)
+
+
+class Build(unittest.TestCase):
+    def test_estructura_basica(self):
+        p, _ = build(existing=[{"number": 4, "source": {"type": "itunes", "itunesId": 1}}])
+        self.assertEqual(p["number"], 5)
+        self.assertEqual((p["band"], p["song"], p["id"]), ("La Banda", "Tema", "tema-labanda"))
+        self.assertEqual(p["source"], {"type": "itunes", "itunesId": 7})
+        self.assertEqual(p["clip"], {"start": 2, "end": 7})
+
+    def test_tres_desafios_distintos_con_disco_primero(self):
+        vistos = set()
+        for seed in range(80):
+            tipos = [c["type"] for c in build(seed=seed)[0]["puzzles"]]
+            self.assertEqual(len(set(tipos)), 3)
+            if "disc" in tipos:
+                self.assertEqual(tipos[0], "disc")
+            vistos.update(tipos)
+        self.assertEqual(vistos, {"disc", "year", "trackNumber", "arrange", "anotherSong"})
+
+    def test_respuestas(self):
+        todos = {}
+        for seed in range(80):
+            todos.update({c["type"]: c for c in build(seed=seed)[0]["puzzles"]})
+        self.assertEqual(todos["year"]["answer"], 1983)  # el del catálogo, no el de la reedición
+        self.assertEqual(todos["trackNumber"]["answer"], 5)
+        self.assertEqual(todos["disc"]["answer"], 103)
+        self.assertEqual(len(set(todos["disc"]["options"])), 6)
+        self.assertIn(103, todos["disc"]["options"])
+        orden = todos["arrange"]["answer"]
+        self.assertEqual(len(orden), 4)
+        self.assertIn(103, orden)
+        self.assertEqual(orden, sorted(orden))
+        self.assertEqual(todos["anotherSong"]["answers"], [])
+
+    def test_con_pocos_discos_no_sortea_los_que_no_se_pueden(self):
+        catalog = [{**CATALOG[0], "albums": STUDIO[3:5]}]
+        for seed in range(20):
+            tipos = {c["type"] for c in build(catalog=catalog, seed=seed)[0]["puzzles"]}
+            self.assertEqual(tipos, {"year", "trackNumber", "anotherSong"})
+
+    def test_disco_que_no_es_de_estudio_avisa(self):
+        _, avisos = build(track={**TRACK, "collectionId": 999})
+        self.assertTrue(any("estudio" in a for a in avisos))
+        self.assertTrue(any("año" in a.lower() for a in avisos))
+
+    def test_rechaza_clip_imposible_hints_y_repetidos(self):
+        for kw in ({"start": 5, "end": 5}, {"start": 0, "end": 31}, {"hints": ["a"]}):
+            with self.assertRaises(ValueError):
+                build(**kw)
+        with self.assertRaises(ValueError):
+            build(existing=[{"number": 1, "source": {"type": "itunes", "itunesId": 7}}])
+
+
+class Write(unittest.TestCase):
+    def test_agrega_al_final_sin_reformatear_lo_anterior(self):
+        original = '[\n  {\n    "number": 1,\n    "x": [1, 2]\n  }\n]\n'
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "puzzles.json")
+            f.write_text(original, encoding="utf-8")
+            puzzle.append(f, build()[0])
+            texto = f.read_text(encoding="utf-8")
+            self.assertTrue(texto.startswith(original.rstrip("\n]").rstrip()))
+            self.assertEqual([p["number"] for p in json.loads(texto)], [1, 1])
+
+
+if __name__ == "__main__":
+    unittest.main()

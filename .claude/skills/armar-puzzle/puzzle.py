@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Busca canciones en iTunes y agrega puzzles a public/puzzles.json.
+
+  python3 puzzle.py search "soda stereo persiana americana"
+  python3 puzzle.py add TRACK_ID --start 0 --end 5 --hint "..." --hint "..." --hint "..." [--dry-run]
+"""
+import argparse, json, random, re, sys, unicodedata, urllib.parse, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+PUZZLES = ROOT / "public" / "puzzles.json"
+CATALOG = ROOT / "public" / "catalog.json"
+PREVIEW_SECONDS = 30
+NOT_STUDIO = re.compile(r"en vivo|\blive\b|unplugged|grandes [eé]xitos|\bhits\b|antolog|colecci|esencial|cumbres|remix|- single|- ep", re.I)
+
+
+def clean(title):
+    return re.sub(r"\s*[(\[].*?[)\]]", "", title).strip() or title
+
+
+def key(text):
+    plain = unicodedata.normalize("NFKD", clean(text)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", plain.lower())
+
+
+def kebab(text):
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
+
+
+def itunes(path, **params):
+    url = f"https://itunes.apple.com/{path}?{urllib.parse.urlencode({**params, 'country': 'AR'})}"
+    with urllib.request.urlopen(url, timeout=30) as response:
+        return json.load(response)["results"]
+
+
+def itunes_albums(artist_id):
+    """Para bandas fuera del catálogo: discos del artista, filtrando por nombre lo que no parece de estudio."""
+    results = itunes("lookup", id=artist_id, entity="album", limit=200)
+    return [{"itunesId": r["collectionId"], "title": clean(r["collectionName"]), "year": int(r["releaseDate"][:4])}
+            for r in results if r.get("wrapperType") == "collection" and r.get("trackCount", 0) >= 6
+            and not NOT_STUDIO.search(r["collectionName"])]
+
+
+def build(track, catalog, existing, start, end, hints, rng=random, fetch_albums=itunes_albums, year=None):
+    """Devuelve (puzzle, avisos). Lanza ValueError si los datos no sirven."""
+    if not 0 <= start < end <= PREVIEW_SECONDS:
+        raise ValueError(f"clip inválido: {start}-{end}; el preview dura {PREVIEW_SECONDS} s")
+    if len(hints) != 3:
+        raise ValueError("hacen falta exactamente 3 hints")
+    if not track.get("previewUrl"):
+        raise ValueError("ese tema no tiene preview en iTunes")
+    if any(p["source"].get("itunesId") == track["trackId"] for p in existing):
+        raise ValueError("esa canción ya está en puzzles.json")
+
+    warnings = []
+    song = clean(track["trackName"])
+    artist = next((a for a in catalog if a["itunesArtistId"] == track["artistId"] or key(a["band"]) == key(track["artistName"])), None)
+    band = artist["band"] if artist else track["artistName"]
+    albums = artist["albums"] if artist else fetch_albums(track["artistId"])
+    album = next((a for a in albums if a["itunesId"] == track["collectionId"]), None)
+    studio = artist is not None and album is not None
+
+    if not artist:
+        warnings.append(f"{band} no está en catalog.json: los discos salen de iTunes, revisar que sean de estudio; el autocompletado no la sugiere")
+    elif not album:
+        warnings.append(f"'{track['collectionName']}' no es un disco de estudio del catálogo")
+    elif not any(key(s) == key(song) for a in albums for s in a.get("songs", [])):
+        warnings.append(f"'{song}' no figura en catalog.json: el autocompletado no la sugiere")
+
+    release = year or (album["year"] if album else int(track["releaseDate"][:4]))
+    if not (studio or year):
+        warnings.append(f"año {release} tomado de iTunes: puede ser el de una reedición, verificar")
+    album_id = track["collectionId"]
+    others = [a for a in albums if a["itunesId"] != album_id and key(a["title"]) != key(track["collectionName"])]
+
+    options = {
+        "year": lambda: {"type": "year", "answer": release},
+        "anotherSong": lambda: {"type": "anotherSong", "answers": []},
+    }
+    if track.get("discCount", 1) == 1:
+        options["trackNumber"] = lambda: {"type": "trackNumber", "answer": track["trackNumber"]}
+    if len(others) >= 2:
+        def disc():
+            ids = [album_id] + [a["itunesId"] for a in rng.sample(others, min(5, len(others)))]
+            return {"type": "disc", "answer": album_id, "options": sorted(ids)}
+        options["disc"] = disc
+    # ordenar necesita años distintos, o habría más de una respuesta válida
+    by_year = {a["year"]: a["itunesId"] for a in others if a["year"] != release}
+    if len(by_year) >= 2:
+        def arrange():
+            chosen = rng.sample(sorted(by_year), min(3, len(by_year)))
+            pairs = sorted([(release, album_id)] + [(y, by_year[y]) for y in chosen])
+            return {"type": "arrange", "answer": [i for _, i in pairs]}
+        options["arrange"] = arrange
+    if len(options) < 3:
+        raise ValueError("no hay datos para armar 3 desafíos")
+
+    kinds = rng.sample(sorted(options), 3)
+    kinds.sort(key=lambda kind: kind != "disc")  # disco primero: los otros muestran la tapa
+    number = max((p["number"] for p in existing), default=0) + 1
+    whole = lambda n: int(n) if n == int(n) else n
+    return {
+        "number": number,
+        "id": f"{kebab(song)}-{kebab(band).replace('-', '')}",
+        "source": {"type": "itunes", "itunesId": track["trackId"]},
+        "clip": {"start": whole(start), "end": whole(end)},
+        "band": band,
+        "song": song,
+        "hints": hints,
+        "puzzles": [options[kind]() for kind in kinds],
+    }, warnings
+
+
+def render(puzzle):
+    """Mismo estilo que el archivo escrito a mano: un campo por línea y un desafío por línea."""
+    line = lambda v: json.dumps(v, ensure_ascii=False)
+    spaced = lambda v: re.sub(r"^\{(.*)\}$", r"{ \1 }", line(v))
+    fields = [f'    "{k}": {spaced(v) if isinstance(v, dict) else line(v)}' for k, v in puzzle.items() if k != "puzzles"]
+    challenges = ",\n".join(f"      {spaced(c)}" for c in puzzle["puzzles"])
+    fields.append(f'    "puzzles": [\n{challenges}\n    ]')
+    return "  {\n" + ",\n".join(fields) + "\n  }"
+
+
+def append(path, puzzle):
+    text = path.read_text(encoding="utf-8").rstrip()
+    if not text.endswith("]"):
+        raise ValueError(f"{path} no termina en una lista")
+    body = text[:-1].rstrip()
+    result = f"{body}{'' if body.endswith('[') else ','}\n{render(puzzle)}\n]\n"
+    json.loads(result)  # no escribir algo que la app no pueda leer
+    path.write_text(result, encoding="utf-8")
+
+
+def search(query):
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    studio = {a["itunesId"]: a["year"] for artist in catalog for a in artist["albums"]}
+    results = [r for r in itunes("search", term=query, media="music", entity="song", limit=25) if r.get("previewUrl")]
+    results.sort(key=lambda r: r["collectionId"] not in studio)
+    if not results:
+        sys.exit("sin resultados")
+    for r in results[:8]:
+        mark = f"ESTUDIO {studio[r['collectionId']]}" if r["collectionId"] in studio else f"otro {r['releaseDate'][:4]}"
+        print(f"{r['trackId']} | {r['artistName']} - {r['trackName']} | {r['collectionName']} | {mark} | tema {r.get('trackNumber')}")
+        print(f"    {r['previewUrl']}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("search").add_argument("query")
+    add = sub.add_parser("add")
+    add.add_argument("track_id", type=int)
+    add.add_argument("--start", type=float, required=True)
+    add.add_argument("--end", type=float, required=True)
+    add.add_argument("--hint", action="append", default=[], dest="hints")
+    add.add_argument("--year", type=int, help="año original del disco, si iTunes da el de una reedición")
+    add.add_argument("--file", type=Path, default=PUZZLES)
+    add.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    if args.command == "search":
+        return search(args.query)
+    track = next((r for r in itunes("lookup", id=args.track_id) if r.get("wrapperType") == "track"), None)
+    if not track:
+        sys.exit(f"iTunes no tiene el tema {args.track_id}")
+    try:
+        puzzle, warnings = build(track, json.loads(CATALOG.read_text(encoding="utf-8")),
+                                 json.loads(args.file.read_text(encoding="utf-8")),
+                                 start=args.start, end=args.end, hints=args.hints, year=args.year)
+        if not args.dry_run:
+            append(args.file, puzzle)
+    except ValueError as error:
+        sys.exit(f"error: {error}")
+    print(render(puzzle))
+    for warning in warnings:
+        print(f"AVISO: {warning}")
+    print("(simulación: no se escribió)" if args.dry_run else f"agregado como #{puzzle['number']} en {args.file}")
+
+
+if __name__ == "__main__":
+    main()
