@@ -25,3 +25,14 @@ export function shuffleAway<T>(items: T[]) {
   while (items.length > 1 && next.every((item, i) => item === items[i])) next = shuffle(items)
   return next
 }
+
+/** Lugar que ocuparía un elemento arrastrado dy píxeles, en una lista con filas cada `pitch` píxeles */
+export const slotAt = (from: number, dy: number, pitch: number, count: number) =>
+  Math.min(Math.max(from + Math.round(dy / pitch), 0), count - 1)
+
+/** Cuánto se corre el elemento `index` para hacer lugar mientras otro va de `from` a `to` */
+export function shiftFor(index: number, from: number, to: number, pitch: number) {
+  if (index > from && index <= to) return -pitch
+  if (index < from && index >= to) return pitch
+  return 0
+}

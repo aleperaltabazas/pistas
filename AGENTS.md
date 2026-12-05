@@ -43,6 +43,12 @@ Estilo "Vinilo" (`src/index.css`): papel crema, disco que gira y púa que baja m
 
 La tapa y el nombre del disco de la canción no se muestran mientras quede un desafío `disc` sin responder. Las tapas salen de iTunes; no se guardan imágenes en el repo.
 
+## Transiciones
+
+Cada cambio de pantalla tiene salida (120 ms) y entrada (240 ms). El efecto de cada pantalla se define en `src/lib/transitions.ts`; las animaciones, en `src/index.css`. Con "reducir movimiento" activado no se anima.
+
+En "ordenar" y en "número de tema", lo arrastrado sigue al puntero y el resto se corre (`src/components/useSortable.ts`); el orden cambia al terminar el acomodo.
+
 ## Autocompletado
 
 La canción se pide antes que la banda. Sin banda elegida se listan todas las canciones. Si la canción es de una sola banda del catálogo, la banda se completa sola; si es de varias, la lista de bandas se limita a ellas. Una banda autocompletada se descarta al cambiar de canción.

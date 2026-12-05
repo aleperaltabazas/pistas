@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
@@ -105,7 +105,7 @@ test('cada error revela un hint y sin adivinar igual se pasa a la segunda fase',
   await click('Pasar')
   await click('Pasar')
   await click('Pasar')
-  expect(screen.getByText(/Era Persiana Americana, de Soda Stereo/)).toBeTruthy()
+  expect(await screen.findByText(/Era Persiana Americana, de Soda Stereo/)).toBeTruthy()
   await click('Continuar')
   expect(await screen.findByRole('heading', { name: '¿En qué disco salió?' })).toBeTruthy()
 })
@@ -126,7 +126,7 @@ test('al salir de la fase de la canción se corta el audio', async () => {
   await type('Banda', 'soda stereo')
   await type('Canción', 'persiana americana')
   await click('Responder')
-  expect(stop).toHaveBeenCalled()
+  await waitFor(() => expect(stop).toHaveBeenCalled())
 })
 
 test('no muestra la tapa del disco si todavía falta adivinarlo', async () => {
@@ -153,16 +153,17 @@ test('partida completa y resultado sin la diferencia de años', async () => {
   await click('Continuar')
 
   // año: ya con la tapa a la vista, escribiendo y ajustando con los botones
+  await screen.findByLabelText('Año')
   expect(screen.getByRole('img', { name: 'Tapa de Signos' }).getAttribute('src')).toBe('https://covers/20/600x600bb.jpg')
   await user.clear(screen.getByLabelText('Año'))
   await type('Año', '1987')
   await click('Sumar un año')
   await click('Responder')
-  expect(screen.getByText(/±2/)).toBeTruthy()
+  expect(await screen.findByText(/±2/)).toBeTruthy()
   await click('Continuar')
 
   // número de tema: ocho lugares, se toca el que corresponde
-  expect(screen.getAllByRole('button', { name: /^Lugar \d/ })).toHaveLength(8)
+  expect(await screen.findAllByRole('button', { name: /^Lugar \d/ })).toHaveLength(8)
   await click('Lugar 5')
   expect(screen.getByRole('button', { name: 'Lugar 5: Persiana Americana' })).toBeTruthy()
   await click('Responder')
@@ -177,7 +178,7 @@ test('partida completa y resultado sin la diferencia de años', async () => {
   await type('Canción del mismo disco', 'profugos')
   await click('Responder')
   await click('Continuar')
-  expect(screen.getByTestId('share').textContent).toBe(
+  expect((await screen.findByTestId('share')).textContent).toBe(
     'Pistas #1 — 14/18\n🎵 2/4\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅',
   )
 })
@@ -200,7 +201,7 @@ test('una canción de una sola banda completa la banda', async () => {
   await pick('Persiana Americana')
   expect((await field('Banda')).value).toBe('Soda Stereo')
   await click('Responder')
-  expect(screen.getByText('¡Bien! +5')).toBeTruthy()
+  expect(await screen.findByText('¡Bien! +5')).toBeTruthy()
 })
 
 test('una canción de varias bandas deja elegir solo entre ellas', async () => {
@@ -234,3 +235,20 @@ test('con una banda elegida a mano se listan solo sus canciones', async () => {
 })
 
 const pick = async (name: string) => user.click(await screen.findByRole('option', { name }))
+
+test('al cambiar de pantalla la anterior sale antes de que entre la siguiente', async () => {
+  render(<App />)
+  const screenEl = () => screen.getByTestId('screen')
+  await screen.findByTestId('turntable')
+  expect(screenEl().classList.contains('fx-fade')).toBe(true)
+  for (let i = 0; i < 4; i++) await click('Pasar')
+  // sale la canción: sigue a la vista, pero ya no se puede tocar
+  expect(screenEl().classList.contains('leaving')).toBe(true)
+  expect(screenEl().hasAttribute('inert')).toBe(true)
+  await screen.findByRole('button', { name: 'Continuar' })
+  expect(screenEl().classList.contains('fx-zoom-in')).toBe(true)
+  expect(screenEl().classList.contains('leaving')).toBe(false)
+  await click('Continuar')
+  await screen.findByRole('heading', { name: '¿En qué disco salió?' })
+  expect(screenEl().classList.contains('fx-right')).toBe(true)
+})

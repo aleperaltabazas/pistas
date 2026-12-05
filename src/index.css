@@ -5,6 +5,27 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 #root > p { text-align: center; margin-top: 4rem; }
 
 .app { max-width: 26rem; min-height: 100dvh; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+/* transiciones: la salida es corta y la entrada rebota apenas */
+:root { --salida: 120ms; --entrada: 240ms; --rebote: cubic-bezier(.2, .9, .25, 1.25); }
+.app { overflow-x: clip; }
+.screen { flex: 1; display: flex; flex-direction: column; gap: 12px; animation: entrar var(--entrada) var(--rebote) backwards; }
+.screen.leaving { animation: salir var(--salida) cubic-bezier(.4, 0, 1, 1) forwards; pointer-events: none; }
+/* --x, --y y --s son el punto de partida; la salida sigue de largo hacia el lado contrario */
+.fx-fade { --x: 0px; --y: 0px; --s: 1; }
+.fx-up { --x: 0px; --y: 48px; --s: 1; }
+.fx-down { --x: 0px; --y: -48px; --s: 1; }
+.fx-left { --x: -56px; --y: 0px; --s: 1; }
+.fx-right { --x: 56px; --y: 0px; --s: 1; }
+.fx-zoom-in { --x: 0px; --y: 0px; --s: .86; }
+.fx-zoom-out { --x: 0px; --y: 0px; --s: 1.12; }
+@keyframes entrar { from { opacity: 0; transform: translate(var(--x), var(--y)) scale(var(--s)); } }
+@keyframes salir { to { opacity: 0; transform: translate(calc(var(--x) * -.6), calc(var(--y) * -.6)) scale(calc(2 - var(--s))); } }
+/* detalles: el sello cae de golpe y cada pista nueva se asoma */
+.stamp { animation: sellar 260ms 90ms var(--rebote) backwards; }
+@keyframes sellar { from { opacity: 0; transform: rotate(-14deg) scale(2.1); } }
+.hint:not(.locked) { animation: asomar 220ms var(--rebote) backwards; }
+@keyframes asomar { from { opacity: 0; transform: translateX(-18px) scale(.96); } }
+
 header { display: flex; justify-content: space-between; align-items: baseline; }
 h1 { margin: 0; font: 34px/1 var(--display); }
 h2 { margin: 0; font: 23px/1.2 var(--display); }
@@ -59,6 +80,9 @@ img { display: block; aspect-ratio: 1; border-radius: 3px; background: #d9ccb4; 
 .covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .covers button { display: grid; gap: 4px; align-content: start; padding: 4px; font-size: 11px; line-height: 1.2; }
 .covers img { width: 100%; }
+/* demora y duración de cada tapa las sortea DiscPicker */
+.covers button { animation-name: aparecer; animation-timing-function: var(--rebote); animation-fill-mode: backwards; }
+@keyframes aparecer { from { opacity: 0; transform: scale(.4); } }
 [aria-pressed='true'] { outline: 4px solid var(--accent); outline-offset: 1px; }
 
 .year { display: flex; gap: 10px; align-items: center; }
@@ -67,18 +91,29 @@ img { display: block; aspect-ratio: 1; border-radius: 3px; background: #d9ccb4; 
 
 ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 ol button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; font-weight: 400; user-select: none; }
-ol b { width: 20px; text-align: right; font: 15px var(--display); }
+.tracks li { display: flex; align-items: center; gap: 10px; }
+.tracks b { width: 22px; flex: none; text-align: right; font: 15px var(--display); }
 .grip { margin-left: auto; color: var(--soft); }
-.tracks button { height: 42px; }
+.tracks button { height: 42px; position: relative; }
+.tracks.sorting button { transition: transform 180ms var(--rebote); }
+.tracks.sorting button.lifted { z-index: 2; transition: scale 120ms; cursor: grabbing; box-shadow: 0 14px 24px #2b1d1459, 3px 3px 0 var(--ink); }
+.tracks.sorting button.dropping { z-index: 2; }
 .blurred { height: 13px; border-radius: 4px; background: var(--ink); filter: blur(5px); opacity: .55; }
 .tracks .mine { background: var(--accent); color: var(--on); font-weight: 700; box-shadow: 3px 3px 0 var(--ink); cursor: grab; touch-action: none; }
 .tracks .mine .grip { color: inherit; }
 .order button { padding: 8px 10px; cursor: grab; touch-action: none; }
 .order img { width: 62px; pointer-events: none; }
+/* arrastre: el disco levantado sigue al puntero sin demora; el resto se desliza */
+.order li { position: relative; }
+.order.sorting li { transition: transform 180ms var(--rebote); }
+.order.sorting li.lifted { z-index: 2; transition: scale 120ms; }
+.order.sorting li.dropping { z-index: 2; }
+.order button { transition: box-shadow 140ms; }
+.order .lifted button { cursor: grabbing; background: #fffaf0; box-shadow: 0 14px 24px #2b1d1459, 3px 3px 0 var(--ink); }
 
 .stamp { align-self: center; margin-top: 8px; font: 28px var(--display); color: var(--accent); border: 3px solid var(--accent); border-radius: 6px; padding: 8px 20px; transform: rotate(-5deg); }
 .score { text-align: center; font: 66px/1 var(--display); }
 .score small { font-size: 26px; color: var(--soft); }
 pre { margin: 0; font: 17px/1.55 var(--body); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 18px; }
 
-@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .order.sorting li, .tracks.sorting button { transition: none; } }
