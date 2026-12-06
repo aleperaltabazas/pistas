@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { bandsPlaying, bandOptions, search, songOptions, type Catalog } from './catalog'
+import { bandsPlaying, bandOptions, otherSongOptions, search, songOptions, type Catalog } from './catalog'
 
 const album = (songs: string[]) => ({ itunesId: 1, title: 'x', year: 1986, songs })
 const catalog: Catalog = [
@@ -47,4 +47,13 @@ test('songOptions no repite un título escrito de dos formas', () => {
     { band: 'B', itunesArtistId: 2, albums: [album(['PROFUGOS'])] },
   ]
   expect(songOptions(twice, '')).toHaveLength(1)
+})
+
+describe('otherSongOptions', () => {
+  test('toda la banda más las del disco que no estén, sin la que se juega', () => {
+    expect(otherSongOptions(catalog, 'soda stereo', ['Signos', 'El Rito'], 'Prófugos')).toEqual(['El Rito', 'En Remolinos', 'Signos'])
+  })
+  test('sin la banda en el catálogo no hay opciones', () => {
+    expect(otherSongOptions(catalog, 'Nadie', ['Signos'], 'x')).toEqual([])
+  })
 })

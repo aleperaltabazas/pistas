@@ -612,7 +612,9 @@ test('otra canción: en vez de la lista entera nombra algunas del disco', async 
   render(<App />)
   await giveUp()
   await click('Continuar')
-  await user.type(await screen.findByLabelText('Canción del mismo disco'), 'otra cosa')
+  await screen.findByLabelText('Canción del mismo disco')
+  expect(screen.queryByText(/Una sola oportunidad/)).toBeNull()
+  await user.type(screen.getByLabelText('Canción del mismo disco'), 'otra cosa')
   await click('Responder')
   await screen.findByText('No')
   expect(detail().textContent).toMatch(/^En el mismo disco estaban .+, .+ y .+\.$/)
@@ -631,4 +633,40 @@ test('copiar resultado incluye el link al juego, sin los parámetros de la direc
   await click('Copiar resultado')
   expect(copied).toHaveBeenCalledWith(`Pistas #1 — 0/20\n🎵 📝📝📝❌\n\n${window.location.origin}/pistas/`)
   window.history.replaceState(null, '', '/')
+})
+
+describe('otra canción: selector', () => {
+  async function toAnotherSong(overrides: Partial<Puzzle> = {}) {
+    served = { ...puzzle, puzzles: [{ type: 'anotherSong', answers: [] }], ...overrides }
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    return screen.findByRole('combobox', { name: 'Canción del mismo disco' })
+  }
+  const options = () => screen.queryAllByRole('option').map((o) => o.textContent)
+
+  test('lista las canciones de toda la banda, menos la que se está jugando', async () => {
+    const box = await toAnotherSong({ band: 'Virus', song: 'Pronta Entrega' })
+    await user.click(box)
+    // del catálogo (Prófugos) y del disco según iTunes (Prófugos, repetida)
+    expect(options()).toEqual(['Prófugos'])
+  })
+
+  test('elegir una del disco suma', async () => {
+    const box = await toAnotherSong()
+    await user.click(box)
+    expect(options()).toEqual(['Prófugos'])
+    await user.click(screen.getByRole('option', { name: 'Prófugos' }))
+    await click('Responder')
+    await screen.findByText('¡Bien!')
+  })
+
+  test('una banda fuera del catálogo no muestra opciones, para no delatar la respuesta', async () => {
+    const box = await toAnotherSong({ band: 'Otra Banda' })
+    await user.click(box)
+    expect(options()).toEqual([])
+    await user.type(box, 'profugos')
+    await click('Responder')
+    await screen.findByText('¡Bien!')
+  })
 })

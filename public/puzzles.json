@@ -26,5 +26,19 @@
       { "type": "year", "answer": 1990 },
       { "type": "anotherSong", "answers": [] }
     ]
+  },
+  {
+    "number": 3,
+    "id": "la-guitarra-losautenticosdecadentes",
+    "source": { "type": "itunes", "itunesId": 321837714 },
+    "clips": [{ "start": 4.8, "end": 6.2 }, { "start": 24.5, "end": 28 }, { "start": 9.5, "end": 11.3 }, { "start": 11.5, "end": 18 }],
+    "band": "Los Auténticos Decadentes",
+    "song": "La Guitarra",
+    "hints": ["La banda mezcla ska con otros ritmos populares", "La banda es argentina", "La canción se llama como un instrumento de cuerdas"],
+    "puzzles": [
+      { "type": "anotherSong", "answers": [] },
+      { "type": "arrange", "answer": [477005385, 321837704, 403930493, 930969934] },
+      { "type": "trackNumber", "answer": 1 }
+    ]
   }
 ]

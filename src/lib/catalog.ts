@@ -38,6 +38,16 @@ export function bandsPlaying(catalog: Catalog, song: string) {
   return bandOptions(catalog.filter((artist) => songsOf(artist).some((other) => keyOf(other) === key)))
 }
 
+/**
+ * Opciones para nombrar otra canción: todas las de la banda, para que la lista no delate el disco.
+ * Si la banda no está en el catálogo no se ofrece nada: mostrar solo las del disco sería regalarlo.
+ */
+export function otherSongOptions(catalog: Catalog, band: string, albumSongs: string[], current: string) {
+  const artist = catalog.filter((other) => isSame(other.band, band))
+  if (!artist.length) return []
+  return sorted([...artist.flatMap(songsOf), ...albumSongs]).filter((song) => !isSame(song, current))
+}
+
 export function search(options: string[], query: string) {
   const key = normalize(query)
   if (!key) return options

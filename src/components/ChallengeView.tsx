@@ -1,15 +1,16 @@
 import { CHALLENGE_MAX, isOtherSong, pickSongs, sameAlbumDetail, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
 import { strong, type Rich } from '../lib/text'
 import { Arrange } from './Arrange'
 import { DiscPicker } from './DiscPicker'
-import { Question } from './Question'
+import { OtherSong } from './OtherSong'
 import { Sleeve } from './Sleeve'
 import { TrackPlacer } from './TrackPlacer'
 import { YearPicker } from './YearPicker'
 
-type Props = Pick<Loaded, 'puzzle' | 'album' | 'albums' | 'albumSongs'> & {
+type Props = Pick<Loaded, 'puzzle' | 'catalog' | 'album' | 'albums' | 'albumSongs'> & {
   challenge: Challenge
   /** false mientras falte adivinar el disco: ni tapa ni nombre */
   revealAlbum: boolean
@@ -18,7 +19,7 @@ type Props = Pick<Loaded, 'puzzle' | 'album' | 'albums' | 'albumSongs'> & {
 
 const STAMPS = { '✅': '¡Bien!', '🟨': '¡Casi!', '❌': 'No' }
 
-export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, albumSongs, onDone }: Props) {
+export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, albums, albumSongs, onDone }: Props) {
   function done(emoji: string, { points, max, mark }: Score, detail: Rich, order?: number[]) {
     onDone({ emoji, mark, points, max }, { stamp: STAMPS[mark], detail, order })
   }
@@ -70,8 +71,8 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, a
       return (
         <>
           {sleeve}
-          <Question title={<>Nombrá otra canción de {albumName}</>} fields={[{ label: 'Canción del mismo disco' }]} hint={`Una sola oportunidad. Vale ${CHALLENGE_MAX} puntos.`}
-            onAnswer={([v]) => done('🎶', allOrNothing(isOtherSong(v, valid, puzzle.song)), sameAlbumDetail(pickSongs(valid, [puzzle.song, v])))} />
+          <OtherSong title={<>Nombrá otra canción de {albumName}</>} options={otherSongOptions(catalog, puzzle.band, valid, puzzle.song)}
+            onAnswer={(v) => done('🎶', allOrNothing(isOtherSong(v, valid, puzzle.song)), sameAlbumDetail(pickSongs(valid, [puzzle.song, v])))} />
         </>
       )
     }

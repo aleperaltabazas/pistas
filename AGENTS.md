@@ -36,7 +36,7 @@ Cada desafío suma hasta 10 puntos (`CHALLENGE_MAX`); con 3 desafíos el puzzle 
 | `year` | 10 exacto y baja parejo hasta 0 en `margin` (por defecto 5: −2 por año) |
 | `trackNumber` | exacto 10, a uno de distancia 5; se ubica la canción en la lista del disco |
 | `arrange` | 10, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
-| `anotherSong` | 10 o 0; con `answers: []` se toman los temas del disco desde iTunes. La respuesta nombra 3 al azar |
+| `anotherSong` | 10 o 0; con `answers: []` se toman los temas del disco desde iTunes. La respuesta nombra 3 al azar. Se elige de un desplegable con todas las canciones de la banda según el catálogo (sin catálogo, texto libre) |
 
 El resultado compartible termina con el link al juego (tomado de la dirección del navegador, sin parámetros) y muestra `puntos/máximo` y una línea por fase o desafío. La diferencia de años (`±N`) se muestra durante el juego, nunca en el texto compartido.
 
@@ -52,7 +52,7 @@ La tapa y el nombre del disco de la canción no se muestran mientras quede un de
 
 Cada cambio de pantalla tiene salida (120 ms) y entrada (240 ms). El efecto de cada pantalla se define en `src/lib/transitions.ts`; las animaciones, en `src/index.css`. Con "reducir movimiento" activado no se anima.
 
-En "ordenar" y en "número de tema", lo arrastrado sigue al puntero y el resto se corre (`src/components/useSortable.ts`); el orden cambia al terminar el acomodo.
+En "ordenar", el disco arrastrado sigue al puntero y el resto se corre (`src/components/useSortable.ts`); el orden cambia al terminar el acomodo. En "número de tema" la canción arranca suelta (Responder desactivado) y el lugar sobre el que se la suelta la absorbe; tocar un lugar también la ubica (`useDropOnSlot.ts`).
 
 ## Autocompletado
 
