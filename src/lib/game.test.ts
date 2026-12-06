@@ -17,46 +17,46 @@ describe('isSame', () => {
 })
 
 describe('songLine', () => {
-  test('acertar de una suma 20', () => {
-    expect(songLine([], true)).toEqual({ emoji: '🎵', mark: '✅', points: 20, max: 20 })
+  test('acertar de una suma 40', () => {
+    expect(songLine([], true)).toEqual({ emoji: '🎵', mark: '✅', points: 40, max: 40 })
   })
-  test('errar resta 1, una pista 2 y un clip 4', () => {
-    expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], true)).toMatchObject({ mark: '📝❌🔊✅', points: 13 })
-    expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }], true).points).toBe(17)
-    expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true).points).toBe(8)
+  test('errar resta 1, una pista 2 y un clip 5', () => {
+    expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], true)).toMatchObject({ mark: '📝❌🔊✅', points: 32 })
+    expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }], true).points).toBe(37)
+    expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true).points).toBe(25)
   })
-  test('pedir la banda resta la mitad del máximo, sin bajar de 0, y se marca con 🎸 antes del resultado', () => {
-    expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'text' }], true, true)).toMatchObject({ mark: '❌📝🎸✅', points: 7 })
-    expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true, true).points).toBe(0)
+  test('pedir la banda resta la mitad del máximo, y se marca con 🎸 antes del resultado', () => {
+    expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'text' }], true, true)).toMatchObject({ mark: '❌📝🎸✅', points: 17 })
+    expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true, true).points).toBe(5)
     expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'text' }], false, true)).toMatchObject({ mark: '❌📝🎸❌', points: 0 })
   })
   test('sin adivinar suma 0', () => {
-    expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], false)).toMatchObject({ mark: '📝❌🔊❌', points: 0, max: 20 })
+    expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], false)).toMatchObject({ mark: '📝❌🔊❌', points: 0, max: 40 })
   })
 })
 
 describe('scoreYear', () => {
-  test('año exacto vale 10', () => {
-    expect(scoreYear(1986, 1986)).toEqual({ points: 10, max: 10, mark: '✅', diff: 0 })
+  test('año exacto vale 20', () => {
+    expect(scoreYear(1986, 1986)).toEqual({ points: 20, max: 20, mark: '✅', diff: 0 })
   })
-  test('cada año de error resta 2, para cualquier lado', () => {
-    expect(scoreYear(1988, 1986)).toEqual({ points: 6, max: 10, mark: '🟨', diff: 2 })
-    expect([1985, 1982].map((y) => scoreYear(y, 1986).points)).toEqual([8, 2])
+  test('cada año de error resta 4, para cualquier lado', () => {
+    expect(scoreYear(1988, 1986)).toEqual({ points: 12, max: 20, mark: '🟨', diff: 2 })
+    expect([1985, 1982].map((y) => scoreYear(y, 1986).points)).toEqual([16, 4])
   })
   test('fuera del margen', () => {
     expect([1991, 1999].map((y) => scoreYear(y, 1986).points)).toEqual([0, 0])
     expect(scoreYear(1999, 1986).mark).toBe('❌')
   })
-  test('un margen propio reparte los mismos 10 puntos', () => {
-    expect(scoreYear(1991, 1986, 10)).toMatchObject({ points: 5, max: 10 })
-    expect(scoreYear(1987, 1986, 3)).toMatchObject({ points: 7, max: 10 })
+  test('un margen propio reparte los mismos 20 puntos', () => {
+    expect(scoreYear(1991, 1986, 10)).toMatchObject({ points: 10, max: 20 })
+    expect(scoreYear(1987, 1986, 3)).toMatchObject({ points: 13, max: 20 })
   })
 })
 
-test('scoreTrack da 10 exacto, 5 por uno de diferencia, 0 si no', () => {
-  expect([5, 6, 4, 7].map((n) => scoreTrack(n, 5).points)).toEqual([10, 5, 5, 0])
+test('scoreTrack da 20 exacto, 10 por uno de diferencia, 0 si no', () => {
+  expect([5, 6, 4, 7].map((n) => scoreTrack(n, 5).points)).toEqual([20, 10, 10, 0])
   expect([5, 6, 7].map((n) => scoreTrack(n, 5).mark)).toEqual(['✅', '🟨', '❌'])
-  expect(scoreTrack(1, 5).max).toBe(10)
+  expect(scoreTrack(1, 5).max).toBe(20)
 })
 
 test('isOtherSong acepta temas de la lista pero no el que se está jugando', () => {

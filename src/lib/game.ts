@@ -33,16 +33,16 @@ export type Puzzle = {
 /** En qué se gastó cada oportunidad: pedir una pista de texto, pedir un clip o arriesgar y errar */
 export type Slot = { type: 'text' } | { type: 'audio' } | { type: 'miss'; guess: string }
 
-export const SONG_MAX = 20
+export const SONG_MAX = 40
 /** Lo máximo que suma cada desafío de la segunda fase */
-export const CHALLENGE_MAX = 10
+export const CHALLENGE_MAX = 20
 /** Oportunidades antes del intento final */
 export const SLOT_COUNT = 3
 /** Pedir la banda no ocupa lugar: resta la mitad del máximo y se habilita al gastar estas oportunidades */
 export const BAND_COST = SONG_MAX / 2
 export const BAND_UNLOCK = 2
 export const BAND_EMOJI = '🎸'
-export const SLOT_COST: Record<Slot['type'], number> = { miss: 1, text: 2, audio: 4 }
+export const SLOT_COST: Record<Slot['type'], number> = { miss: 1, text: 2, audio: 5 }
 export const SLOT_EMOJI: Record<Slot['type'], string> = { miss: '❌', text: '📝', audio: '🔊' }
 
 export const normalize = (text: string) =>
@@ -56,8 +56,9 @@ export const normalize = (text: string) =>
 export const isSame = (a: string, b: string) => normalize(a) !== '' && normalize(a) === normalize(b)
 
 /** Lo que suma la canción si se la acierta ahora */
+// el peor caso (3 clips y la banda) cuesta 35 de 40: acertar siempre suma algo
 export const songValue = (slots: Slot[], bandAsked = false) =>
-  Math.max(0, slots.reduce((points, slot) => points - SLOT_COST[slot.type], SONG_MAX) - (bandAsked ? BAND_COST : 0))
+  slots.reduce((points, slot) => points - SLOT_COST[slot.type], SONG_MAX) - (bandAsked ? BAND_COST : 0)
 
 export const songLine = (slots: Slot[], guessed: boolean, bandAsked = false): Line => ({
   emoji: '🎵',

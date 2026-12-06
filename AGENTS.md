@@ -25,21 +25,21 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 
 ## Reglas del juego
 
-**Fase 1:** adivinar banda y canción. Vale 20 puntos. Hay 3 oportunidades más un intento final; cada oportunidad se gasta en arriesgar y errar (−1, no revela nada), pedir una pista de texto (−2) o pedir un clip más (−4), y ocupa en orden uno de los 3 lugares de pista: ahí se ve la respuesta errada, el texto o el clip. La pista de texto es la de ese lugar; las de lugares ocupados por otra cosa se pierden. Revelar (💡) y pedir clip (🔊) están al lado de Responder y llenan el lugar que sigue; en el intento final los reemplaza "Rendirse". El botón de arriba reproduce siempre el clip original; cada clip pedido se escucha tocando su lugar. En el intento final solo se puede responder o rendirse; si falla, suma 0 y se pasa igual a la fase 2. **Revelar al artista** (botón "Revelar artista" al lado del campo Banda; se ve desde el inicio, deshabilitado hasta poder usarlo) resta la mitad del máximo (`BAND_COST` = 10, nunca baja de 0). Se habilita tras gastar 2 oportunidades (`BAND_UNLOCK`), también vale en el intento final, no ocupa lugar de pista y se usa una sola vez: completa el campo Banda y lo deja fijo, solo queda adivinar la canción. Se guarda en `Progress.bandAsked`.
+**Fase 1:** adivinar banda y canción. Vale 40 puntos (`SONG_MAX`). Hay 3 oportunidades más un intento final; cada oportunidad se gasta en arriesgar y errar (−1, no revela nada), pedir una pista de texto (−2) o pedir un clip más (−5), y ocupa en orden uno de los 3 lugares de pista: ahí se ve la respuesta errada, el texto o el clip. La pista de texto es la de ese lugar; las de lugares ocupados por otra cosa se pierden. Revelar (💡) y pedir clip (🔊) están al lado de Responder y llenan el lugar que sigue; en el intento final los reemplaza "Rendirse". El botón de arriba reproduce siempre el clip original; cada clip pedido se escucha tocando su lugar. En el intento final solo se puede responder o rendirse; si falla, suma 0 y se pasa igual a la fase 2. **Revelar al artista** (botón "Revelar artista" al lado del campo Banda; se ve desde el inicio, deshabilitado hasta poder usarlo) resta la mitad del máximo (`BAND_COST` = 20); como lo máximo que se gasta es 35 (3 clips y la banda), acertar siempre suma al menos 5. Se habilita tras gastar 2 oportunidades (`BAND_UNLOCK`), también vale en el intento final, no ocupa lugar de pista y se usa una sola vez: completa el campo Banda y lo deja fijo, solo queda adivinar la canción. Se guarda en `Progress.bandAsked`.
 
 El resultado compartible muestra el camino: ❌ error, 📝 pista, 🔊 clip, 🎸 banda pedida (justo antes del final), ✅ acierto (`📝❌🔊🎸✅`).
 
 **Fase 2:** una sola oportunidad por desafío. Cada puzzle elige cuáles usa y en qué orden (`puzzles[]`).
 
-Cada desafío suma hasta 10 puntos (`CHALLENGE_MAX`); con 3 desafíos el puzzle vale 50.
+Cada desafío suma hasta 20 puntos (`CHALLENGE_MAX`); con 3 desafíos el puzzle vale 100.
 
 | `type` | Puntos |
 |---|---|
-| `disc` | 10 o 0; `answer` y `options` son IDs de disco de iTunes (`collectionId`), se eligen por tapa |
-| `year` | 10 exacto y baja parejo hasta 0 en `margin` (por defecto 5: −2 por año) |
-| `trackNumber` | exacto 10, a uno de distancia 5; se ubica la canción en la lista del disco |
-| `arrange` | 10, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
-| `anotherSong` | 10 o 0; con `answers: []` se toman los temas del disco desde iTunes. La respuesta nombra 3 al azar. Se elige de un desplegable con todas las canciones de la banda según el catálogo (sin catálogo, texto libre) |
+| `disc` | 20 o 0; `answer` y `options` son IDs de disco de iTunes (`collectionId`), se eligen por tapa |
+| `year` | 20 exacto y baja parejo hasta 0 en `margin` (por defecto 5: −4 por año) |
+| `trackNumber` | exacto 20, a uno de distancia 10; se ubica la canción en la lista del disco |
+| `arrange` | 20, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
+| `anotherSong` | 20 o 0; con `answers: []` se toman los temas del disco desde iTunes. La respuesta nombra 3 al azar. Se elige de un desplegable con todas las canciones de la banda según el catálogo (sin catálogo, texto libre) |
 
 El resultado compartible termina con el link al juego (tomado de la dirección del navegador, sin parámetros) y muestra `puntos/máximo` y una línea por fase o desafío. La diferencia de años (`±N`) se muestra durante el juego, nunca en el texto compartido.
 

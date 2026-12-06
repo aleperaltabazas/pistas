@@ -195,7 +195,7 @@ test('partida completa y resultado sin la diferencia de años', async () => {
   await click('Responder')
   await click('Continuar')
   expect((await screen.findByTestId('share')).textContent).toBe(
-    'Pistas #1 — 64/70\n🎵 📝✅\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅' + `\n\n${window.location.origin}/`,
+    'Pistas #1 — 130/140\n🎵 📝✅\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅' + `\n\n${window.location.origin}/`,
   )
 })
 
@@ -217,7 +217,7 @@ test('una canción de una sola banda completa la banda', async () => {
   await pick('Persiana Americana')
   expect((await field('Banda')).value).toBe('Soda Stereo')
   await click('Responder')
-  expect(await screen.findByText('¡Bien! +20')).toBeTruthy()
+  expect(await screen.findByText('¡Bien! +40')).toBeTruthy()
 })
 
 test('una canción de varias bandas deja elegir solo entre ellas', async () => {
@@ -287,7 +287,7 @@ test('recargar no devuelve los intentos gastados', async () => {
   await click('Revelar pista')
   reload()
   expect(await screen.findByText('Es de rock')).toBeTruthy()
-  expect(score()).toBe('Puntaje: 16')
+  expect(score()).toBe('Puntaje: 36')
 })
 
 test('recargar apenas se responde conserva la respuesta, y se puede seguir', async () => {
@@ -337,7 +337,7 @@ describe('oportunidades de la canción', () => {
     render(<App />)
     await wrong()
     expect(screen.getByRole('status').textContent).toBe('No es. Te quedan 3 intentos.')
-    expect(score()).toBe('Puntaje: 19')
+    expect(score()).toBe('Puntaje: 39')
     expect(screen.queryByText('Es de Argentina')).toBeNull()
     expect((screen.getByLabelText('Canción') as HTMLInputElement).value).toBe('')
   })
@@ -364,7 +364,7 @@ describe('oportunidades de la canción', () => {
     expect(rows()[1]).toBe('Es de rock')
     expect(rows()[2]).toMatch(/Clip 2/)
     expect(screen.queryByText('Es de Argentina')).toBeNull()
-    expect(score()).toBe('Puntaje: 13')
+    expect(score()).toBe('Puntaje: 32')
   })
 
   test('las respuestas erradas siguen a la vista al recargar', async () => {
@@ -380,7 +380,7 @@ describe('oportunidades de la canción', () => {
     await wrong()
     await click('Pedir clip')
     await right()
-    expect(await screen.findByText('¡Bien! +13')).toBeTruthy()
+    expect(await screen.findByText('¡Bien! +32')).toBeTruthy()
   })
 
   const button = (name: string) => screen.getByRole('button', { name })
@@ -412,7 +412,7 @@ describe('oportunidades de la canción', () => {
     // el botón de arriba sigue siendo el del clip original
     expect(button('▶ Escuchar')).toBeTruthy()
     expect(screen.getByTestId('turntable').classList.contains('playing')).toBe(true)
-    expect(score()).toBe('Puntaje: 16')
+    expect(score()).toBe('Puntaje: 35')
   })
 
   test('arriba suena el clip original y en su lugar cada clip pedido', async () => {
@@ -455,7 +455,7 @@ describe('oportunidades de la canción', () => {
       expect(askBand().parentElement?.dataset.tip).toBe('Se desbloquea en el segundo intento')
       await wrong()
       await click('Revelar pista')
-      expect(askBand().parentElement?.dataset.tip).toBe('Resta 10 puntos')
+      expect(askBand().parentElement?.dataset.tip).toBe('Resta 20 puntos')
     })
 
     test('resta la mitad del máximo, completa la banda y la deja fija; solo falta la canción', async () => {
@@ -463,14 +463,14 @@ describe('oportunidades de la canción', () => {
       await wrong()
       await click('Revelar pista')
       await click('Revelar artista')
-      expect(score()).toBe('Puntaje: 7')
+      expect(score()).toBe('Puntaje: 17')
       const band = screen.getByLabelText('Banda') as HTMLInputElement
       expect(band.value).toBe('Soda Stereo')
       expect(band.disabled).toBe(true)
       expect(askBand().disabled).toBe(true)
       await type('Canción', 'persiana americana')
       await click('Responder')
-      expect(await screen.findByText('¡Bien! +7')).toBeTruthy()
+      expect(await screen.findByText('¡Bien! +17')).toBeTruthy()
     })
 
     test('errar con la banda pedida no la borra', async () => {
@@ -491,14 +491,14 @@ describe('oportunidades de la canción', () => {
       unmount()
       render(<App />)
       expect(((await screen.findByLabelText('Banda')) as HTMLInputElement).disabled).toBe(true)
-      expect(score()).toBe('Puntaje: 7')
+      expect(score()).toBe('Puntaje: 17')
     })
 
     test('en el último intento también se puede pedir', async () => {
       render(<App />)
       for (let i = 0; i < 3; i++) await wrong()
       await click('Revelar artista')
-      expect(score()).toBe('Puntaje: 7')
+      expect(score()).toBe('Puntaje: 17')
     })
   })
 
@@ -522,15 +522,15 @@ describe('oportunidades de la canción', () => {
     await wrong()
     reload()
     expect(await screen.findByRole('button', { name: 'Escuchar clip 2' })).toBeTruthy()
-    expect(score()).toBe('Puntaje: 15')
+    expect(score()).toBe('Puntaje: 34')
   })
 })
 
 describe('puntaje', () => {
-  test('arranca en 20, sin cambios a la vista', async () => {
+  test('arranca en 40, sin cambios a la vista', async () => {
     render(<App />)
     await screen.findByTestId('turntable')
-    expect(score()).toBe('Puntaje: 20')
+    expect(score()).toBe('Puntaje: 40')
     expect(change()).toBeNull()
     // la cabecera es una fila con el título y el número; el puntaje va debajo de toda ella
     expect(screen.getByText('#1').closest('header')).toBeTruthy()
@@ -543,7 +543,7 @@ describe('puntaje', () => {
     expect(change()).toBe('−2')
     expect(screen.getByTestId('score-change').classList.contains('loss')).toBe(true)
     await click('Pedir clip')
-    expect(change()).toBe('−4')
+    expect(change()).toBe('−5')
     // jsdom no tiene AnimationEvent, así que React escucha el nombre con prefijo
     fireEvent(screen.getByTestId('score-change'), new Event('webkitAnimationEnd', { bubbles: true }))
     expect(change()).toBeNull()
@@ -551,7 +551,7 @@ describe('puntaje', () => {
     await user.type(screen.getByLabelText('Banda'), 'otra')
     await click('Responder')
     expect(change()).toBe('−1')
-    expect(score()).toBe('Puntaje: 13')
+    expect(score()).toBe('Puntaje: 32')
   })
 
   test('sigue entre fases: no adivinar lo deja en 0 y los desafíos suman', async () => {
@@ -560,16 +560,16 @@ describe('puntaje', () => {
     await giveUp()
     await screen.findByText('No salió')
     expect(score()).toBe('Puntaje: 0')
-    expect(change()).toBe('−14')
+    expect(change()).toBe('−34')
     await click('Continuar')
     await user.clear(await screen.findByLabelText('Año'))
     await type('Año', '1986')
     await click('Responder')
     // en la segunda fase el sello no repite los puntos: ya se ven arriba
     await screen.findByText('¡Bien!')
-    expect(score()).toBe('Puntaje: 10')
+    expect(score()).toBe('Puntaje: 20')
     // lo ganado se muestra en verde
-    expect(change()).toBe('+10')
+    expect(change()).toBe('+20')
     expect(screen.getByTestId('score-change').classList.contains('gain')).toBe(true)
   })
 
@@ -578,7 +578,7 @@ describe('puntaje', () => {
     await click('Revelar pista')
     reload()
     await screen.findByTestId('turntable')
-    expect(score()).toBe('Puntaje: 18')
+    expect(score()).toBe('Puntaje: 38')
     expect(change()).toBeNull()
   })
 })
@@ -593,7 +593,7 @@ describe('reglas', () => {
     await screen.findByTestId('turntable')
     expect(rules()).toBeTruthy()
     expect(screen.getByRole('main', { hidden: true }).hasAttribute('inert')).toBe(true)
-    expect(rules()!.textContent).toMatch(/20 puntos.*−1.*−2.*−4/s)
+    expect(rules()!.textContent).toMatch(/40 puntos.*−1.*−2.*−5/s)
   })
 
   test('una vez cerradas no vuelven a abrirse solas', async () => {
@@ -699,7 +699,7 @@ test('copiar resultado incluye el link al juego, sin los parámetros de la direc
   await giveUp()
   await click('Continuar')
   await click('Copiar resultado')
-  expect(copied).toHaveBeenCalledWith(`Pistas #1 — 0/20\n🎵 📝📝📝❌\n\n${window.location.origin}/pistas/`)
+  expect(copied).toHaveBeenCalledWith(`Pistas #1 — 0/40\n🎵 📝📝📝❌\n\n${window.location.origin}/pistas/`)
   window.history.replaceState(null, '', '/')
 })
 
@@ -781,7 +781,7 @@ describe('puzzles anteriores', () => {
     await giveUp()
     await click('Continuar')
     await click('Puzzles anteriores')
-    expect(entries()[0][0]).toContain('0/20')
+    expect(entries()[0][0]).toContain('0/40')
   })
 
   test('se cierra con Escape o con el botón', async () => {
