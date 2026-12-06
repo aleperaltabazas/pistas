@@ -68,13 +68,25 @@ input { width: 100%; font-weight: 400; }
 /* se lee como el número de juego; el relleno agranda el área para tocar sin mover nada */
 .help { font: 13px var(--body); color: var(--soft); background: none; border: 0; padding: 8px; margin: -8px 0; }
 .help:hover { color: var(--accent); }
+/* el ícono se centra con el texto: no tiene línea de base propia */
+.help:has(svg) { align-self: center; display: grid; }
+.help svg { display: block; }
+
+/* puzzles anteriores */
+.archive { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 55dvh; overflow-y: auto; }
+.archive a { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; color: var(--ink); text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
+.archive a:hover { background: #fffaf0; }
+.archive a[aria-current] { box-shadow: inset 0 0 0 2px var(--accent); }
+.archive b { font: 18px var(--display); min-width: 2.2em; }
+.archive em { margin-left: auto; font-style: normal; font-weight: 700; font-size: 13px; }
+.archive em.new { color: var(--accent); }
 
 /* reglas */
 .overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: #2b1d14b3; animation: velar 160ms backwards; }
 .rules { width: 100%; max-width: 22rem; display: grid; gap: 12px; padding: 22px; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); font-size: 14px; line-height: 1.45; animation: abrir 240ms var(--rebote) backwards; }
 .rules ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.rules li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
-.rules li b { margin-left: auto; font: 18px var(--display); color: var(--accent); }
+.rules ul:not(.archive) li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
+.rules ul:not(.archive) li b { margin-left: auto; font: 18px var(--display); color: var(--accent); }
 @keyframes velar { from { opacity: 0; } }
 @keyframes abrir { from { opacity: 0; transform: scale(.88); } }
 

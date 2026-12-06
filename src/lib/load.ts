@@ -1,3 +1,4 @@
+import { pastPuzzles, type Entry } from './archive'
 import type { Catalog } from './catalog'
 import { resolveClips, type Puzzle } from './game'
 import { get } from './http'
@@ -13,6 +14,9 @@ export type Player = {
 }
 export type Loaded = {
   puzzle: Puzzle
+  /** Lo publicado hasta hoy, para el calendario */
+  archive: Entry[]
+  today: string
   catalog: Catalog
   player: Player
   album: ResolvedSource['album']
@@ -55,12 +59,10 @@ export class NoPuzzle extends Error {}
 
 export async function loadGame(number: number): Promise<Loaded> {
   const puzzles: Puzzle[] = await (await get(`${import.meta.env.BASE_URL}puzzles.json`)).json()
+  const schedule: Schedule = await (await get(`${import.meta.env.BASE_URL}schedule.json`)).json()
+  const today = dateKey(new Date())
   // ?n= pide un puzzle puntual; sin eso manda el calendario
-  let puzzle = puzzles.find((p) => p.number === number)
-  if (!puzzle) {
-    const schedule: Schedule = await (await get(`${import.meta.env.BASE_URL}schedule.json`)).json()
-    puzzle = pickPuzzle(puzzles, schedule, dateKey(new Date()))
-  }
+  const puzzle = puzzles.find((p) => p.number === number) ?? pickPuzzle(puzzles, schedule, today)
   if (!puzzle) throw new NoPuzzle('no hay puzzle programado hasta hoy')
   // solo en desarrollo: ?reset vuelve a empezar, para probar puzzles
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('reset')) clearProgress(puzzle)
@@ -72,5 +74,5 @@ export async function loadGame(number: number): Promise<Loaded> {
   const albums = await source.albums([...new Set(ids)])
   // Sin catálogo se puede escribir la respuesta igual, solo que sin sugerencias
   const catalog: Catalog = await get(`${import.meta.env.BASE_URL}catalog.json`).then((r) => r.json()).catch(() => [])
-  return { puzzle, catalog, player, album: source.album, albums, albumSongs }
+  return { puzzle, archive: pastPuzzles(puzzles, schedule, today), today, catalog, player, album: source.album, albums, albumSongs }
 }

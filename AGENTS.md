@@ -86,6 +86,10 @@ La primera visita abre un cuadro "Cómo se juega" (`src/components/Rules.tsx`); 
 
 Debajo de la cabecera, alineado a la derecha, se muestra "Puntaje: N" durante toda la partida (`src/components/Score.tsx`): mientras la canción está en juego es lo que todavía vale; después, lo acumulado. Cada baja muestra lo descontado en rojo, cayendo; cada suma, lo ganado en verde, subiendo. Los dos se desvanecen.
 
+## Puzzles anteriores
+
+El ícono de calendario (`Calendar.tsx`) lista lo publicado hasta la fecha del jugador, con su estado según el progreso guardado. No muestra canción ni banda. Cada entrada abre `?n=<number>`.
+
 ## Progreso
 
 Se guarda por puzzle en `localStorage` (`src/lib/progress.ts`): oportunidades gastadas, puntos y pantalla actual. Se descarta si cambian la fuente o los desafíos de ese puzzle. En desarrollo, `?reset` vuelve a empezar (por ejemplo `?n=2&reset`). Los órdenes aleatorios y lo escrito sin enviar no se guardan.

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Answer } from './components/Answer'
+import { Calendar } from './components/Calendar'
+import { CalendarIcon } from './components/CalendarIcon'
 import { ChallengeView } from './components/ChallengeView'
 import { Result } from './components/Result'
 import { Rules } from './components/Rules'
@@ -16,6 +18,7 @@ export function Game(game: Loaded) {
   const [progress, setProgress] = useState(() => loadProgress(puzzle))
   const { step, slots, lines, feedback } = progress
   const [showRules, setShowRules] = useState(() => !hasSeenRules())
+  const [showCalendar, setShowCalendar] = useState(false)
 
   function closeRules() {
     markRulesSeen()
@@ -61,10 +64,13 @@ export function Game(game: Loaded) {
 
   return (
     <>
-      <main className="app" inert={showRules}>
+      <main className="app" inert={showRules || showCalendar}>
         <header>
           <h1>Pistas</h1>
           <div className="meta">
+            <button className="help" aria-label="Puzzles anteriores" onClick={() => setShowCalendar(true)}>
+              <CalendarIcon />
+            </button>
             <button className="help" aria-label="Cómo se juega" onClick={() => setShowRules(true)}>?</button>
             <span className="soft">#{puzzle.number}</span>
           </div>
@@ -85,6 +91,7 @@ export function Game(game: Loaded) {
         </div>
       </main>
       {showRules && <Rules onClose={closeRules} />}
+      {showCalendar && <Calendar entries={game.archive} current={puzzle.number} today={game.today} onClose={() => setShowCalendar(false)} />}
     </>
   )
 }

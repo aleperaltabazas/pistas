@@ -55,6 +55,7 @@ function itunes(url: string) {
 }
 
 let served: Puzzle
+let others: Puzzle[]
 let plan: Record<string, string>
 
 const catalog = [
@@ -66,10 +67,11 @@ beforeEach(() => {
   // salvo en las pruebas de las reglas, quien juega ya las vio
   localStorage.setItem('pistas:reglas-vistas', '1')
   served = puzzle
+  others = []
   plan = { '2000-01-01': 'x' }
   vi.stubGlobal('AudioContext', FakeAudioContext)
   vi.stubGlobal('fetch', async (url: string) => {
-    const body = url.endsWith('puzzles.json') ? [served] : url.endsWith('catalog.json') ? catalog : url.endsWith('schedule.json') ? plan : { results: itunes(url) }
+    const body = url.endsWith('puzzles.json') ? [served, ...others] : url.endsWith('catalog.json') ? catalog : url.endsWith('schedule.json') ? plan : { results: itunes(url) }
     return { ok: true, json: async () => body, arrayBuffer: async () => new ArrayBuffer(0) }
   })
 })
@@ -668,5 +670,60 @@ describe('otra canción: selector', () => {
     await user.type(box, 'profugos')
     await click('Responder')
     await screen.findByText('¡Bien!')
+  })
+})
+
+describe('puzzles anteriores', () => {
+  const calendar = () => screen.queryByRole('dialog', { name: 'Puzzles anteriores' })
+  const entries = () => screen.getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])
+
+  async function openCalendar() {
+    others = [
+      { ...puzzle, number: 2, id: 'y', song: 'Secreto' },
+      { ...puzzle, number: 3, id: 'z' },
+    ]
+    plan = { '2000-01-01': 'y', '2000-01-02': 'x', '2999-01-01': 'z' }
+    render(<App />)
+    await screen.findByTestId('turntable')
+    await click('Puzzles anteriores')
+  }
+
+  test('el calendario está junto al botón de las reglas', async () => {
+    render(<App />)
+    await screen.findByTestId('turntable')
+    const button = screen.getByRole('button', { name: 'Puzzles anteriores' })
+    expect(button.nextElementSibling).toBe(screen.getByRole('button', { name: 'Cómo se juega' }))
+  })
+
+  test('lista los publicados con su link, sin los futuros ni nombrar canciones', async () => {
+    await openCalendar()
+    expect(entries().map(([, href]) => href)).toEqual(['?n=1', '?n=2'])
+    expect(entries()[0][0]).toMatch(/#1.*Hoy|#1.*Jugando/)
+    expect(entries()[1][0]).toMatch(/#2.*Sin jugar/)
+    expect(calendar()!.textContent).not.toMatch(/Secreto|Persiana|Soda|#3/)
+    expect(screen.getByRole('main', { hidden: true }).hasAttribute('inert')).toBe(true)
+  })
+
+  test('muestra el puntaje de los terminados', async () => {
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    served = { ...puzzle, puzzles: [] }
+    localStorage.clear()
+    localStorage.setItem('pistas:reglas-vistas', '1')
+    reload()
+    await giveUp()
+    await click('Continuar')
+    await click('Puzzles anteriores')
+    expect(entries()[0][0]).toContain('0/20')
+  })
+
+  test('se cierra con Escape o con el botón', async () => {
+    await openCalendar()
+    await user.keyboard('{Escape}')
+    expect(calendar()).toBeNull()
+    await click('Puzzles anteriores')
+    await click('Cerrar')
+    expect(calendar()).toBeNull()
   })
 })
