@@ -3,6 +3,9 @@
 
 Uso:  python3 tools/catalogo.py [--cache DIR] [--refresh]
 
+A la tabla DISCOGRAFIAS (manual) se le suman los discos de tools/discos_importados.json,
+que escribe tools/importar_csv.py a partir de playlists exportadas.
+
 Las respuestas se cachean fuera del proyecto (por defecto ~/.cache/pistas-web-catalogo).
 iTunes no marca cuáles son discos de estudio: la selección es manual (tabla DISCOGRAFIAS),
 con el título y el año originales de cada disco.
@@ -23,6 +26,7 @@ import urllib.request
 from pathlib import Path
 
 SALIDA = Path(__file__).resolve().parent.parent / "public" / "catalog.json"
+IMPORTADOS = Path(__file__).resolve().parent / "discos_importados.json"
 PAUSA = 3.2  # segundos entre llamadas (límite documentado: ~20 por minuto)
 LIMITE = 200
 
@@ -286,6 +290,40 @@ SUFIJO_EXTRA = re.compile(r"\s*[\(\[][^()\[\]]*(?:en vivo|\blive\b|\bdemo\b|bonu
                           re.IGNORECASE)
 
 
+def cache_por_defecto():
+    base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    return base / "pistas-web-catalogo"
+
+
+def leer_importados(archivo=IMPORTADOS):
+    return json.loads(archivo.read_text(encoding="utf-8")) if archivo.exists() else []
+
+
+def combinar(discografias, importados):
+    """Une la tabla manual con los discos importados, sin repetir ID ni título dentro de una banda.
+
+    Devuelve [(banda, artistId, discos manuales, discos importados, otros artistId, recortes)],
+    en orden alfabético. Los discos son (itunesId, título, año).
+    """
+    bandas = {sin_acentos(b): (b, artista, list(lista), [], set(extra[0]) if extra else set(), {})
+              for b, (artista, lista, *extra) in discografias.items()}
+    for entrada in importados:
+        clave = sin_acentos(entrada["band"])
+        if clave not in bandas:
+            bandas[clave] = (entrada["band"], entrada["itunesArtistId"], [], [], set(), {})
+        _, artista, manuales, nuevos, otros, recortes = bandas[clave]
+        if entrada["itunesArtistId"] != artista:
+            otros.add(entrada["itunesArtistId"])
+        for d in entrada["albums"]:
+            if any(d["itunesId"] == i or sin_acentos(d["title"]) == sin_acentos(t)
+                   for i, t, _ in manuales + nuevos):
+                continue
+            nuevos.append((d["itunesId"], d["title"], d["year"]))
+            if d.get("tracks"):
+                recortes[d["itunesId"]] = d["tracks"]
+    return [bandas[c] for c in sorted(bandas)]
+
+
 def sin_acentos(texto):
     return "".join(c for c in unicodedata.normalize("NFD", texto.casefold())
                    if not unicodedata.combining(c))
@@ -315,10 +353,16 @@ class ITunes:
         self.cache, self.refrescar, self.ultima = cache, refrescar, 0.0
         cache.mkdir(parents=True, exist_ok=True)
 
-    def lookup(self, ids):
-        url = "https://itunes.apple.com/lookup?" + urllib.parse.urlencode(
-            {"id": ",".join(map(str, ids)), "entity": "song", "limit": LIMITE, "country": "AR"},
-            safe=",")
+    def lookup(self, ids, entidad="song"):
+        return self.consultar("https://itunes.apple.com/lookup?" + urllib.parse.urlencode(
+            {"id": ",".join(map(str, ids)), "entity": entidad, "limit": LIMITE, "country": "AR"},
+            safe=","))
+
+    def buscar(self, termino, entidad):
+        return self.consultar("https://itunes.apple.com/search?" + urllib.parse.urlencode(
+            {"term": termino, "media": "music", "entity": entidad, "limit": 50, "country": "AR"}))
+
+    def consultar(self, url):
         archivo = self.cache / (hashlib.sha1(url.encode()).hexdigest() + ".json")
         if archivo.exists() and not self.refrescar:
             return json.loads(archivo.read_text(encoding="utf-8"))["results"]
@@ -373,17 +417,22 @@ def descargar(api, ids):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    cache_base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
-    parser.add_argument("--cache", type=Path, default=cache_base / "pistas-web-catalogo")
+    parser.add_argument("--cache", type=Path, default=cache_por_defecto())
     parser.add_argument("--refresh", action="store_true", help="ignorar la caché")
     args = parser.parse_args()
     api = ITunes(args.cache, args.refresh)
 
     catalogo, problemas = [], []
-    for banda, (artista, lista, *extra) in sorted(DISCOGRAFIAS.items(), key=lambda x: sin_acentos(x[0])):
+    for banda, artista, manuales, importados, otros, recortes in combinar(DISCOGRAFIAS, leer_importados()):
         print(banda, file=sys.stderr)
-        discos, temas = descargar(api, [d[0] for d in lista])
-        validos = {artista} | (extra[0] if extra else set())
+        # Se piden por separado para que importar discos no cambie los lotes (ni la caché) manuales.
+        discos, temas = descargar(api, [d[0] for d in manuales])
+        d_nuevos, t_nuevos = descargar(api, [d[0] for d in importados])
+        discos.update(d_nuevos)
+        temas.update(t_nuevos)
+        lista = manuales + importados
+        validos = {artista} | otros
+        recortes = {**RECORTES, **recortes}
         albums = []
         for i, titulo, anio in sorted(lista, key=lambda d: d[2]):  # estable: respeta el orden de la tabla
             if i not in discos or not temas.get(i):
@@ -391,12 +440,12 @@ def main():
                 continue
             info = discos[i]
             # Los discos compartidos pueden figurar a nombre del otro artista.
-            if info.get("artistId") not in validos and banda not in info.get("artistName", ""):
+            if info.get("artistId") not in validos and sin_acentos(banda) not in sin_acentos(info.get("artistName", "")):
                 if i != 859237114:  # La La La (Páez & Spinetta)
                     problemas.append(f"{banda}: '{titulo}' figura como {info.get('artistName')}")
-            if i not in CON_EXTRAS and not completo(i, discos, temas):
+            if i not in CON_EXTRAS and i not in recortes and not completo(i, discos, temas):
                 problemas.append(f"{banda}: '{titulo}' trae {len(temas[i])}/{info['trackCount']} temas")
-            claves = sorted(temas[i])[:RECORTES.get(i)]
+            claves = sorted(temas[i])[:recortes.get(i)]
             canciones = depurar([limpiar(temas[i][k]) for k in claves])
             albums.append({"itunesId": i, "title": titulo, "year": anio, "songs": canciones})
             real = int(info.get("releaseDate", "0000")[:4])

@@ -12,7 +12,7 @@ TRACK = {"wrapperType": "track", "trackId": 7, "artistId": 1, "artistName": "La 
 
 def build(track=TRACK, catalog=CATALOG, existing=(), seed=0, **kw):
     args = {"clips": [(2.0, 3.0), (2.0, 7.0), (0.0, 10.5), (12.0, 30.0)], "hints": ["a", "b", "c"], **kw}
-    return puzzle.build(track, catalog, list(existing), rng=random.Random(seed), fetch_albums=lambda _: [], **args)
+    return puzzle.build(track, catalog, list(existing), rng=random.Random(seed), fetch_albums=lambda *_: [], **args)
 
 
 class Build(unittest.TestCase):
@@ -84,6 +84,28 @@ class Schedule(unittest.TestCase):
                 puzzle.schedule(f, "2026-12-07", "otro")
             with self.assertRaises(ValueError):
                 puzzle.schedule(f, "7/12/2026", "otro")
+
+
+class DiscosDeItunes(unittest.TestCase):
+    def test_solo_discos_propios_sin_bandas_de_sonido_ni_ediciones_repetidas(self):
+        def album(i, name, date, tracks, artist="Ella"):
+            return {"wrapperType": "collection", "collectionId": i, "collectionName": name, "releaseDate": date, "trackCount": tracks, "artistName": artist}
+
+        results = [
+            {"wrapperType": "artist"},
+            album(1, "SOUR", "2021-05-21", 11),
+            album(2, "GUTS (spilled)", "2023-09-08", 20),
+            album(3, "GUTS", "2023-09-08", 12),
+            album(4, "La Peli (Music From the Motion Picture)", "2023-11-17", 17),
+            album(5, "Serie (Original Soundtrack)", "2020-01-10", 41),
+            album(6, "A Dúo", "2022-01-01", 10, artist="Ella, Otro & Banda"),
+            album(7, "Nuevo (with a bonus track)", "2026-06-12", 14),
+            album(8, "Nuevo", "2026-06-12", 13),
+            album(9, "Algo - Single", "2022-01-01", 6),
+            album(10, "Best of la Serie", "2021-02-01", 12),
+        ]
+        discos = puzzle.studio_like(results, "Ella")
+        self.assertEqual([(d["itunesId"], d["title"], d["year"]) for d in discos], [(1, "SOUR", 2021), (3, "GUTS", 2023), (8, "Nuevo", 2026)])
 
 
 class Write(unittest.TestCase):

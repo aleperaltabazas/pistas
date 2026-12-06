@@ -18,6 +18,7 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 - `src/lib/load.ts`: carga del puzzle y audio (Web Audio)
 - `public/catalog.json`: bandas, discos de estudio y canciones para autocompletar; se regenera con `tools/catalogo.py`
 - `src/lib/catalog.ts`: opciones y búsqueda del autocompletado
+- `tools/importar_csv.py`: suma al catálogo los discos que salen de un CSV de playlist (`python3 -I -B tools/importar_csv.py ruta.csv`, después `python3 tools/catalogo.py`). La selección queda en `tools/discos_importados.json` y las correcciones a mano en `tools/importar_ajustes.json`
 - `src/Game.tsx`: flujo de la partida
 - `src/components/`: pantallas y controles
 - `.github/workflows/deploy.yml`: deploy a Pages en cada push a `main`

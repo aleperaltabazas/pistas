@@ -40,5 +40,19 @@
       { "type": "arrange", "answer": [477005385, 321837704, 403930493, 930969934] },
       { "type": "trackNumber", "answer": 1 }
     ]
+  },
+  {
+    "number": 4,
+    "id": "good-4-u-oliviarodrigo",
+    "source": { "type": "itunes", "itunesId": 1560735856 },
+    "clips": [{ "start": 16.3, "end": 18.1 }, { "start": 0, "end": 3.1 }, { "start": 18, "end": 21 }, { "start": 25.3, "end": 30 }],
+    "band": "Olivia Rodrigo",
+    "song": "good 4 u",
+    "hints": ["La canción es en inglés", "La cantante se hizo conocida actuando en Disney", "La canción felicita con sarcasmo a un ex por seguir adelante"],
+    "puzzles": [
+      { "type": "disc", "answer": 1560734944, "options": [1560734944, 1694767605, 6779097512] },
+      { "type": "trackNumber", "answer": 6 },
+      { "type": "arrange", "answer": [1560734944, 1694767605, 6779097512] }
+    ]
   }
 ]

@@ -1,0 +1,347 @@
+[
+  {"band": "Aerosmith", "itunesArtistId": 115386, "albums": [
+    {"itunesId": 1658644936, "title": "Aerosmith", "year": 1973},
+    {"itunesId": 1658645027, "title": "Get Your Wings", "year": 1974},
+    {"itunesId": 1883816624, "title": "Toys In The Attic", "year": 1975},
+    {"itunesId": 1658654048, "title": "Rocks", "year": 1976},
+    {"itunesId": 1658644643, "title": "Draw the Line", "year": 1977}
+  ]},
+  {"band": "Alan Sutton y las criaturitas de la ansiedad", "itunesArtistId": 1377341633, "albums": [
+    {"itunesId": 1684375506, "title": "Algo Tiene Que Cambiar", "year": 2023}
+  ]},
+  {"band": "Antonio Rios", "itunesArtistId": 411490111, "albums": [
+    {"itunesId": 509579280, "title": "El Maestro", "year": 1996}
+  ]},
+  {"band": "Árbol", "itunesArtistId": 390469, "albums": [
+    {"itunesId": 1443163914, "title": "GUAU!", "year": 2005},
+    {"itunesId": 280158822, "title": "Hormigas", "year": 2007},
+    {"itunesId": 1643751445, "title": "Hongo", "year": 2022}
+  ]},
+  {"band": "Avenged Sevenfold", "itunesArtistId": 6766228, "albums": [
+    {"itunesId": 1895865206, "title": "The Stage", "year": 2016}
+  ]},
+  {"band": "Avril Lavigne", "itunesArtistId": 459885, "albums": [
+    {"itunesId": 268993318, "title": "The Best Damn Thing", "year": 2007, "tracks": 12},
+    {"itunesId": 532457427, "title": "Goodbye Lullaby", "year": 2011, "tracks": 14}
+  ]},
+  {"band": "Blue Öyster Cult", "itunesArtistId": 472017, "albums": [
+    {"itunesId": 217555955, "title": "Agents of Fortune", "year": 1976}
+  ]},
+  {"band": "Callejeros", "itunesArtistId": 257398045, "albums": [
+    {"itunesId": 1043397022, "title": "Presión", "year": 2003},
+    {"itunesId": 1043374272, "title": "Rocanroles Sin Destino", "year": 2004},
+    {"itunesId": 1043408290, "title": "Señales", "year": 2006}
+  ]},
+  {"band": "Cerebral Ballzy", "itunesArtistId": 375722259, "albums": [
+    {"itunesId": 1895912884, "title": "Cerebral Ballzy", "year": 2011}
+  ]},
+  {"band": "Chappell Roan", "itunesArtistId": 1264818718, "albums": [
+    {"itunesId": 1698723205, "title": "The Rise and Fall of a Midwest Princess", "year": 2023}
+  ]},
+  {"band": "Ciro y los Persas", "itunesArtistId": 838349436, "albums": [
+    {"itunesId": 6784652880, "title": "Espejos", "year": 2009}
+  ]},
+  {"band": "Coldplay", "itunesArtistId": 471744, "albums": [
+    {"itunesId": 1122782080, "title": "Parachutes", "year": 2000},
+    {"itunesId": 1122775993, "title": "A Rush of Blood to the Head", "year": 2002},
+    {"itunesId": 1123076757, "title": "X&Y", "year": 2005, "tracks": 13},
+    {"itunesId": 1122773394, "title": "Viva La Vida or Death and All His Friends", "year": 2008}
+  ]},
+  {"band": "Creedence Clearwater Revival", "itunesArtistId": 2083606, "albums": [
+    {"itunesId": 1440950503, "title": "Willy and the Poor Boys", "year": 1969, "tracks": 10}
+  ]},
+  {"band": "Deep Purple", "itunesArtistId": 135532, "albums": [
+    {"itunesId": 1440787519, "title": "Machine Head", "year": 1972},
+    {"itunesId": 1442685970, "title": "Burn", "year": 1974}
+  ]},
+  {"band": "Derek & The Dominos", "itunesArtistId": 13632150, "albums": [
+    {"itunesId": 1440663263, "title": "Layla and Other Assorted Love Songs", "year": 1970}
+  ]},
+  {"band": "Dio", "itunesArtistId": 2779392, "albums": [
+    {"itunesId": 1442912522, "title": "Holy Diver", "year": 1983, "tracks": 9}
+  ]},
+  {"band": "Dire Straits", "itunesArtistId": 648427, "albums": [
+    {"itunesId": 1440801714, "title": "Dire Straits", "year": 1978},
+    {"itunesId": 1440721443, "title": "Communiqué", "year": 1979},
+    {"itunesId": 1440566256, "title": "Making Movies", "year": 1980},
+    {"itunesId": 1440752001, "title": "Love Over Gold", "year": 1982},
+    {"itunesId": 1440910966, "title": "On Every Street", "year": 1991}
+  ]},
+  {"band": "DragonForce", "itunesArtistId": 3261249, "albums": [
+    {"itunesId": 1679612960, "title": "Inhuman Rampage", "year": 2006}
+  ]},
+  {"band": "Duran Duran", "itunesArtistId": 487384, "albums": [
+    {"itunesId": 1589434070, "title": "Future Past", "year": 2021}
+  ]},
+  {"band": "Eagles", "itunesArtistId": 1053549, "albums": [
+    {"itunesId": 635770200, "title": "Hotel California", "year": 1976}
+  ]},
+  {"band": "El Cuarteto de Nos", "itunesArtistId": 200369589, "albums": [
+    {"itunesId": 1573662612, "title": "Raro", "year": 2006},
+    {"itunesId": 339615499, "title": "Bipolar", "year": 2009},
+    {"itunesId": 523330948, "title": "Porfiado", "year": 2012},
+    {"itunesId": 913342118, "title": "Habla Tu Espejo", "year": 2014},
+    {"itunesId": 1813999038, "title": "Puertas", "year": 2025}
+  ]},
+  {"band": "Emmanuel Horvilleur", "itunesArtistId": 20206328, "albums": [
+    {"itunesId": 321890644, "title": "Mordisco", "year": 2007}
+  ]},
+  {"band": "Estelares", "itunesArtistId": 201817117, "albums": [
+    {"itunesId": 201817114, "title": "Sistema Nervioso Central", "year": 2006},
+    {"itunesId": 1135614004, "title": "Las Antenas", "year": 2016}
+  ]},
+  {"band": "Fabiana Cantilo", "itunesArtistId": 159222812, "albums": [
+    {"itunesId": 201534612, "title": "Algo Mejor", "year": 1991},
+    {"itunesId": 321850656, "title": "Inconsciente Colectivo", "year": 2005}
+  ]},
+  {"band": "Foo Fighters", "itunesArtistId": 6906197, "albums": [
+    {"itunesId": 262743410, "title": "Echoes, Silence, Patience & Grace", "year": 2007}
+  ]},
+  {"band": "Franz Ferdinand", "itunesArtistId": 6596751, "albums": [
+    {"itunesId": 315843479, "title": "Franz Ferdinand", "year": 2004}
+  ]},
+  {"band": "Genesis", "itunesArtistId": 95966, "albums": [
+    {"itunesId": 1695097428, "title": "Trespass", "year": 1970},
+    {"itunesId": 294810977, "title": "Nursery Cryme", "year": 1971},
+    {"itunesId": 294841954, "title": "Foxtrot", "year": 1972}
+  ]},
+  {"band": "George Harrison", "itunesArtistId": 255233, "albums": [
+    {"itunesId": 1666655521, "title": "Cloud Nine", "year": 1987, "tracks": 11}
+  ]},
+  {"band": "GIT", "itunesArtistId": 21362222, "albums": [
+    {"itunesId": 1481322438, "title": "Vol I", "year": 1984},
+    {"itunesId": 1499345465, "title": "Vol III", "year": 1986}
+  ]},
+  {"band": "Green Day", "itunesArtistId": 954266, "albums": [
+    {"itunesId": 210332704, "title": "1,039/Smoothed Out Slappy Hours", "year": 1991, "tracks": 19},
+    {"itunesId": 1160079960, "title": "Insomniac", "year": 1995},
+    {"itunesId": 1156538220, "title": "21st Century Breakdown", "year": 2009}
+  ]},
+  {"band": "Guasones", "itunesArtistId": 207283809, "albums": [
+    {"itunesId": 267094461, "title": "Toro Rojo", "year": 2005},
+    {"itunesId": 298252420, "title": "Esclavo", "year": 2008}
+  ]},
+  {"band": "Guns N' Roses", "itunesArtistId": 106621, "albums": [
+    {"itunesId": 1377813284, "title": "Appetite For Destruction", "year": 1987},
+    {"itunesId": 1644728613, "title": "Use Your Illusion II", "year": 1991}
+  ]},
+  {"band": "Harry Styles", "itunesArtistId": 471260289, "albums": [
+    {"itunesId": 1615584999, "title": "Harry's House", "year": 2022}
+  ]},
+  {"band": "Incubus", "itunesArtistId": 465707, "albums": [
+    {"itunesId": 283662040, "title": "S.C.I.E.N.C.E.", "year": 1997}
+  ]},
+  {"band": "Indio Solari", "itunesArtistId": 1183799609, "albums": [
+    {"itunesId": 1722315450, "title": "Porco Rex", "year": 2007}
+  ]},
+  {"band": "Iron Maiden", "itunesArtistId": 546381, "albums": [
+    {"itunesId": 979936834, "title": "Piece of Mind", "year": 1983}
+  ]},
+  {"band": "Javier Calamaro", "itunesArtistId": 90705584, "albums": [
+    {"itunesId": 840024453, "title": "Quitapenas", "year": 2000}
+  ]},
+  {"band": "Jet", "itunesArtistId": 2502435, "albums": [
+    {"itunesId": 1778047969, "title": "Get Born", "year": 2003},
+    {"itunesId": 1778048644, "title": "Shine On", "year": 2006},
+    {"itunesId": 1713938956, "title": "Shaka Rock", "year": 2009}
+  ]},
+  {"band": "Jimi Hendrix", "itunesArtistId": 62819, "albums": [
+    {"itunesId": 344789894, "title": "Are You Experienced", "year": 1967, "tracks": 11},
+    {"itunesId": 343567560, "title": "Electric Ladyland", "year": 1968}
+  ]},
+  {"band": "Johnny Cash", "itunesArtistId": 70936, "albums": [
+    {"itunesId": 1440811207, "title": "American IV: The Man Comes Around", "year": 2002}
+  ]},
+  {"band": "KC and The Sunshine Band", "itunesArtistId": 14589060, "albums": [
+    {"itunesId": 1039402657, "title": "KC and the Sunshine Band", "year": 1975}
+  ]},
+  {"band": "King Crimson", "itunesArtistId": 627204, "albums": [
+    {"itunesId": 918534711, "title": "In the Court of the Crimson King", "year": 1969, "tracks": 5}
+  ]},
+  {"band": "La Portuaria", "itunesArtistId": 736819, "albums": [
+    {"itunesId": 267097414, "title": "10000 Km", "year": 2003}
+  ]},
+  {"band": "Las Pastillas del Abuelo", "itunesArtistId": 406565396, "albums": [
+    {"itunesId": 1804704612, "title": "Crisis", "year": 2008}
+  ]},
+  {"band": "Led Zeppelin", "itunesArtistId": 994656, "albums": [
+    {"itunesId": 580708175, "title": "Led Zeppelin IV", "year": 1971},
+    {"itunesId": 580707916, "title": "Houses of the Holy", "year": 1973},
+    {"itunesId": 580707889, "title": "Presence", "year": 1976}
+  ]},
+  {"band": "Lenny Kravitz", "itunesArtistId": 160410, "albums": [
+    {"itunesId": 712308582, "title": "Mama Said", "year": 1991},
+    {"itunesId": 712353727, "title": "Are You Gonna Go My Way", "year": 1993}
+  ]},
+  {"band": "León Gieco", "itunesArtistId": 14798993, "albums": [
+    {"itunesId": 1689243436, "title": "León Gieco", "year": 1973},
+    {"itunesId": 1689242440, "title": "El Fantasma de Canterville", "year": 1976},
+    {"itunesId": 1689240329, "title": "4º Lp", "year": 1978},
+    {"itunesId": 1689251701, "title": "Pensar en Nada", "year": 1981},
+    {"itunesId": 723777318, "title": "Mensajes del Alma", "year": 1992},
+    {"itunesId": 721669843, "title": "Orozco", "year": 1997},
+    {"itunesId": 723951336, "title": "Bandidos Rurales", "year": 2001}
+  ]},
+  {"band": "Linkin Park", "itunesArtistId": 148662, "albums": [
+    {"itunesId": 528436018, "title": "Hybrid Theory", "year": 2000},
+    {"itunesId": 528435845, "title": "Meteora", "year": 2003},
+    {"itunesId": 518869932, "title": "LIVING THINGS", "year": 2012, "tracks": 12},
+    {"itunesId": 1766137049, "title": "From Zero", "year": 2024}
+  ]},
+  {"band": "Living Colour", "itunesArtistId": 517236, "albums": [
+    {"itunesId": 273290580, "title": "Vivid", "year": 1988}
+  ]},
+  {"band": "Los Caballeros de la Quema", "itunesArtistId": 321869222, "albums": [
+    {"itunesId": 468550366, "title": "La Paciencia de la Araña", "year": 1998},
+    {"itunesId": 321869158, "title": "Fulanos de Nadie", "year": 2000}
+  ]},
+  {"band": "Los Gatos", "itunesArtistId": 196424409, "albums": [
+    {"itunesId": 966058165, "title": "Los Gatos", "year": 1967}
+  ]},
+  {"band": "Los Rodríguez", "itunesArtistId": 14790660, "albums": [
+    {"itunesId": 1443347407, "title": "Buena Suerte", "year": 1991},
+    {"itunesId": 79382515, "title": "Sin Documentos", "year": 1993},
+    {"itunesId": 79354385, "title": "Palabras Más, Palabras Menos", "year": 1995}
+  ]},
+  {"band": "Los Tipitos", "itunesArtistId": 195194798, "albums": [
+    {"itunesId": 988089518, "title": "Armando Camaleón", "year": 2004},
+    {"itunesId": 635370330, "title": "Push", "year": 2013}
+  ]},
+  {"band": "Los Violadores", "itunesArtistId": 22575502, "albums": [
+    {"itunesId": 1322477946, "title": "Y Ahora Qué Pasa EH?", "year": 1985}
+  ]},
+  {"band": "Lynyrd Skynyrd", "itunesArtistId": 97262, "albums": [
+    {"itunesId": 1440838012, "title": "Pronounced Leh-Nerd Skin-Nerd", "year": 1973}
+  ]},
+  {"band": "Maná", "itunesArtistId": 89034, "albums": [
+    {"itunesId": 306124292, "title": "Sueños Líquidos", "year": 1997},
+    {"itunesId": 179573002, "title": "Amar Es Combatir", "year": 2006}
+  ]},
+  {"band": "Mancha De Rolando", "itunesArtistId": 195195206, "albums": [
+    {"itunesId": 916339198, "title": "Viaje", "year": 2004},
+    {"itunesId": 292138635, "title": "Espíritu", "year": 2006},
+    {"itunesId": 416440623, "title": "A cielo abierto - El año del tigre", "year": 2009}
+  ]},
+  {"band": "Mark Knopfler", "itunesArtistId": 156766, "albums": [
+    {"itunesId": 1444021827, "title": "Sailing to Philadelphia", "year": 2000},
+    {"itunesId": 1442982049, "title": "The Ragpicker's Dream", "year": 2002},
+    {"itunesId": 1440871839, "title": "Privateering", "year": 2012}
+  ]},
+  {"band": "Memphis La Blusera", "itunesArtistId": 83250496, "albums": [
+    {"itunesId": 1604376628, "title": "Cosa de Hombres, Vol. 1", "year": 2004}
+  ]},
+  {"band": "Metallica", "itunesArtistId": 3996865, "albums": [
+    {"itunesId": 1571968136, "title": "Metallica", "year": 1991}
+  ]},
+  {"band": "Mötley Crüe", "itunesArtistId": 284113, "albums": [
+    {"itunesId": 1764395673, "title": "Dr. Feelgood", "year": 1989}
+  ]},
+  {"band": "Motörhead", "itunesArtistId": 539605, "albums": [
+    {"itunesId": 1439442940, "title": "Ace of Spades", "year": 1980, "tracks": 12}
+  ]},
+  {"band": "Nine Inch Nails", "itunesArtistId": 107917, "albums": [
+    {"itunesId": 1440837096, "title": "The Downward Spiral", "year": 1994}
+  ]},
+  {"band": "Nirvana", "itunesArtistId": 112018, "albums": [
+    {"itunesId": 1440858699, "title": "In Utero", "year": 1993}
+  ]},
+  {"band": "No Te Va Gustar", "itunesArtistId": 210087302, "albums": [
+    {"itunesId": 258874321, "title": "Este Fuerte Viento Que Sopla", "year": 2002},
+    {"itunesId": 1442403891, "title": "El Camino Más Largo", "year": 2008},
+    {"itunesId": 1442399276, "title": "Por Lo Menos Hoy", "year": 2010},
+    {"itunesId": 1442408685, "title": "El Calor Del Pleno Invierno", "year": 2012}
+  ]},
+  {"band": "Oasis", "itunesArtistId": 512633, "albums": [
+    {"itunesId": 1542278379, "title": "Be Here Now", "year": 1997}
+  ]},
+  {"band": "Olivia Rodrigo", "itunesArtistId": 979458609, "albums": [
+    {"itunesId": 1560735414, "title": "SOUR", "year": 2021},
+    {"itunesId": 1694386825, "title": "GUTS", "year": 2023},
+    {"itunesId": 6779097512, "title": "you seem pretty sad for a girl so in love", "year": 2026}
+  ]},
+  {"band": "Ozzy Osbourne", "itunesArtistId": 886834, "albums": [
+    {"itunesId": 1531535089, "title": "Blizzard of Ozz", "year": 1980, "tracks": 9}
+  ]},
+  {"band": "Pappo", "itunesArtistId": 78498056, "albums": [
+    {"itunesId": 1605972603, "title": "Blues Local", "year": 1992},
+    {"itunesId": 470520755, "title": "Buscando un Amor", "year": 2003}
+  ]},
+  {"band": "Pappo's Blues", "itunesArtistId": 277269431, "albums": [
+    {"itunesId": 1705645943, "title": "Pappo's Blues, Vol.8: Caso Cerrado", "year": 1995}
+  ]},
+  {"band": "Pedro Aznar", "itunesArtistId": 6626242, "albums": [
+    {"itunesId": 292661580, "title": "Quebrado", "year": 2008}
+  ]},
+  {"band": "Pier", "itunesArtistId": 276991660, "albums": [
+    {"itunesId": 415827330, "title": "Gladiadores del rock", "year": 2001}
+  ]},
+  {"band": "Porcupine Tree", "itunesArtistId": 155097, "albums": [
+    {"itunesId": 1770062036, "title": "In Absentia", "year": 2002}
+  ]},
+  {"band": "Queen", "itunesArtistId": 3296287, "albums": [
+    {"itunesId": 6781078143, "title": "Sheer Heart Attack", "year": 1974},
+    {"itunesId": 6781023399, "title": "A Night At The Opera", "year": 1975},
+    {"itunesId": 6781023113, "title": "A Day At The Races", "year": 1976},
+    {"itunesId": 6781076099, "title": "Jazz", "year": 1978},
+    {"itunesId": 6781075236, "title": "Hot Space", "year": 1982},
+    {"itunesId": 6781077459, "title": "The Works", "year": 1984}
+  ]},
+  {"band": "Queens of the Stone Age", "itunesArtistId": 857919, "albums": [
+    {"itunesId": 1440909901, "title": "Songs For The Deaf", "year": 2002, "tracks": 14}
+  ]},
+  {"band": "Rage Against the Machine", "itunesArtistId": 899409, "albums": [
+    {"itunesId": 191450810, "title": "Rage Against the Machine", "year": 1992}
+  ]},
+  {"band": "Rata Blanca", "itunesArtistId": 220147921, "albums": [
+    {"itunesId": 1728732426, "title": "Magos, Espadas Y Rosas", "year": 1990},
+    {"itunesId": 403438852, "title": "El Reino Olvidado", "year": 2008}
+  ]},
+  {"band": "Red Hot Chili Peppers", "itunesArtistId": 889780, "albums": [
+    {"itunesId": 945578420, "title": "By the Way", "year": 2002},
+    {"itunesId": 945562992, "title": "Stadium Arcadium", "year": 2006},
+    {"itunesId": 1109250450, "title": "The Getaway", "year": 2016}
+  ]},
+  {"band": "Ricardo Soulé", "itunesArtistId": 430315646, "albums": [
+    {"itunesId": 809539908, "title": "Romances de Gesta", "year": 1982},
+    {"itunesId": 464717119, "title": "Dolmen", "year": 2011}
+  ]},
+  {"band": "Santana", "itunesArtistId": 217174, "albums": [
+    {"itunesId": 354579273, "title": "Supernatural", "year": 1999, "tracks": 13}
+  ]},
+  {"band": "Soledad", "itunesArtistId": 1166995, "albums": [
+    {"itunesId": 1656895629, "title": "Libre", "year": 2001}
+  ]},
+  {"band": "Super Ratones", "itunesArtistId": 16099220, "albums": [
+    {"itunesId": 713740334, "title": "Mancha Registrada", "year": 2000}
+  ]},
+  {"band": "The Bangles", "itunesArtistId": 3932789, "albums": [
+    {"itunesId": 456836284, "title": "Different Light", "year": 1985}
+  ]},
+  {"band": "The Beatles", "itunesArtistId": 136975, "albums": [
+    {"itunesId": 1441133180, "title": "The Beatles (The White Album)", "year": 1968, "tracks": 30}
+  ]},
+  {"band": "The Police", "itunesArtistId": 93818, "albums": [
+    {"itunesId": 1440744161, "title": "Reggatta De Blanc", "year": 1979}
+  ]},
+  {"band": "The White Stripes", "itunesArtistId": 2456318, "albums": [
+    {"itunesId": 1533513361, "title": "White Blood Cells", "year": 2001},
+    {"itunesId": 1533513536, "title": "Elephant", "year": 2003},
+    {"itunesId": 1533513654, "title": "Get Behind Me Satan", "year": 2005},
+    {"itunesId": 1533513464, "title": "Icky Thump", "year": 2007}
+  ]},
+  {"band": "Twenty One Pilots", "itunesArtistId": 349736311, "albums": [
+    {"itunesId": 1733370881, "title": "Clancy", "year": 2024}
+  ]},
+  {"band": "Viejas Locas", "itunesArtistId": 358121854, "albums": [
+    {"itunesId": 1443373849, "title": "Especial", "year": 1999}
+  ]},
+  {"band": "Vox Dei", "itunesArtistId": 78500474, "albums": [
+    {"itunesId": 470518126, "title": "Caliente", "year": 1970},
+    {"itunesId": 78500547, "title": "La Biblia", "year": 1971},
+    {"itunesId": 1067344706, "title": "Jeremias Pies de Plomo", "year": 1972}
+  ]},
+  {"band": "Yes", "itunesArtistId": 154011, "albums": [
+    {"itunesId": 1835074577, "title": "Fragile", "year": 1971},
+    {"itunesId": 1049010572, "title": "90125", "year": 1983}
+  ]}
+]

@@ -15,7 +15,7 @@ CATALOG = ROOT / "public" / "catalog.json"
 SCHEDULE = ROOT / "public" / "schedule.json"
 PREVIEW_SECONDS = 30
 CLIPS = 4  # el inicial y los tres que se pueden pedir
-NOT_STUDIO = re.compile(r"en vivo|\blive\b|unplugged|grandes [eé]xitos|\bhits\b|antolog|colecci|esencial|cumbres|remix|- single|- ep", re.I)
+NOT_STUDIO = re.compile(r"\bbest of\b|soundtrack|music from|banda sonora|karaoke|tribute|en vivo|\blive\b|unplugged|grandes [eé]xitos|\bhits\b|antolog|colecci|esencial|cumbres|remix|- single|- ep", re.I)
 
 
 def clean(title):
@@ -38,12 +38,21 @@ def itunes(path, **params):
         return json.load(response)["results"]
 
 
-def itunes_albums(artist_id):
-    """Para bandas fuera del catálogo: discos del artista, filtrando por nombre lo que no parece de estudio."""
-    results = itunes("lookup", id=artist_id, entity="album", limit=200)
+def studio_like(results, artist_name):
+    """De los discos que devuelve iTunes, los propios que parecen de estudio, uno por título."""
+    albums = [r for r in results if r.get("wrapperType") == "collection" and r.get("trackCount", 0) >= 6
+              and key(r["artistName"]) == key(artist_name) and not NOT_STUDIO.search(r["collectionName"])]
+    editions = {}
+    # entre ediciones del mismo disco queda la primera y más corta: la original
+    for r in sorted(albums, key=lambda r: (r["releaseDate"], r["trackCount"])):
+        editions.setdefault(key(r["collectionName"]), r)
     return [{"itunesId": r["collectionId"], "title": clean(r["collectionName"]), "year": int(r["releaseDate"][:4])}
-            for r in results if r.get("wrapperType") == "collection" and r.get("trackCount", 0) >= 6
-            and not NOT_STUDIO.search(r["collectionName"])]
+            for r in editions.values()]
+
+
+def itunes_albums(artist_id, artist_name):
+    """Para bandas fuera del catálogo: no hay lista curada, se filtra lo que devuelve iTunes."""
+    return studio_like(itunes("lookup", id=artist_id, entity="album", limit=200), artist_name)
 
 
 def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itunes_albums, year=None):
@@ -64,7 +73,7 @@ def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itune
     song = clean(track["trackName"])
     artist = next((a for a in catalog if a["itunesArtistId"] == track["artistId"] or key(a["band"]) == key(track["artistName"])), None)
     band = artist["band"] if artist else track["artistName"]
-    albums = artist["albums"] if artist else fetch_albums(track["artistId"])
+    albums = artist["albums"] if artist else fetch_albums(track["artistId"], track["artistName"])
     album = next((a for a in albums if a["itunesId"] == track["collectionId"]), None)
     studio = artist is not None and album is not None
 
