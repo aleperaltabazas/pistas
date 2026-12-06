@@ -17,7 +17,7 @@ Los comandos se corren desde la raíz del proyecto.
    ```
 2. **Mostrar el preview y frenar.** Responder con la versión recomendada (la marcada `ESTUDIO`), su link de preview completo y el disco y año. Si hay más de una candidata razonable, listarlas. En el mismo mensaje pedir:
    - 4 clips (inicio y fin en segundos dentro del preview, 0 a 30): el que suena de entrada y los 3 que el jugador puede pedir, en ese orden;
-   - los 3 hints, del más difícil al más fácil. Se pueden proponer, pero se usan solo si el usuario los aprueba.
+   - los 3 hints, del más difícil al más fácil (admiten Markdown: `**negrita**`, `*cursiva*`, links e imágenes). Se pueden proponer, pero se usan solo si el usuario los aprueba.
 
    Esperar la respuesta: los clips solo los puede elegir quien escucha.
 

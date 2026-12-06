@@ -1,4 +1,5 @@
 import { SLOT_EMOJI, type Slot } from '../lib/game'
+import { HintText } from './HintText'
 
 type Props = {
   number: number
@@ -11,7 +12,15 @@ type Props = {
 }
 
 export function HintRow({ number, slot, hint, next, clip }: Props) {
-  if (slot?.type === 'text') return <div className="hint">{hint}</div>
+  if (slot?.type === 'text')
+    return (
+      <div className="hint">
+        {/* un solo hijo: la caja es flex y separaría cada tramo con formato */}
+        <span>
+          <HintText text={hint} />
+        </span>
+      </div>
+    )
   if (slot?.type === 'miss') return <div className="hint wrong">{`${SLOT_EMOJI.miss} ${slot.guess}`}</div>
   if (slot?.type === 'audio')
     return (

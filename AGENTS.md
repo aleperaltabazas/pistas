@@ -59,6 +59,8 @@ En "ordenar", el disco arrastrado sigue al puntero y el resto se corre (`src/com
 
 La canción se pide antes que la banda. Sin banda elegida se listan todas las canciones. Si la canción es de una sola banda del catálogo, la banda se completa sola; si es de varias, la lista de bandas se limita a ellas. Una banda autocompletada se descarta al cambiar de canción.
 
+Las listas dibujan las opciones de a 100 y traen más al desplazarse (`Combobox.tsx`).
+
 ## Audio
 
 - Cada puzzle declara `source`. Hoy: `{ "type": "itunes", "itunesId": 123 }`, el preview de 30 s (`country=AR`).
@@ -67,6 +69,8 @@ La canción se pide antes que la banda. Sin banda elegida se listan todas las ca
 - Mientras suena, el mismo botón pausa. Volver a escuchar arranca siempre desde el inicio del clip.
 
 ## Puzzles
+
+Los `hints` admiten Markdown dentro de la línea (negrita, cursiva, tachado, código, links e imágenes); el HTML crudo se ignora (`HintText.tsx`).
 
 Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skills/armar-puzzle/`).
 
