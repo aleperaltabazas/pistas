@@ -185,7 +185,7 @@ test('partida completa y resultado sin la diferencia de años', async () => {
   await click('Responder')
   await click('Continuar')
   expect((await screen.findByTestId('share')).textContent).toBe(
-    'Pistas #1 — 29/33\n🎵 📝✅\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅',
+    'Pistas #1 — 64/70\n🎵 📝✅\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅',
   )
 })
 
@@ -489,9 +489,9 @@ describe('puntaje', () => {
     await click('Responder')
     // en la segunda fase el sello no repite los puntos: ya se ven arriba
     await screen.findByText('¡Bien!')
-    expect(score()).toBe('Puntaje: 5')
+    expect(score()).toBe('Puntaje: 10')
     // lo ganado se muestra en verde
-    expect(change()).toBe('+5')
+    expect(change()).toBe('+10')
     expect(screen.getByTestId('score-change').classList.contains('gain')).toBe(true)
   })
 

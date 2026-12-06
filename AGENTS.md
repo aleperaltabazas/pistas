@@ -28,13 +28,15 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 
 **Fase 2:** una sola oportunidad por desafío. Cada puzzle elige cuáles usa y en qué orden (`puzzles[]`).
 
+Cada desafío suma hasta 10 puntos (`CHALLENGE_MAX`); con 3 desafíos el puzzle vale 50.
+
 | `type` | Puntos |
 |---|---|
-| `disc` | 1; `answer` y `options` son IDs de disco de iTunes (`collectionId`), se eligen por tapa |
-| `year` | `max(0, margin - diferencia)`, `margin` por defecto 5 |
-| `trackNumber` | exacto 3, a uno de distancia 1; se ubica la canción en la lista del disco |
-| `arrange` | 2, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
-| `anotherSong` | 2; con `answers: []` se toman los temas del disco desde iTunes |
+| `disc` | 10 o 0; `answer` y `options` son IDs de disco de iTunes (`collectionId`), se eligen por tapa |
+| `year` | 10 exacto y baja parejo hasta 0 en `margin` (por defecto 5: −2 por año) |
+| `trackNumber` | exacto 10, a uno de distancia 5; se ubica la canción en la lista del disco |
+| `arrange` | 10, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
+| `anotherSong` | 10 o 0; con `answers: []` se toman los temas del disco desde iTunes |
 
 El resultado compartible muestra `puntos/máximo` y una línea por fase o desafío. La diferencia de años (`±N`) se muestra durante el juego, nunca en el texto compartido.
 

@@ -1,4 +1,4 @@
-import { isOtherSong, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
 import { Arrange } from './Arrange'
@@ -21,7 +21,7 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, a
   function done(emoji: string, { points, max, mark }: Score, detail: string) {
     onDone({ emoji, mark, points, max }, { stamp: STAMPS[mark], detail })
   }
-  const allOrNothing = (ok: boolean, max: number): Score => ({ points: ok ? max : 0, max, mark: ok ? '✅' : '❌' })
+  const allOrNothing = (ok: boolean): Score => ({ points: ok ? CHALLENGE_MAX : 0, max: CHALLENGE_MAX, mark: ok ? '✅' : '❌' })
   const sleeve = revealAlbum && <Sleeve album={album} />
   const albumName = revealAlbum ? <em>{album.title}</em> : 'el disco'
 
@@ -29,7 +29,7 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, a
     case 'disc':
       return (
         <DiscPicker options={challenge.options} albums={albums}
-          onAnswer={(id) => done('💿', allOrNothing(id === challenge.answer, 1), `Salió en ${albums[challenge.answer].title}.`)} />
+          onAnswer={(id) => done('💿', allOrNothing(id === challenge.answer), `Salió en ${albums[challenge.answer].title}.`)} />
       )
     case 'year':
       return (
@@ -52,7 +52,7 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, a
     case 'arrange':
       return (
         <Arrange answer={challenge.answer} albums={albums}
-          onAnswer={(order) => done('⏮️', allOrNothing(order.every((id, i) => id === challenge.answer[i]), 2),
+          onAnswer={(order) => done('⏮️', allOrNothing(order.every((id, i) => id === challenge.answer[i])),
             challenge.answer.map((id) => albums[id].title).join(' → '))} />
       )
     case 'anotherSong': {
@@ -66,8 +66,8 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, a
       return (
         <>
           {sleeve}
-          <Question title={<>Nombrá otra canción de {albumName}</>} fields={[{ label: 'Canción del mismo disco' }]} hint="Una sola oportunidad. Vale 2 puntos."
-            onAnswer={([v]) => done('🎶', allOrNothing(isOtherSong(v, valid, puzzle.song), 2), `Valían: ${valid.join(', ')}.`)} />
+          <Question title={<>Nombrá otra canción de {albumName}</>} fields={[{ label: 'Canción del mismo disco' }]} hint={`Una sola oportunidad. Vale ${CHALLENGE_MAX} puntos.`}
+            onAnswer={([v]) => done('🎶', allOrNothing(isOtherSong(v, valid, puzzle.song)), `Valían: ${valid.join(', ')}.`)} />
         </>
       )
     }

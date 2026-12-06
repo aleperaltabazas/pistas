@@ -17,7 +17,7 @@ export const FRESH: Progress = { step: 0, slots: [], lines: [], feedback: null }
 const keyFor = (puzzle: Puzzle) => `pistas:progreso:${puzzle.id}`
 
 /** Subir al cambiar la forma de Progress, para no leer datos viejos */
-const FORMAT = 2
+const FORMAT = 3
 
 // lo guardado solo sirve si la canción y los desafíos son los mismos
 const fingerprint = (puzzle: Puzzle) => JSON.stringify([FORMAT, puzzle.source, puzzle.clips, puzzle.puzzles])

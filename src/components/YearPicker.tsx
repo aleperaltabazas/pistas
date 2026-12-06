@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { CHALLENGE_MAX } from '../lib/game'
 
 // Punto de partida fijo, igual para todos los puzzles, para que no sugiera la respuesta
 const START = '2000'
@@ -21,7 +22,7 @@ export function YearPicker({ title, onAnswer }: { title: ReactNode; onAnswer: (y
           onChange={(event) => setYear(event.target.value.replace(/\D/g, ''))} />
         <button type="button" aria-label="Sumar un año" onClick={() => step(1)}>+</button>
       </div>
-      <p className="soft">Podés escribirlo. Cada año de error resta 1 punto.</p>
+      <p className="soft">Podés escribirlo. Exacto vale {CHALLENGE_MAX}; cuanto más cerca, más puntos.</p>
       <div className="foot actions">
         <button className="primary">Responder</button>
       </div>

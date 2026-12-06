@@ -31,6 +31,8 @@ export type Puzzle = {
 export type Slot = { type: 'text' } | { type: 'audio' } | { type: 'miss'; guess: string }
 
 export const SONG_MAX = 20
+/** Lo máximo que suma cada desafío de la segunda fase */
+export const CHALLENGE_MAX = 10
 /** Oportunidades antes del intento final */
 export const SLOT_COUNT = 3
 export const SLOT_COST: Record<Slot['type'], number> = { miss: 1, text: 2, audio: 4 }
@@ -58,15 +60,17 @@ export const songLine = (slots: Slot[], guessed: boolean): Line => ({
 
 export function scoreYear(guess: number, answer: number, margin = 5): Score & { diff: number } {
   const diff = Math.abs(guess - answer)
-  const points = Math.max(0, margin - diff)
-  return { points, max: margin, mark: diff === 0 ? '✅' : points ? '🟨' : '❌', diff }
+  // el puntaje baja parejo hasta llegar a 0 en el margen
+  const points = Math.round((CHALLENGE_MAX * Math.max(0, margin - diff)) / margin)
+  return { points, max: CHALLENGE_MAX, mark: diff === 0 ? '✅' : points ? '🟨' : '❌', diff }
 }
 
 export function scoreTrack(guess: number, answer: number): Score {
   const diff = Math.abs(guess - answer)
-  if (diff === 0) return { points: 3, max: 3, mark: '✅' }
-  if (diff === 1) return { points: 1, max: 3, mark: '🟨' }
-  return { points: 0, max: 3, mark: '❌' }
+  const max = CHALLENGE_MAX
+  if (diff === 0) return { points: max, max, mark: '✅' }
+  if (diff === 1) return { points: max / 2, max, mark: '🟨' }
+  return { points: 0, max, mark: '❌' }
 }
 
 export const isOtherSong = (guess: string, valid: string[], current: string) =>

@@ -31,24 +31,27 @@ describe('songLine', () => {
 })
 
 describe('scoreYear', () => {
-  test('año exacto', () => {
-    expect(scoreYear(1986, 1986)).toEqual({ points: 5, max: 5, mark: '✅', diff: 0 })
+  test('año exacto vale 10', () => {
+    expect(scoreYear(1986, 1986)).toEqual({ points: 10, max: 10, mark: '✅', diff: 0 })
   })
-  test('cerca, para cualquier lado', () => {
-    expect(scoreYear(1988, 1986)).toEqual({ points: 3, max: 5, mark: '🟨', diff: 2 })
-    expect(scoreYear(1984, 1986).points).toBe(3)
+  test('cada año de error resta 2, para cualquier lado', () => {
+    expect(scoreYear(1988, 1986)).toEqual({ points: 6, max: 10, mark: '🟨', diff: 2 })
+    expect([1985, 1982].map((y) => scoreYear(y, 1986).points)).toEqual([8, 2])
   })
   test('fuera del margen', () => {
-    expect(scoreYear(1999, 1986)).toMatchObject({ points: 0, mark: '❌' })
+    expect([1991, 1999].map((y) => scoreYear(y, 1986).points)).toEqual([0, 0])
+    expect(scoreYear(1999, 1986).mark).toBe('❌')
   })
-  test('margen propio del puzzle', () => {
-    expect(scoreYear(1988, 1986, 10)).toMatchObject({ points: 8, max: 10 })
+  test('un margen propio reparte los mismos 10 puntos', () => {
+    expect(scoreYear(1991, 1986, 10)).toMatchObject({ points: 5, max: 10 })
+    expect(scoreYear(1987, 1986, 3)).toMatchObject({ points: 7, max: 10 })
   })
 })
 
-test('scoreTrack da 3 exacto, 1 por uno de diferencia, 0 si no', () => {
-  expect([5, 6, 4, 7].map((n) => scoreTrack(n, 5).points)).toEqual([3, 1, 1, 0])
+test('scoreTrack da 10 exacto, 5 por uno de diferencia, 0 si no', () => {
+  expect([5, 6, 4, 7].map((n) => scoreTrack(n, 5).points)).toEqual([10, 5, 5, 0])
   expect([5, 6, 7].map((n) => scoreTrack(n, 5).mark)).toEqual(['✅', '🟨', '❌'])
+  expect(scoreTrack(1, 5).max).toBe(10)
 })
 
 test('isOtherSong acepta temas de la lista pero no el que se está jugando', () => {

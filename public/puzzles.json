@@ -10,9 +10,7 @@
     "puzzles": [
       { "type": "disc", "answer": 321882453, "options": [321883646, 321883378, 321882453, 321882524, 321882757, 309452426] },
       { "type": "year", "answer": 1986 },
-      { "type": "trackNumber", "answer": 5 },
-      { "type": "arrange", "answer": [321883646, 321882453, 321882757, 309452426] },
-      { "type": "anotherSong", "answers": [] }
+      { "type": "arrange", "answer": [321883646, 321882453, 321882757, 309452426] }
     ]
   },
   {
