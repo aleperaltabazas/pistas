@@ -436,6 +436,72 @@ describe('oportunidades de la canción', () => {
     expect(await screen.findByText('No salió')).toBeTruthy()
   })
 
+  describe('revelar al artista', () => {
+    const askBand = () => screen.getByRole('button', { name: 'Revelar artista' }) as HTMLButtonElement
+
+    test('está deshabilitado hasta gastar dos oportunidades', async () => {
+      render(<App />)
+      await screen.findByTestId('turntable')
+      expect(askBand().disabled).toBe(true)
+      await wrong()
+      expect(askBand().disabled).toBe(true)
+      await click('Revelar pista')
+      expect(askBand().disabled).toBe(false)
+    })
+
+    test('deshabilitado explica en un tooltip cuándo se desbloquea', async () => {
+      render(<App />)
+      await screen.findByTestId('turntable')
+      expect(askBand().parentElement?.dataset.tip).toBe('Se desbloquea en el segundo intento')
+      await wrong()
+      await click('Revelar pista')
+      expect(askBand().parentElement?.dataset.tip).toBe('Resta 10 puntos')
+    })
+
+    test('resta la mitad del máximo, completa la banda y la deja fija; solo falta la canción', async () => {
+      render(<App />)
+      await wrong()
+      await click('Revelar pista')
+      await click('Revelar artista')
+      expect(score()).toBe('Puntaje: 7')
+      const band = screen.getByLabelText('Banda') as HTMLInputElement
+      expect(band.value).toBe('Soda Stereo')
+      expect(band.disabled).toBe(true)
+      expect(askBand().disabled).toBe(true)
+      await type('Canción', 'persiana americana')
+      await click('Responder')
+      expect(await screen.findByText('¡Bien! +7')).toBeTruthy()
+    })
+
+    test('errar con la banda pedida no la borra', async () => {
+      render(<App />)
+      await wrong()
+      await click('Revelar pista')
+      await click('Revelar artista')
+      await type('Canción', 'otra')
+      await click('Responder')
+      expect((screen.getByLabelText('Banda') as HTMLInputElement).value).toBe('Soda Stereo')
+    })
+
+    test('recargar lo conserva', async () => {
+      const { unmount } = render(<App />)
+      await wrong()
+      await click('Revelar pista')
+      await click('Revelar artista')
+      unmount()
+      render(<App />)
+      expect(((await screen.findByLabelText('Banda')) as HTMLInputElement).disabled).toBe(true)
+      expect(score()).toBe('Puntaje: 7')
+    })
+
+    test('en el último intento también se puede pedir', async () => {
+      render(<App />)
+      for (let i = 0; i < 3; i++) await wrong()
+      await click('Revelar artista')
+      expect(score()).toBe('Puntaje: 7')
+    })
+  })
+
   test('antes del último intento no se ofrece rendirse', async () => {
     render(<App />)
     await screen.findByTestId('turntable')

@@ -1,4 +1,4 @@
-import { CHALLENGE_MAX, SLOT_COST, SLOT_COUNT, SLOT_EMOJI, SONG_MAX } from '../lib/game'
+import { BAND_COST, BAND_UNLOCK, CHALLENGE_MAX, SLOT_COST, SLOT_COUNT, SLOT_EMOJI, SONG_MAX } from '../lib/game'
 import { Modal } from './Modal'
 
 export function Rules({ onClose }: { onClose: () => void }) {
@@ -13,6 +13,9 @@ export function Rules({ onClose }: { onClose: () => void }) {
           <li><span>💡</span> Revelar una pista <b>−{SLOT_COST.text}</b></li>
           <li><span>{SLOT_EMOJI.audio}</span> Escuchar otro clip <b>−{SLOT_COST.audio}</b></li>
         </ul>
+        <p>
+          Después de {BAND_UNLOCK} oportunidades también podés revelar al artista (<b>−{BAND_COST}</b>): no ocupa lugar y solo queda adivinar la canción.
+        </p>
         <p>
           Después vienen los desafíos sobre el disco, con una sola chance cada uno: suman hasta <b>{CHALLENGE_MAX} puntos</b> cada uno.
         </p>

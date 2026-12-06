@@ -9,9 +9,10 @@ type Props = {
   options: string[]
   value: string
   onChange: (value: string) => void
+  disabled?: boolean
 }
 
-export function Combobox({ label, options, value, onChange }: Props) {
+export function Combobox({ label, options, value, onChange, disabled }: Props) {
   const listId = useId()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
@@ -54,6 +55,7 @@ export function Combobox({ label, options, value, onChange }: Props) {
         autoComplete="off"
         spellCheck={false}
         required
+        disabled={disabled}
         value={value}
         onChange={(event) => {
           onChange(event.target.value)

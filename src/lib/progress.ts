@@ -14,17 +14,19 @@ export type Progress = {
   step: number
   /** Espacios de pista usados en la canción */
   slots: Slot[]
+  /** Se pidió la banda: ya no hay que adivinarla */
+  bandAsked: boolean
   lines: Line[]
   /** Respuesta que se está mostrando, si todavía no se tocó Continuar */
   feedback: Feedback | null
 }
 
-export const FRESH: Progress = { step: 0, slots: [], lines: [], feedback: null }
+export const FRESH: Progress = { step: 0, slots: [], bandAsked: false, lines: [], feedback: null }
 
 const keyFor = (puzzle: Puzzle) => `pistas:progreso:${puzzle.id}`
 
 /** Subir al cambiar la forma de Progress, para no leer datos viejos */
-const FORMAT = 4
+const FORMAT = 5
 
 // lo guardado solo sirve si la canción y los desafíos son los mismos
 const fingerprint = (puzzle: Puzzle) => JSON.stringify([FORMAT, puzzle.source, puzzle.clips, puzzle.puzzles])

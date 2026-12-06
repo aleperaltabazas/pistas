@@ -16,7 +16,7 @@ import { useTransition } from './components/useTransition'
 export function Game(game: Loaded) {
   const { puzzle, player, album } = game
   const [progress, setProgress] = useState(() => loadProgress(puzzle))
-  const { step, slots, lines, feedback } = progress
+  const { step, slots, bandAsked, lines, feedback } = progress
   const [showRules, setShowRules] = useState(() => !hasSeenRules())
   const [showCalendar, setShowCalendar] = useState(false)
 
@@ -26,7 +26,7 @@ export function Game(game: Loaded) {
   }
   const challenge = puzzle.puzzles[step - 1]
   // mientras la canción sigue en juego, cuenta lo que todavía vale
-  const score = lines.length ? lines.reduce((sum, line) => sum + line.points, 0) : songValue(slots)
+  const score = lines.length ? lines.reduce((sum, line) => sum + line.points, 0) : songValue(slots, bandAsked)
   const { leaving, leaveThen } = useTransition()
   const screen: ScreenType = feedback ? 'answer' : step === 0 ? 'song' : (challenge?.type ?? 'result')
   // La tapa recién se muestra cuando no queda ningún desafío de disco por responder
@@ -55,9 +55,15 @@ export function Game(game: Loaded) {
     setProgress(spent)
   }
 
+  function askBand() {
+    const asked = { ...progress, bandAsked: true }
+    saveProgress(puzzle, asked)
+    setProgress(asked)
+  }
+
   function view() {
     if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} albums={game.albums} onContinue={next} />
-    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} onSpend={spend} onDone={done} />
+    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} bandAsked={bandAsked} onSpend={spend} onAskBand={askBand} onDone={done} />
     if (!challenge) return <Result number={puzzle.number} lines={lines} album={album} song={puzzle.song} band={puzzle.band} />
     return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
   }

@@ -25,6 +25,11 @@ describe('songLine', () => {
     expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }], true).points).toBe(17)
     expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true).points).toBe(8)
   })
+  test('pedir la banda resta la mitad del máximo, sin bajar de 0, y se marca con 🎸 antes del resultado', () => {
+    expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'text' }], true, true)).toMatchObject({ mark: '❌📝🎸✅', points: 7 })
+    expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true, true).points).toBe(0)
+    expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'text' }], false, true)).toMatchObject({ mark: '❌📝🎸❌', points: 0 })
+  })
   test('sin adivinar suma 0', () => {
     expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], false)).toMatchObject({ mark: '📝❌🔊❌', points: 0, max: 20 })
   })
