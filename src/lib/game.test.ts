@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { isOtherSong, isSame, resolveClips, songLine, scoreTrack, scoreYear, shareText } from './game'
+import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, scoreTrack, scoreYear, shareText } from './game'
 
 describe('isSame', () => {
   test('ignora tildes, mayúsculas y puntuación', () => {
@@ -61,12 +61,12 @@ test('isOtherSong acepta temas de la lista pero no el que se está jugando', () 
   expect(isOtherSong('De música ligera', valid, 'Persiana Americana')).toBe(false)
 })
 
-test('shareText arma el resultado con puntaje sobre máximo', () => {
-  const text = shareText(1, [
-    { emoji: '🎵', mark: '2/4', points: 3, max: 5 },
-    { emoji: '🗓️', mark: '🟨', points: 3, max: 5 },
-  ])
-  expect(text).toBe('Pistas #1 — 6/10\n🎵 2/4\n🗓️ 🟨')
+test('shareText arma el resultado con puntaje sobre máximo y el link al juego', () => {
+  const lines = [
+    { emoji: '🎵', mark: '📝✅', points: 18, max: 20 },
+    { emoji: '🗓️', mark: '🟨', points: 6, max: 10 },
+  ]
+  expect(shareText(1, lines, 'https://x.io/pistas/')).toBe('Pistas #1 — 24/30\n🎵 📝✅\n🗓️ 🟨\n\nhttps://x.io/pistas/')
 })
 
 describe('resolveClips', () => {
@@ -80,5 +80,29 @@ describe('resolveClips', () => {
   test('rechaza rangos imposibles, diciendo cuál', () => {
     expect(() => resolveClips([{ start: 0, end: 1 }, { start: 8, end: 4 }], 30)).toThrow('clip 2 inválido')
     expect(() => resolveClips([{ start: 31, end: 40 }], 30)).toThrow('clip 1 inválido')
+  })
+})
+
+describe('canciones del mismo disco', () => {
+  const songs = ['Signos', 'Prófugos', 'El Rito', 'No Existes', 'Persiana Americana', 'Sobredosis de T.V. (Remasterizado)']
+
+  test('elige hasta 3 al azar, sin la que se está jugando ni la que se respondió', () => {
+    const seen = new Set<string>()
+    for (let i = 0; i < 200; i++) {
+      const picked = pickSongs(songs, ['Persiana Americana', 'profugos'])
+      expect(new Set(picked).size).toBe(3)
+      picked.forEach((song) => seen.add(song))
+    }
+    expect([...seen].sort()).toEqual(['El Rito', 'No Existes', 'Signos', 'Sobredosis de T.V.'])
+  })
+  test('no repite un tema que viene escrito de dos formas', () => {
+    expect(pickSongs(['Signos', 'Signos (En Vivo)'], [])).toEqual(['Signos'])
+  })
+  const text = (list: string[]) => sameAlbumDetail(list).map((p) => (typeof p === 'string' ? p : `*${p.strong}*`)).join('')
+  test('arma la frase según cuántas haya', () => {
+    expect(text(['A', 'B', 'C'])).toBe('En el mismo disco estaban *A*, *B* y *C*.')
+    expect(text(['A', 'B'])).toBe('En el mismo disco estaban *A* y *B*.')
+    expect(text(['A'])).toBe('En el mismo disco estaba *A*.')
+    expect(text([])).toBe('No hay otras canciones para mostrar de ese disco.')
   })
 })

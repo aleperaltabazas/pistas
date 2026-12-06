@@ -1,6 +1,13 @@
 import type { Line, Puzzle, Slot } from './game'
+import type { Rich } from './text'
 
-export type Feedback = { stamp: string; detail: string }
+
+export type Feedback = {
+  stamp: string
+  detail: Rich
+  /** IDs de disco en el orden correcto, para mostrarlo cuando se erró al ordenar */
+  order?: number[]
+}
 
 export type Progress = {
   /** 0: canción; 1..n: desafíos; n+1: resultado */
@@ -17,7 +24,7 @@ export const FRESH: Progress = { step: 0, slots: [], lines: [], feedback: null }
 const keyFor = (puzzle: Puzzle) => `pistas:progreso:${puzzle.id}`
 
 /** Subir al cambiar la forma de Progress, para no leer datos viejos */
-const FORMAT = 3
+const FORMAT = 4
 
 // lo guardado solo sirve si la canción y los desafíos son los mismos
 const fingerprint = (puzzle: Puzzle) => JSON.stringify([FORMAT, puzzle.source, puzzle.clips, puzzle.puzzles])

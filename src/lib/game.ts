@@ -1,3 +1,6 @@
+import { shuffle } from './order'
+import { strong, type Rich } from './text'
+
 export type Mark = '✅' | '🟨' | '❌'
 export type Score = { points: number; max: number; mark: Mark }
 export type Line = { emoji: string; mark: string; points: number; max: number }
@@ -76,11 +79,28 @@ export function scoreTrack(guess: number, answer: number): Score {
 export const isOtherSong = (guess: string, valid: string[], current: string) =>
   !isSame(guess, current) && valid.some((song) => isSame(guess, song))
 
-export function shareText(number: number, lines: Line[]) {
+/** Títulos al azar de un disco para mostrar como ejemplo, salteando los que ya se nombraron */
+export function pickSongs(songs: string[], skip: string[], count = 3) {
+  const unique = new Map(
+    songs.filter((song) => !skip.some((other) => isSame(song, other)))
+      .map((song) => [normalize(song), song.replace(/\s*[([].*?[)\]]/g, '').trim() || song]),
+  )
+  return shuffle([...unique.values()]).slice(0, count)
+}
+
+export function sameAlbumDetail(songs: string[]): Rich {
+  if (!songs.length) return ['No hay otras canciones para mostrar de ese disco.']
+  const list = songs.flatMap((song, i) => [i === 0 ? '' : i === songs.length - 1 ? ' y ' : ', ', strong(song)])
+  return [songs.length === 1 ? 'En el mismo disco estaba ' : 'En el mismo disco estaban ', ...list.filter((part) => part !== ''), '.']
+}
+
+export function shareText(number: number, lines: Line[], url: string) {
   const total = (key: 'points' | 'max') => lines.reduce((sum, line) => sum + line[key], 0)
   return [
     `Pistas #${number} — ${total('points')}/${total('max')}`,
     ...lines.map((line) => `${line.emoji} ${line.mark}`),
+    '',
+    url,
   ].join('\n')
 }
 

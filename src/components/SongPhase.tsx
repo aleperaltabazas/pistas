@@ -3,6 +3,7 @@ import { bandOptions, bandsPlaying, songOptions, type Catalog } from '../lib/cat
 import { isSame, SLOT_COUNT, SLOT_EMOJI, songLine, type Line, type Puzzle, type Slot } from '../lib/game'
 import type { Player } from '../lib/load'
 import type { Feedback } from '../lib/progress'
+import { strong } from '../lib/text'
 import { Combobox } from './Combobox'
 import { HintRow } from './HintRow'
 import { Turntable } from './Turntable'
@@ -42,10 +43,10 @@ export function SongPhase({ puzzle, catalog, player, slots, onSpend, onDone }: P
 
   function finish(guessed: boolean) {
     const line = songLine(slots, guessed)
-    const answer = `${puzzle.song}, de ${puzzle.band}`
+    const answer = [strong(puzzle.song), ', de ', strong(puzzle.band)]
     onDone(
       line,
-      guessed ? { stamp: `¡Bien! +${line.points}`, detail: answer } : { stamp: 'No salió', detail: `Era ${answer}` },
+      guessed ? { stamp: `¡Bien! +${line.points}`, detail: answer } : { stamp: 'No salió', detail: ['Era ', ...answer] },
     )
   }
 

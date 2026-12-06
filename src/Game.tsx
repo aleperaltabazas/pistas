@@ -53,9 +53,9 @@ export function Game(game: Loaded) {
   }
 
   function view() {
-    if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} onContinue={next} />
+    if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} albums={game.albums} onContinue={next} />
     if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} onSpend={spend} onDone={done} />
-    if (!challenge) return <Result number={puzzle.number} lines={lines} album={album} caption={`${puzzle.song} · ${puzzle.band}`} />
+    if (!challenge) return <Result number={puzzle.number} lines={lines} album={album} song={puzzle.song} band={puzzle.band} />
     return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
   }
 
@@ -76,7 +76,11 @@ export function Game(game: Loaded) {
           className={`screen fx-${effectFor({ type: screen })}${leaving ? ' leaving' : ''}`}
           inert={leaving}
         >
-          {step > 0 && challenge && <p className="soft">{`${step} de ${puzzle.puzzles.length} · ${puzzle.song}`}</p>}
+          {step > 0 && challenge && (
+          <p className="step">
+            {step} de {puzzle.puzzles.length} · <b>{puzzle.song}</b>
+          </p>
+        )}
           {view()}
         </div>
       </main>

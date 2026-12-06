@@ -1,6 +1,7 @@
-import { CHALLENGE_MAX, isOtherSong, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, pickSongs, sameAlbumDetail, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
+import { strong, type Rich } from '../lib/text'
 import { Arrange } from './Arrange'
 import { DiscPicker } from './DiscPicker'
 import { Question } from './Question'
@@ -18,8 +19,8 @@ type Props = Pick<Loaded, 'puzzle' | 'album' | 'albums' | 'albumSongs'> & {
 const STAMPS = { '✅': '¡Bien!', '🟨': '¡Casi!', '❌': 'No' }
 
 export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, albumSongs, onDone }: Props) {
-  function done(emoji: string, { points, max, mark }: Score, detail: string) {
-    onDone({ emoji, mark, points, max }, { stamp: STAMPS[mark], detail })
+  function done(emoji: string, { points, max, mark }: Score, detail: Rich, order?: number[]) {
+    onDone({ emoji, mark, points, max }, { stamp: STAMPS[mark], detail, order })
   }
   const allOrNothing = (ok: boolean): Score => ({ points: ok ? CHALLENGE_MAX : 0, max: CHALLENGE_MAX, mark: ok ? '✅' : '❌' })
   const sleeve = revealAlbum && <Sleeve album={album} />
@@ -29,7 +30,7 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, a
     case 'disc':
       return (
         <DiscPicker options={challenge.options} albums={albums}
-          onAnswer={(id) => done('💿', allOrNothing(id === challenge.answer), `Salió en ${albums[challenge.answer].title}.`)} />
+          onAnswer={(id) => done('💿', allOrNothing(id === challenge.answer), ['Salió en ', strong(albums[challenge.answer].title), '.'])} />
       )
     case 'year':
       return (
@@ -40,34 +41,37 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, album, albums, a
               const score = scoreYear(year, challenge.answer, challenge.margin)
               // la diferencia se muestra acá, pero no va al resultado compartido
               const diff = score.diff ? ` (±${score.diff})` : ''
-              done('🗓️', score, `Salió en ${challenge.answer}. Dijiste ${year}${diff}.`)
+              done('🗓️', score, ['Salió en ', strong(challenge.answer), '. Dijiste ', strong(year), `${diff}.`])
             }} />
         </>
       )
     case 'trackNumber':
       return (
         <TrackPlacer song={puzzle.song} count={Math.max(album.trackCount, challenge.answer)}
-          onAnswer={(n) => done('🔢', scoreTrack(n, challenge.answer), `Es el tema ${challenge.answer}. Dijiste ${n}.`)} />
+          onAnswer={(n) => done('🔢', scoreTrack(n, challenge.answer), ['Es el tema ', strong(challenge.answer), '. Dijiste ', strong(n), '.'])} />
       )
     case 'arrange':
       return (
         <Arrange answer={challenge.answer} albums={albums}
-          onAnswer={(order) => done('⏮️', allOrNothing(order.every((id, i) => id === challenge.answer[i])),
-            challenge.answer.map((id) => albums[id].title).join(' → '))} />
+          onAnswer={(order) => {
+            const ok = order.every((id, i) => id === challenge.answer[i])
+            if (ok) done('⏮️', allOrNothing(ok), ['Ese era el orden.'])
+            else done('⏮️', allOrNothing(ok), ['Así iban, del ', strong('más viejo al más nuevo'), ':'], challenge.answer)
+          }} />
       )
     case 'anotherSong': {
       const valid = challenge.answers.length ? challenge.answers : albumSongs
       if (!valid.length)
         return (
           <div className="foot actions">
-            <button onClick={() => onDone(null, { stamp: 'Salteado', detail: 'No se pudo obtener la lista de temas: este desafío no cuenta.' })}>Saltear</button>
+            <button onClick={() => onDone(null, { stamp: 'Salteado', detail: ['No se pudo obtener la lista de temas: este desafío no cuenta.'] })}>Saltear</button>
           </div>
         )
       return (
         <>
           {sleeve}
           <Question title={<>Nombrá otra canción de {albumName}</>} fields={[{ label: 'Canción del mismo disco' }]} hint={`Una sola oportunidad. Vale ${CHALLENGE_MAX} puntos.`}
-            onAnswer={([v]) => done('🎶', allOrNothing(isOtherSong(v, valid, puzzle.song)), `Valían: ${valid.join(', ')}.`)} />
+            onAnswer={([v]) => done('🎶', allOrNothing(isOtherSong(v, valid, puzzle.song)), sameAlbumDetail(pickSongs(valid, [puzzle.song, v])))} />
         </>
       )
     }

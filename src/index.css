@@ -7,7 +7,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 .app { max-width: 26rem; min-height: 100dvh; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 /* transiciones: la salida es corta y la entrada rebota apenas */
 :root { --salida: 120ms; --entrada: 240ms; --rebote: cubic-bezier(.2, .9, .25, 1.25); }
-.app { overflow-x: clip; }
+/* el recorte va en la página y no en la columna: la grilla de discos es más ancha que ella en escritorio */
+body { overflow-x: clip; }
 .screen { flex: 1; display: flex; flex-direction: column; gap: 12px; animation: entrar var(--entrada) var(--rebote) backwards; }
 .screen.leaving { animation: salir var(--salida) cubic-bezier(.4, 0, 1, 1) forwards; pointer-events: none; }
 /* --x, --y y --s son el punto de partida; la salida sigue de largo hacia el lado contrario */
@@ -43,6 +44,9 @@ h1 { margin: 0; font: 34px/1 var(--display); }
 h2 { margin: 0; font: 23px/1.2 var(--display); }
 p { margin: 0; }
 .soft { font-size: 13px; color: var(--soft); text-align: center; }
+/* lo que hay que leer: respuestas y de qué canción se está hablando */
+.step { font-size: 14px; text-align: center; }
+.detail { font-size: 16px; line-height: 1.45; text-align: center; text-wrap: balance; }
 form { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 
 button, input { font: 700 15px var(--body); color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 11px; }
@@ -150,9 +154,23 @@ ol button { width: 100%; display: flex; align-items: center; gap: 10px; text-ali
 .order button { transition: box-shadow 140ms; }
 .order .lifted button { cursor: grabbing; background: #fffaf0; box-shadow: 0 14px 24px #2b1d1459, 3px 3px 0 var(--ink); }
 
+/* el orden correcto: un disco por fila en el celular, hasta tres por fila en pantallas anchas */
+.timeline { grid-template-columns: 1fr; gap: 10px; }
+.timeline li { position: relative; display: grid; justify-items: center; gap: 4px; padding: 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; text-align: center; font-size: 13px; font-weight: 700; }
+.timeline img { width: 128px; }
+.timeline b { position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on); border: 1.5px solid var(--ink); text-align: center; font: 15px var(--display); }
+/* hasta cinco por fila, centrados */
+@media (min-width: 600px) {
+  .timeline { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; width: min(840px, 100vw - 40px); }
+  .timeline li { flex: 0 0 160px; align-content: start; }
+  .timeline img { width: 100%; }
+}
+/* Continuar queda a mano aunque la lista siga hacia abajo */
+.stuck { position: sticky; bottom: 0; padding: 10px 0 14px; margin-bottom: -14px; background: var(--bg); }
+
 .stamp { align-self: center; margin-top: 8px; font: 28px var(--display); color: var(--accent); border: 3px solid var(--accent); border-radius: 6px; padding: 8px 20px; transform: rotate(-5deg); }
 .score { text-align: center; font: 66px/1 var(--display); }
 .score small { font-size: 26px; color: var(--soft); }
-pre { margin: 0; font: 17px/1.55 var(--body); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 18px; }
+pre { overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; font: 17px/1.55 var(--body); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 18px; }
 
 @media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .points .hit b { animation: none; } .change { display: none; } .overlay, .rules { animation: none; } .order.sorting li, .tracks.sorting button { transition: none; } }

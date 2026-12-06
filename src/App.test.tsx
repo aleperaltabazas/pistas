@@ -105,10 +105,16 @@ test('cuando el recorte termina el botón vuelve a ofrecer escuchar', async () =
 test('sin adivinar igual se pasa a la segunda fase', async () => {
   render(<App />)
   await giveUp()
-  expect(await screen.findByText(/Era Persiana Americana, de Soda Stereo/)).toBeTruthy()
+  await screen.findByText('No salió')
+  expect(detail().textContent).toBe('Era Persiana Americana, de Soda Stereo')
+  // canción y banda resaltadas
+  expect(highlighted()).toEqual(['Persiana Americana', 'Soda Stereo'])
   await click('Continuar')
   expect(await screen.findByRole('heading', { name: '¿En qué disco salió?' })).toBeTruthy()
 })
+
+const detail = () => document.querySelector('.detail')!
+const highlighted = () => [...detail().querySelectorAll('b')].map((b) => b.textContent)
 
 /** gasta las tres oportunidades pidiendo pistas y se rinde */
 async function giveUp() {
@@ -166,6 +172,8 @@ test('partida completa y resultado sin la diferencia de años', async () => {
   await click('Sumar un año')
   await click('Responder')
   expect(await screen.findByText(/±2/)).toBeTruthy()
+  expect(detail().textContent).toBe('Salió en 1986. Dijiste 1988 (±2).')
+  expect(highlighted()).toEqual(['1986', '1988'])
   await click('Continuar')
 
   // número de tema: ocho lugares, se toca el que corresponde
@@ -185,7 +193,7 @@ test('partida completa y resultado sin la diferencia de años', async () => {
   await click('Responder')
   await click('Continuar')
   expect((await screen.findByTestId('share')).textContent).toBe(
-    'Pistas #1 — 64/70\n🎵 📝✅\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅',
+    'Pistas #1 — 64/70\n🎵 📝✅\n💿 ✅\n🗓️ 🟨\n🔢 ✅\n⏮️ ✅\n🎶 ✅' + `\n\n${window.location.origin}/`,
   )
 })
 
@@ -257,7 +265,9 @@ test('al cambiar de pantalla la anterior sale antes de que entre la siguiente', 
   await click('Continuar')
   await screen.findByRole('heading', { name: '¿En qué disco salió?' })
   expect(screenEl().classList.contains('fx-right')).toBe(true)
-  expect(screen.getByText('1 de 5 · Persiana Americana')).toBeTruthy()
+  const step = document.querySelector('.step')!
+  expect(step.textContent).toBe('1 de 5 · Persiana Americana')
+  expect(step.querySelector('b')?.textContent).toBe('Persiana Americana')
   expect(screen.queryByText(/Fase 2/)).toBeNull()
 })
 
@@ -552,4 +562,73 @@ describe('reglas', () => {
     await click('¡A jugar!')
     expect((screen.getByLabelText('Canción') as HTMLInputElement).value).toBe('persi')
   })
+})
+
+describe('orden correcto de los discos', () => {
+  async function toArrange() {
+    served = { ...puzzle, puzzles: [{ type: 'arrange', answer: [1, 20] }] }
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    await screen.findByRole('heading', { name: 'Del más viejo al más nuevo' })
+  }
+  const shown = () => [...document.querySelectorAll('.timeline li')].map((li) => li.textContent)
+
+  test('al errar muestra las tapas en el orden correcto', async () => {
+    await toArrange()
+    // el orden inicial nunca es el correcto
+    await click('Responder')
+    expect(await screen.findByRole('list', { name: 'Orden correcto' })).toBeTruthy()
+    expect(shown()).toEqual(['1Soda Stereo', '2Signos'])
+    expect([...document.querySelectorAll('.timeline img')].map((i) => i.getAttribute('src'))).toEqual([
+      'https://covers/1/600x600bb.jpg',
+      'https://covers/20/600x600bb.jpg',
+    ])
+    // en lugar de la tapa del disco de la canción y del renglón con flechas
+    expect(document.querySelector('.sleeve')).toBeNull()
+    expect(screen.queryByText(/→/)).toBeNull()
+  })
+
+  test('sigue a la vista al recargar', async () => {
+    await toArrange()
+    await click('Responder')
+    await screen.findByRole('list', { name: 'Orden correcto' })
+    reload()
+    expect(await screen.findByRole('list', { name: 'Orden correcto' })).toBeTruthy()
+  })
+
+  test('al acertar no hace falta mostrarlo', async () => {
+    await toArrange()
+    await click('Signos')
+    await click('Soda Stereo')
+    await click('Responder')
+    await screen.findByText('¡Bien!')
+    expect(screen.queryByRole('list', { name: 'Orden correcto' })).toBeNull()
+  })
+})
+
+test('otra canción: en vez de la lista entera nombra algunas del disco', async () => {
+  served = { ...puzzle, puzzles: [{ type: 'anotherSong', answers: ['Signos', 'Prófugos', 'El Rito', 'No Existes', 'En el Camino'] }] }
+  render(<App />)
+  await giveUp()
+  await click('Continuar')
+  await user.type(await screen.findByLabelText('Canción del mismo disco'), 'otra cosa')
+  await click('Responder')
+  await screen.findByText('No')
+  expect(detail().textContent).toMatch(/^En el mismo disco estaban .+, .+ y .+\.$/)
+  expect(highlighted()).toHaveLength(3)
+  expect(screen.queryByText(/Valían/)).toBeNull()
+})
+
+test('copiar resultado incluye el link al juego, sin los parámetros de la dirección', async () => {
+  served = { ...puzzle, puzzles: [] }
+  window.history.replaceState(null, '', '/pistas/?n=1&reset')
+  const copied = vi.fn(async () => {})
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: copied }, configurable: true })
+  render(<App />)
+  await giveUp()
+  await click('Continuar')
+  await click('Copiar resultado')
+  expect(copied).toHaveBeenCalledWith(`Pistas #1 — 0/20\n🎵 📝📝📝❌\n\n${window.location.origin}/pistas/`)
+  window.history.replaceState(null, '', '/')
 })

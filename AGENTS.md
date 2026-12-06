@@ -36,9 +36,11 @@ Cada desafío suma hasta 10 puntos (`CHALLENGE_MAX`); con 3 desafíos el puzzle 
 | `year` | 10 exacto y baja parejo hasta 0 en `margin` (por defecto 5: −2 por año) |
 | `trackNumber` | exacto 10, a uno de distancia 5; se ubica la canción en la lista del disco |
 | `arrange` | 10, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
-| `anotherSong` | 10 o 0; con `answers: []` se toman los temas del disco desde iTunes |
+| `anotherSong` | 10 o 0; con `answers: []` se toman los temas del disco desde iTunes. La respuesta nombra 3 al azar |
 
-El resultado compartible muestra `puntos/máximo` y una línea por fase o desafío. La diferencia de años (`±N`) se muestra durante el juego, nunca en el texto compartido.
+El resultado compartible termina con el link al juego (tomado de la dirección del navegador, sin parámetros) y muestra `puntos/máximo` y una línea por fase o desafío. La diferencia de años (`±N`) se muestra durante el juego, nunca en el texto compartido.
+
+Al errar en `arrange` se muestran las tapas en el orden correcto (`Timeline.tsx`): un disco por fila en el celular, hasta cinco en pantallas anchas.
 
 ## Diseño
 
