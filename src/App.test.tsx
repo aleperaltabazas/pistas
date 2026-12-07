@@ -1109,19 +1109,27 @@ describe('BPM', () => {
     expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 128.')
   })
 
-  test('la diferencia resta puntos y se muestra', async () => {
+  test('hasta 3 BPM de diferencia vale todo, y se muestra la diferencia', async () => {
     await toChallenge(bpm)
     await guess(126)
-    expect(await screen.findByText('¡Casi!')).toBeTruthy()
-    expect(score()).toBe('Puntaje: 17')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
     expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 126 (±2).')
+  })
+
+  test('pasada la tolerancia resta puntos', async () => {
+    await toChallenge(bpm)
+    await guess(132)
+    expect(await screen.findByText('¡Casi!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 19')
+    expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 132 (±4).')
   })
 
   test('más lejos suma menos; se cuenta con 🥁', async () => {
     await toChallenge(bpm)
     await guess(141)
     expect(await screen.findByText('¡Casi!')).toBeTruthy()
-    expect(score()).toBe('Puntaje: 6')
+    expect(score()).toBe('Puntaje: 8')
     await click('Continuar')
     expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨')
   })
