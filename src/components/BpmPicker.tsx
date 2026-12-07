@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { BPM_MAX, BPM_MIN, BPM_TOLERANCE, CHALLENGE_MAX } from '../lib/game'
 import type { Album } from '../lib/source'
+import { MetronomeIcon } from './MetronomeIcon'
 import { PreviewCover } from './PreviewCover'
 import { useMetronome } from './useMetronome'
 import { usePreview } from './usePreview'
@@ -27,7 +28,8 @@ export function BpmPicker({ title, album, previewUrl, onAnswer }: Props) {
       <h2>{title}</h2>
       <PreviewCover album={album} previewUrl={previewUrl} preview={preview} />
       <button type="button" className="metronome" aria-pressed={metronome.on} aria-label={metronome.on ? 'Detener metrónomo' : 'Activar metrónomo'} onClick={metronome.toggle}>
-        {metronome.on ? '⏸' : '⏱️'} Metrónomo
+        <MetronomeIcon swinging={metronome.on} bpm={bpm} />
+        Metrónomo
       </button>
       <div className="tempo">
         <button type="button" aria-label="Restar 1 BPM" onClick={() => set(bpm - 1)}>−</button>

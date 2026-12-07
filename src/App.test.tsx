@@ -1072,6 +1072,23 @@ describe('BPM', () => {
     expect(heard).toHaveLength(2)
   })
 
+  test('el botón lleva el dibujo de un metrónomo que se mueve solo mientras suena, a su tempo', async () => {
+    await toChallenge(bpm)
+    await screen.findByRole('slider', { name: 'BPM' })
+    const icon = () => screen.getByRole('button', { name: /metrónomo/ }).querySelector('svg.metronome-icon') as SVGElement
+    expect(icon()).toBeTruthy()
+    expect(icon().getAttribute('aria-hidden')).toBe('true')
+    expect(icon().dataset.swinging).toBe('false')
+    await click('Activar metrónomo')
+    expect(icon().dataset.swinging).toBe('true')
+    // medio vaivén por golpe: a 120 BPM, 0,5 s
+    expect(icon().style.getPropertyValue('--beat')).toBe('0.500s')
+    setBpm(90)
+    expect(icon().style.getPropertyValue('--beat')).toBe('0.667s')
+    await click('Detener metrónomo')
+    expect(icon().dataset.swinging).toBe('false')
+  })
+
   test('mover el slider cambia el tempo del metrónomo que está sonando', async () => {
     await toChallenge(bpm)
     await screen.findByRole('slider', { name: 'BPM' })

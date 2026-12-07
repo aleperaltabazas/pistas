@@ -192,7 +192,10 @@ div.tile { background: var(--card); border: 1.5px solid var(--ink); border-radiu
 .cover img, .cover .unknown { display: block; width: 100%; aspect-ratio: 1; }
 .cover .unknown { display: grid; place-items: center; background: var(--ink); color: var(--on); font: 64px var(--display); }
 .cover .state { position: absolute; inset: auto 8px 8px auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1.5px solid var(--ink); font-size: 16px; }
-.metronome { align-self: center; padding: 10px 22px; font-size: 16px; }
+.metronome { align-self: center; display: flex; align-items: center; gap: 10px; padding: 8px 22px; font-size: 16px; }
+.metronome-icon .rod { transform-box: view-box; transform-origin: 30px 70px; }
+.metronome-icon[data-swinging='true'] .rod { animation-name: vaiven; animation-duration: var(--beat); animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+@keyframes vaiven { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
 .tempo { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .tempo output { min-width: 5.5ch; text-align: center; font: 40px var(--display); }
 .tempo button { width: 48px; height: 48px; flex: none; font-size: 24px; }
@@ -226,4 +229,4 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .score small { font-size: 26px; color: var(--soft); }
 pre { overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; font: 17px/1.55 var(--body); background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 18px; }
 
-@media (prefers-reduced-motion: reduce) { .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .points .hit b { animation: none; } .change { display: none; } .overlay, .rules { animation: none; } .order.sorting li { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .metronome-icon[data-swinging='true'] .rod { animation-name: none; } .arm { transition: none; } .disc, .screen, .screen.leaving, .stamp, .hint { animation: none; } .covers button { animation-name: none; } .miss { animation: none; } .points .hit b { animation: none; } .change { display: none; } .overlay, .rules { animation: none; } .order.sorting li { transition: none; } }
