@@ -882,3 +882,33 @@ describe('numeración', () => {
     expect((await screen.findByTestId('share')).textContent).toMatch(/^Pistas #3 — /)
   })
 })
+
+describe('quién la canta', () => {
+  const singer = { type: 'singer' as const, answer: 'Gustavo Cerati', options: ['Gustavo Cerati', 'Zeta Bosio', 'Charly Alberti'] }
+
+  test('pregunta por la canción del puzzle y ofrece las opciones', async () => {
+    await toChallenge(singer)
+    expect(await screen.findByRole('heading', { name: '¿Quién canta Persiana Americana?' })).toBeTruthy()
+    for (const option of singer.options) expect(screen.getByRole('button', { name: option })).toBeTruthy()
+  })
+
+  test('acertar suma 20', async () => {
+    await toChallenge(singer)
+    await click('Gustavo Cerati')
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('La canta Gustavo Cerati.')
+  })
+
+  test('errar no suma y dice quién era; se cuenta con 🎤', async () => {
+    await toChallenge(singer)
+    await click('Zeta Bosio')
+    await click('Responder')
+    expect(await screen.findByText('No')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 0')
+    expect(highlighted()).toEqual(['Gustavo Cerati'])
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('🎤 ❌')
+  })
+})

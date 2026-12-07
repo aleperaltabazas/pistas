@@ -70,6 +70,11 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
           }} />
       )
+    case 'singer':
+      return (
+        <Choices title={<>¿Quién canta {puzzle.song}?</>} options={challenge.options}
+          onAnswer={(i) => done('🎤', allOrNothing(challenge.options[i] === challenge.answer), ['La canta ', strong(challenge.answer), '.'])} />
+      )
     case 'anotherSong': {
       const valid = challenge.answers.length ? challenge.answers : albumSongs
       if (!valid.length)
