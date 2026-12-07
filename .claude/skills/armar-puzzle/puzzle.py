@@ -85,8 +85,9 @@ def check_challenge(c, track_id):
         if songs is not None and not (isinstance(songs, list) and len(songs) == 2 and all(map(text, songs))):
             raise fail("songs, si está, son exactamente 2 canciones")
     elif kind == "bpm":
-        if not isinstance(c.get("answer"), int) or isinstance(c["answer"], bool) or c["answer"] <= 0:
-            raise fail("answer es un número de BPM positivo")
+        # el slider de la app va de 40 a 220 (BPM_MIN y BPM_MAX en game.ts)
+        if not isinstance(c.get("answer"), int) or isinstance(c["answer"], bool) or not 40 <= c["answer"] <= 220:
+            raise fail("answer es un número de BPM entre 40 y 220")
     elif kind == "verse":
         if not isinstance(c.get("before"), str) or not isinstance(c.get("after"), str) or not text(c.get("answer")) or len(c["answer"].split()) != 1:
             raise fail("hacen falta before, after y una sola palabra en answer")

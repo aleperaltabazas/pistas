@@ -91,6 +91,9 @@ export function scoreYear(guess: number, answer: number, margin = 5): Score & { 
 
 /** Hasta cuántos BPM de diferencia se da por exacto: nadie acierta el valor justo de oído */
 export const BPM_TOLERANCE = 3
+/** Rango del slider de BPM */
+export const BPM_MIN = 40
+export const BPM_MAX = 220
 
 /** Pasada la tolerancia, el puntaje baja parejo hasta 0 en `margin` BPM más */
 export function scoreBpm(guess: number, answer: number, margin = 20): Score & { diff: number } {

@@ -180,6 +180,8 @@ class Desafios(unittest.TestCase):
             {"type": "singer", "answer": "C", "options": ["A", "B"]},
             {"type": "firstSong", "songs": ["Uno"]},
             {"type": "bpm", "answer": 0},
+            {"type": "bpm", "answer": 39},
+            {"type": "bpm", "answer": 221},
             {"type": "bpm", "answer": "rápido"},
             {"type": "verse", "before": "x", "answer": "", "after": "y"},
             {"type": "verse", "before": "x", "answer": "dos palabras", "after": "y"},

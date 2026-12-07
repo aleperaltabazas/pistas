@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { chord, NOTES, type Key, type Mode } from '../lib/music'
 import type { Album } from '../lib/source'
+import { PreviewCover } from './PreviewCover'
 import { usePreview } from './usePreview'
 import { useTones } from './useTones'
 
@@ -19,7 +20,6 @@ export function KeyPicker({ album, previewUrl, onAnswer }: Props) {
   const [mode, setMode] = useState<Mode>('major')
   const preview = usePreview()
   const tone = useTones()
-  const playing = preview.playing === previewUrl
 
   // un acorde mayor y uno menor suenan distinto: así se compara contra la canción
   function pick(next: number, nextMode: Mode) {
@@ -32,10 +32,7 @@ export function KeyPicker({ album, previewUrl, onAnswer }: Props) {
     <>
       <h2>¿En qué escala está?</h2>
       <p className="soft">Escuchá la canción, probá notas hasta que una encaje y confirmala.</p>
-      <button type="button" className="cover" aria-label={playing ? 'Pausar la canción' : 'Escuchar la canción'} onClick={() => preview.toggle(previewUrl)}>
-        {album ? <img src={album.cover} alt="" /> : <span className="unknown" aria-hidden="true">?</span>}
-        <span className="state" aria-hidden="true">{playing ? '⏸' : '▶'}</span>
-      </button>
+      <PreviewCover album={album} previewUrl={previewUrl} preview={preview} />
       <div className="modes">
         {MODES.map(([value, label]) => (
           <button key={value} type="button" aria-pressed={mode === value} onClick={() => (note === null ? setMode(value) : pick(note, value))}>

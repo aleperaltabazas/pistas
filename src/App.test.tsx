@@ -28,9 +28,13 @@ type FakeSource = { onended: (() => void) | null }
 let lastSource: FakeSource
 // las notas de la escala suenan con osciladores: se anota la frecuencia de cada uno
 const heard: number[] = []
+// el reloj del audio falso: cada prueba lo mueve a mano
+const clock = { now: 0 }
 class FakeAudioContext {
   destination = {}
-  currentTime = 0
+  get currentTime() {
+    return clock.now
+  }
   createOscillator = () => {
     const oscillator = { type: '', frequency: { value: 0 }, connect: vi.fn(), start: () => void heard.push(oscillator.frequency.value), stop: vi.fn() }
     return oscillator
@@ -95,6 +99,7 @@ let catalog = baseCatalog
 beforeEach(() => {
   // salvo en las pruebas de las reglas, quien juega ya las vio
   localStorage.setItem('pistas:reglas-vistas', '1')
+  clock.now = 0
   catalog = baseCatalog
   served = puzzle
   others = []
@@ -1006,28 +1011,92 @@ describe('cuál salió primero', () => {
 
 describe('BPM', () => {
   const bpm = { type: 'bpm' as const, answer: 128 }
-  const guessBpm = async (n: string) => {
-    const input = await screen.findByLabelText('BPM')
-    await user.clear(input)
-    await user.type(input, n)
+  const slider = () => screen.getByRole('slider', { name: 'BPM' }) as HTMLInputElement
+  const setBpm = (n: number) => fireEvent.change(slider(), { target: { value: String(n) } })
+  const guess = async (n: number) => {
+    await screen.findByRole('slider', { name: 'BPM' })
+    setBpm(n)
     await click('Responder')
   }
+  beforeEach(() => {
+    played.length = 0
+    paused.mockClear()
+    heard.length = 0
+  })
 
-  test('arranca en un valor fijo y se ajusta con los botones o escribiendo', async () => {
+  test('muestra la tapa, el metrónomo y un slider que arranca en un valor fijo', async () => {
     await toChallenge(bpm)
     expect(await screen.findByRole('heading', { name: '¿A cuántos BPM va Persiana Americana?' })).toBeTruthy()
-    const input = screen.getByLabelText('BPM') as HTMLInputElement
-    expect(input.value).toBe('120')
-    await click('Sumar 5 BPM')
-    expect(input.value).toBe('125')
-    await click('Restar 5 BPM')
-    await click('Restar 5 BPM')
-    expect(input.value).toBe('115')
+    expect(document.querySelector('img[src="https://covers/20/600x600bb.jpg"]')).toBeTruthy()
+    expect(slider().value).toBe('120')
+    expect([slider().min, slider().max]).toEqual(['40', '220'])
+    expect(screen.getByText('120 BPM')).toBeTruthy()
+  })
+
+  test('el slider ajusta el tempo, y los botones lo mueven de a uno', async () => {
+    await toChallenge(bpm)
+    await screen.findByRole('slider', { name: 'BPM' })
+    setBpm(90)
+    expect(screen.getByText('90 BPM')).toBeTruthy()
+    await click('Sumar 1 BPM')
+    await click('Sumar 1 BPM')
+    await click('Restar 1 BPM')
+    expect(slider().value).toBe('91')
+  })
+
+  test('tocar la tapa reproduce y pausa la vista previa; mientras falte el disco no se ve', async () => {
+    served = { ...puzzle, puzzles: [bpm, { type: 'disc', answer: 20, options: [1, 20] }] }
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    await screen.findByRole('slider', { name: 'BPM' })
+    expect(document.querySelector('img[src="https://covers/20/600x600bb.jpg"]')).toBeNull()
+    await click('Escuchar la canción')
+    expect(played).toEqual(['https://preview'])
+    await click('Pausar la canción')
+    expect(paused).toHaveBeenCalled()
+  })
+
+  test('el metrónomo suena al tocarlo y se detiene al volver a tocarlo', async () => {
+    await toChallenge(bpm)
+    await screen.findByRole('slider', { name: 'BPM' })
+    await click('Activar metrónomo')
+    expect(heard).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Detener metrónomo' }).getAttribute('aria-pressed')).toBe('true')
+    // a 120 BPM el siguiente golpe cae a los 0,5 s
+    clock.now = 0.45
+    await waitFor(() => expect(heard).toHaveLength(2))
+    await click('Detener metrónomo')
+    clock.now = 5
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    expect(heard).toHaveLength(2)
+  })
+
+  test('mover el slider cambia el tempo del metrónomo que está sonando', async () => {
+    await toChallenge(bpm)
+    await screen.findByRole('slider', { name: 'BPM' })
+    await click('Activar metrónomo')
+    setBpm(240)
+    // a 240 BPM el siguiente golpe cae a los 0,25 s; a 120 recién a los 0,5 s
+    clock.now = 0.2
+    await waitFor(() => expect(heard).toHaveLength(2))
+  })
+
+  test('al salir de la pantalla el metrónomo se corta', async () => {
+    await toChallenge(bpm)
+    await screen.findByRole('slider', { name: 'BPM' })
+    await click('Activar metrónomo')
+    await click('Responder')
+    await screen.findByText('¡Casi!')
+    heard.length = 0
+    clock.now = 10
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    expect(heard).toHaveLength(0)
   })
 
   test('cerca de la respuesta vale todo', async () => {
     await toChallenge(bpm)
-    await guessBpm('126')
+    await guess(126)
     expect(await screen.findByText('¡Bien!')).toBeTruthy()
     expect(score()).toBe('Puntaje: 20')
     expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 126 (±2).')
@@ -1035,7 +1104,7 @@ describe('BPM', () => {
 
   test('más lejos suma parte, y muy lejos nada; se cuenta con 🥁', async () => {
     await toChallenge(bpm)
-    await guessBpm('141')
+    await guess(141)
     expect(await screen.findByText('¡Casi!')).toBeTruthy()
     expect(score()).toBe('Puntaje: 10')
     await click('Continuar')

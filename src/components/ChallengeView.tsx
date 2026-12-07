@@ -128,7 +128,7 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
     }
     case 'bpm':
       return (
-        <BpmPicker title={<>¿A cuántos BPM va {puzzle.song}?</>}
+        <BpmPicker title={<>¿A cuántos BPM va {puzzle.song}?</>} album={revealAlbum ? album : null} previewUrl={previewUrl}
           onAnswer={(bpm) => {
             const score = scoreBpm(bpm, challenge.answer, challenge.margin)
             const diff = score.diff ? ` (±${score.diff})` : ''
