@@ -14,6 +14,8 @@ export type Challenge =
   /** IDs de disco, del más viejo al más nuevo */
   | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
+  /** question admite Markdown dentro de la línea; answer es la posición en options; note aclara después */
+  | { type: 'trivia'; question: string; options: string[]; answer: number; note?: string }
 
 /** De dónde sale el audio. Para sumar una fuente: agregar su variante acá y resolverla en source.ts */
 export type Source = { type: 'itunes'; itunesId: number }

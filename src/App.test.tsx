@@ -793,3 +793,63 @@ describe('puzzles anteriores', () => {
     expect(calendar()).toBeNull()
   })
 })
+
+/** juega solo la fase 1 (rindiéndose) y llega al único desafío del puzzle */
+async function toChallenge(challenge: Puzzle['puzzles'][number]) {
+  served = { ...puzzle, puzzles: [challenge] }
+  render(<App />)
+  await giveUp()
+  await click('Continuar')
+}
+
+describe('trivia', () => {
+  const trivia = {
+    type: 'trivia' as const,
+    question: 'La canción surgió de...',
+    options: ['Cerati ensayando con Áznar', 'Zeta improvisando', 'Charly en un hotel'],
+    answer: 1,
+    note: 'Fue una zapada en el estudio.',
+  }
+
+  test('muestra la pregunta y las opciones, y no deja responder sin elegir', async () => {
+    await toChallenge(trivia)
+    expect(await screen.findByRole('heading', { name: 'La canción surgió de...' })).toBeTruthy()
+    for (const option of trivia.options) expect(screen.getByRole('button', { name: option })).toBeTruthy()
+    expect((screen.getByRole('button', { name: 'Responder' }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  test('acertar suma 20 y aclara con la nota', async () => {
+    await toChallenge(trivia)
+    await click('Zeta improvisando')
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('Zeta improvisando. Fue una zapada en el estudio.')
+  })
+
+  test('errar no suma y dice cuál era', async () => {
+    await toChallenge(trivia)
+    await click('Charly en un hotel')
+    await click('Responder')
+    expect(await screen.findByText('No')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 0')
+    expect(highlighted()).toEqual(['Zeta improvisando'])
+  })
+
+  test('la nota es opcional y el formato de la pregunta se respeta', async () => {
+    await toChallenge({ ...trivia, question: 'De *dónde* surgió', note: undefined })
+    expect((await screen.findByRole('heading', { level: 2 })).querySelector('em')?.textContent).toBe('dónde')
+    await click('Zeta improvisando')
+    await click('Responder')
+    await screen.findByText('¡Bien!')
+    expect(detail().textContent).toBe('Zeta improvisando.')
+  })
+
+  test('el resultado compartible lo cuenta con 💬', async () => {
+    await toChallenge(trivia)
+    await click('Zeta improvisando')
+    await click('Responder')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('💬 ✅')
+  })
+})

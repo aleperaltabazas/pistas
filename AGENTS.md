@@ -40,6 +40,7 @@ Cada desafío suma hasta 20 puntos (`CHALLENGE_MAX`); con 3 desafíos el puzzle 
 | `trackNumber` | exacto 20, a uno de distancia 10; se ubica la canción en la lista del disco |
 | `arrange` | 20, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
 | `anotherSong` | 20 o 0; con `answers: []` se toman los temas del disco desde iTunes. La respuesta nombra 3 al azar. Se elige de un desplegable con todas las canciones de la banda según el catálogo (sin catálogo, texto libre) |
+| `trivia` | 20 o 0; `question` (Markdown en línea), `options` (texto, se muestran en orden al azar), `answer` (posición en `options`) y `note` opcional que se agrega al aclarar |
 
 El resultado compartible termina con el link al juego (tomado de la dirección del navegador, sin parámetros) y muestra `puntos/máximo` y una línea por fase o desafío. La diferencia de años (`±N`) se muestra durante el juego, nunca en el texto compartido.
 

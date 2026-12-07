@@ -4,6 +4,8 @@ import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
 import { strong, type Rich } from '../lib/text'
 import { Arrange } from './Arrange'
+import { Choices } from './Choices'
+import { HintText } from './HintText'
 import { DiscPicker } from './DiscPicker'
 import { OtherSong } from './OtherSong'
 import { Sleeve } from './Sleeve'
@@ -58,6 +60,14 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
             const ok = order.every((id, i) => id === challenge.answer[i])
             if (ok) done('⏮️', allOrNothing(ok), ['Ese era el orden.'])
             else done('⏮️', allOrNothing(ok), ['Así iban, del ', strong('más viejo al más nuevo'), ':'], challenge.answer)
+          }} />
+      )
+    case 'trivia':
+      return (
+        <Choices title={<HintText text={challenge.question} />} options={challenge.options}
+          onAnswer={(i) => {
+            const answer = challenge.options[challenge.answer]
+            done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
           }} />
       )
     case 'anotherSong': {

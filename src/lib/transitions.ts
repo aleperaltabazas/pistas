@@ -13,6 +13,7 @@ const EFFECTS: Record<ScreenType, Effect> = {
   trackNumber: 'left',
   arrange: 'down',
   anotherSong: 'zoom-out',
+  trivia: 'left',
   result: 'zoom-out',
 }
 
