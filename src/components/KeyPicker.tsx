@@ -30,7 +30,7 @@ export function KeyPicker({ album, previewUrl, onAnswer }: Props) {
 
   return (
     <>
-      <h2 className="center">¿En qué escala está?</h2>
+      <h2>¿En qué escala está?</h2>
       <PreviewCover album={album} previewUrl={previewUrl} preview={preview} />
       <div className="modes">
         {MODES.map(([value, label]) => (

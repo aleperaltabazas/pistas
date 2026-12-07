@@ -1341,10 +1341,10 @@ describe('adivinar la escala', () => {
     expect(buttons.filter((b) => b.classList.contains('sharp')).map((b) => b.textContent)).toEqual(['Do#/Reb', 'Re#/Mib', 'Fa#/Solb', 'Sol#/Lab', 'La#/Sib'])
   })
 
-  test('el título está centrado y no hay subtítulo', async () => {
+  test('el título va como en los demás desafíos y no hay subtítulo', async () => {
     await toChallenge(key)
     const title = await screen.findByRole('heading', { name: heading })
-    expect(title.classList.contains('center')).toBe(true)
+    expect(title.className).toBe('')
     expect(screen.queryByText(/probá notas/)).toBeNull()
   })
 
