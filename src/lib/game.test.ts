@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, scoreTrack, scoreYear, shareText } from './game'
+import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, scoreBpm, scoreTrack, scoreYear, shareText } from './game'
 
 describe('isSame', () => {
   test('ignora tildes, mayúsculas y puntuación', () => {
@@ -50,6 +50,25 @@ describe('scoreYear', () => {
   test('un margen propio reparte los mismos 20 puntos', () => {
     expect(scoreYear(1991, 1986, 10)).toMatchObject({ points: 10, max: 20 })
     expect(scoreYear(1987, 1986, 3)).toMatchObject({ points: 13, max: 20 })
+  })
+})
+
+describe('scoreBpm', () => {
+  test('hasta 3 BPM de diferencia vale todo', () => {
+    expect([120, 123, 117].map((n) => scoreBpm(n, 120))).toEqual([
+      { points: 20, max: 20, mark: '✅', diff: 0 },
+      { points: 20, max: 20, mark: '✅', diff: 3 },
+      { points: 20, max: 20, mark: '✅', diff: 3 },
+    ])
+  })
+  test('después baja parejo hasta 0, a 20 BPM más de la tolerancia', () => {
+    expect([124, 133].map((n) => scoreBpm(n, 120).points)).toEqual([19, 10])
+    expect(scoreBpm(133, 120).mark).toBe('🟨')
+    expect([143, 200].map((n) => scoreBpm(n, 120).points)).toEqual([0, 0])
+    expect(scoreBpm(200, 120).mark).toBe('❌')
+  })
+  test('un margen propio cambia el tramo', () => {
+    expect(scoreBpm(113, 120, 10).points).toBe(12)
   })
 })
 

@@ -1,9 +1,10 @@
-import { CHALLENGE_MAX, isOtherSong, pickSongs, sameAlbumDetail, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, pickSongs, sameAlbumDetail, scoreBpm, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
 import { strong, type Rich } from '../lib/text'
 import { Arrange } from './Arrange'
+import { BpmPicker } from './BpmPicker'
 import { Choices } from './Choices'
 import { FirstSong } from './FirstSong'
 import { HintText } from './HintText'
@@ -69,6 +70,15 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
           onAnswer={(i) => {
             const answer = challenge.options[challenge.answer]
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
+          }} />
+      )
+    case 'bpm':
+      return (
+        <BpmPicker title={<>¿A cuántos BPM va {puzzle.song}?</>}
+          onAnswer={(bpm) => {
+            const score = scoreBpm(bpm, challenge.answer, challenge.margin)
+            const diff = score.diff ? ` (±${score.diff})` : ''
+            done('🥁', score, ['Va a ', strong(challenge.answer), ' BPM. Dijiste ', strong(bpm), `${diff}.`])
           }} />
       )
     case 'firstSong':

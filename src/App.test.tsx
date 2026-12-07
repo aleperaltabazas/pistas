@@ -973,3 +973,42 @@ describe('cuál salió primero', () => {
     expect((await screen.findByTestId('share')).textContent).not.toContain('⏳')
   })
 })
+
+describe('BPM', () => {
+  const bpm = { type: 'bpm' as const, answer: 128 }
+  const guessBpm = async (n: string) => {
+    const input = await screen.findByLabelText('BPM')
+    await user.clear(input)
+    await user.type(input, n)
+    await click('Responder')
+  }
+
+  test('arranca en un valor fijo y se ajusta con los botones o escribiendo', async () => {
+    await toChallenge(bpm)
+    expect(await screen.findByRole('heading', { name: '¿A cuántos BPM va Persiana Americana?' })).toBeTruthy()
+    const input = screen.getByLabelText('BPM') as HTMLInputElement
+    expect(input.value).toBe('120')
+    await click('Sumar 5 BPM')
+    expect(input.value).toBe('125')
+    await click('Restar 5 BPM')
+    await click('Restar 5 BPM')
+    expect(input.value).toBe('115')
+  })
+
+  test('cerca de la respuesta vale todo', async () => {
+    await toChallenge(bpm)
+    await guessBpm('126')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 126 (±2).')
+  })
+
+  test('más lejos suma parte, y muy lejos nada; se cuenta con 🥁', async () => {
+    await toChallenge(bpm)
+    await guessBpm('141')
+    expect(await screen.findByText('¡Casi!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 10')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨')
+  })
+})

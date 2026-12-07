@@ -14,6 +14,8 @@ export type Challenge =
   /** IDs de disco, del más viejo al más nuevo */
   | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
+  /** Pulsos por minuto de la canción; margin es cuántos BPM pasada la tolerancia llega a 0 */
+  | { type: 'bpm'; answer: number; margin?: number }
   /** Cuál de dos canciones de la banda salió primero; los años salen del catálogo. Sin `songs` se sortean */
   | { type: 'firstSong'; songs?: [string, string] }
   /** answer es una de las options: quién canta la canción del puzzle */
@@ -77,6 +79,16 @@ export function scoreYear(guess: number, answer: number, margin = 5): Score & { 
   // el puntaje baja parejo hasta llegar a 0 en el margen
   const points = Math.round((CHALLENGE_MAX * Math.max(0, margin - diff)) / margin)
   return { points, max: CHALLENGE_MAX, mark: diff === 0 ? '✅' : points ? '🟨' : '❌', diff }
+}
+
+/** Hasta cuántos BPM de diferencia se da por exacto: nadie acierta el valor justo de oído */
+export const BPM_TOLERANCE = 3
+
+/** Pasada la tolerancia, el puntaje baja parejo hasta 0 en `margin` BPM más */
+export function scoreBpm(guess: number, answer: number, margin = 20): Score & { diff: number } {
+  const diff = Math.abs(guess - answer)
+  const points = Math.round((CHALLENGE_MAX * Math.max(0, margin - Math.max(0, diff - BPM_TOLERANCE))) / margin)
+  return { points, max: CHALLENGE_MAX, mark: diff <= BPM_TOLERANCE ? '✅' : points ? '🟨' : '❌', diff }
 }
 
 export function scoreTrack(guess: number, answer: number): Score {
