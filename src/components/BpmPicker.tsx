@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { BPM_MAX, BPM_MIN, BPM_TOLERANCE, CHALLENGE_MAX } from '../lib/game'
+import { BPM_MAX, BPM_MIN } from '../lib/game'
 import type { Album } from '../lib/source'
 import { MetronomeIcon } from './MetronomeIcon'
 import { PreviewCover } from './PreviewCover'
@@ -37,7 +37,6 @@ export function BpmPicker({ title, album, previewUrl, onAnswer }: Props) {
         <button type="button" aria-label="Sumar 1 BPM" onClick={() => set(bpm + 1)}>+</button>
       </div>
       <input type="range" aria-label="BPM" min={BPM_MIN} max={BPM_MAX} step={1} value={bpm} onChange={(event) => set(Number(event.target.value))} />
-      <p className="soft">A {BPM_TOLERANCE} BPM o menos de diferencia vale {CHALLENGE_MAX}; más lejos, menos, hasta 30 BPM.</p>
       <div className="foot actions">
         <button className="primary" onClick={() => onAnswer(bpm)}>Responder</button>
       </div>

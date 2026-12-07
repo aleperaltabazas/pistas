@@ -29,8 +29,9 @@ type Props = Pick<Loaded, 'puzzle' | 'catalog' | 'album' | 'albums' | 'albumSong
 const STAMPS = { '✅': '¡Bien!', '🟨': '¡Casi!', '❌': 'No' }
 
 export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, albums, albumSongs, tracks, previewUrl, onDone }: Props) {
-  function done(emoji: string, { points, max, mark }: Score, detail: Rich, order?: number[]) {
-    onDone({ emoji, mark, points, max }, { stamp: STAMPS[mark], detail, order })
+  /** `note` se agrega a la marca del resultado compartido, por ejemplo por cuánto se fue */
+  function done(emoji: string, { points, max, mark }: Score, detail: Rich, order?: number[], note = '') {
+    onDone({ emoji, mark: mark + note, points, max }, { stamp: STAMPS[mark], detail, order })
   }
   const allOrNothing = (ok: boolean): Score => ({ points: ok ? CHALLENGE_MAX : 0, max: CHALLENGE_MAX, mark: ok ? '✅' : '❌' })
   const sleeve = revealAlbum && <Sleeve album={album} />
@@ -131,7 +132,10 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
         <BpmPicker title={<>¿Cuál es el tempo de {puzzle.song}?</>} album={revealAlbum ? album : null} previewUrl={previewUrl}
           onAnswer={(bpm) => {
             const score = scoreBpm(bpm, challenge.answer, challenge.margin)
-            done('🥁', score, ['Va a ', strong(challenge.answer), ' BPM. Dijiste ', strong(bpm), ' BPM.'])
+            // en el amarillo se cuenta por cuánto se fue; en el resultado compartido sí va (+5, -12)
+            const off = bpm - challenge.answer
+            const note = score.mark === '🟨' ? `${off > 0 ? '+' : ''}${off}` : ''
+            done('🥁', score, ['Va a ', strong(challenge.answer), ' BPM. Dijiste ', strong(bpm), ' BPM.'], undefined, note)
           }} />
       )
     case 'firstSong':

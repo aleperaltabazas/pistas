@@ -1026,11 +1026,13 @@ describe('BPM', () => {
 
   test('muestra la tapa, el metrónomo y un slider que arranca en un valor fijo', async () => {
     await toChallenge(bpm)
-    expect(await screen.findByRole('heading', { name: '¿A cuántos BPM va Persiana Americana?' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: '¿Cuál es el tempo de Persiana Americana?' })).toBeTruthy()
     expect(document.querySelector('img[src="https://covers/20/600x600bb.jpg"]')).toBeTruthy()
     expect(slider().value).toBe('120')
     expect([slider().min, slider().max]).toEqual(['40', '220'])
     expect(screen.getByText('120 BPM')).toBeTruthy()
+    // sin texto explicando el puntaje
+    expect(screen.queryByText(/3 BPM o menos/)).toBeNull()
   })
 
   test('el slider ajusta el tempo, y los botones lo mueven de a uno', async () => {
@@ -1148,7 +1150,21 @@ describe('BPM', () => {
     expect(await screen.findByText('¡Casi!')).toBeTruthy()
     expect(score()).toBe('Puntaje: 8')
     await click('Continuar')
-    expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨')
+    expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨+13')
+  })
+
+  test('en el resultado compartido el amarillo dice por cuánto se fue, con signo', async () => {
+    await toChallenge(bpm)
+    await guess(116)
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨-12')
+  })
+
+  test('el acierto y el sin crédito van sin diferencia', async () => {
+    await toChallenge(bpm)
+    await guess(126)
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('🥁 ✅\n')
   })
 })
 
