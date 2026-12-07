@@ -14,6 +14,8 @@ export type Challenge =
   /** IDs de disco, del más viejo al más nuevo */
   | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
+  /** Tonalidad de la canción: `tonic` es una nota ("La", "Sib", "Fa#") y `mode` mayor o menor */
+  | { type: 'key'; tonic: string; mode: 'major' | 'minor' }
   /** options y answer son IDs de canción de iTunes (trackId), sin la que se juega, que va de referencia: answer son las de su misma escala */
   | { type: 'sameScale'; options: number[]; answer: number[] }
   /** Versos consecutivos, en el orden correcto; lo que va entre [corchetes] se muestra borroso. Se presentan desordenados */

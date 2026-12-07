@@ -20,6 +20,7 @@ const EFFECTS: Record<ScreenType, Effect> = {
   verse: 'zoom-in',
   lyrics: 'down',
   sameScale: 'left',
+  key: 'up',
   result: 'zoom-out',
 }
 

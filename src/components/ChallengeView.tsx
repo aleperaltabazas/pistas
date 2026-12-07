@@ -1,4 +1,5 @@
 import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { NOTES, pitchClass, scoreKey } from '../lib/music'
 import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
@@ -10,6 +11,7 @@ import { FirstSong } from './FirstSong'
 import { HintText } from './HintText'
 import { DiscPicker } from './DiscPicker'
 import { Lyrics } from './Lyrics'
+import { KeyPicker } from './KeyPicker'
 import { SameScale } from './SameScale'
 import { Verse } from './Verse'
 import { OtherSong } from './OtherSong'
@@ -75,6 +77,16 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
           }} />
       )
+    case 'key': {
+      const name = (note: number, mode: string) => `${note === pitchClass(challenge.tonic) ? challenge.tonic : NOTES[note]} ${mode === 'major' ? 'mayor' : 'menor'}`
+      return (
+        <KeyPicker album={revealAlbum ? album : null} previewUrl={previewUrl}
+          onAnswer={(guess) => {
+            const answer = { note: pitchClass(challenge.tonic), mode: challenge.mode }
+            done('🎹', scoreKey(guess, answer), ['Está en ', strong(name(answer.note, answer.mode)), '. Dijiste ', strong(name(guess.note, guess.mode)), '.'])
+          }} />
+      )
+    }
     case 'sameScale': {
       if (challenge.options.some((id) => !tracks[id]))
         return (

@@ -26,8 +26,19 @@ const start = vi.fn()
 const stop = vi.fn()
 type FakeSource = { onended: (() => void) | null }
 let lastSource: FakeSource
+// las notas de la escala suenan con osciladores: se anota la frecuencia de cada uno
+const heard: number[] = []
 class FakeAudioContext {
   destination = {}
+  currentTime = 0
+  createOscillator = () => {
+    const oscillator = { type: '', frequency: { value: 0 }, connect: vi.fn(), start: () => void heard.push(oscillator.frequency.value), stop: vi.fn() }
+    return oscillator
+  }
+  createGain = () => ({
+    gain: { value: 0, setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+    connect: vi.fn(),
+  })
   resume = vi.fn()
   decodeAudioData = async () => ({ duration: 30 })
   createBufferSource = () => (lastSource = { connect: vi.fn(), start, stop, buffer: null, onended: null } as FakeSource)
@@ -1189,5 +1200,102 @@ describe('misma escala', () => {
     await toChallenge({ ...scale, options: [101, 102, 999] })
     await click('Saltear')
     expect(await screen.findByText('Salteado')).toBeTruthy()
+  })
+})
+
+describe('adivinar la escala', () => {
+  const key = { type: 'key' as const, tonic: 'La', mode: 'minor' as const }
+  const note = (name: string) => screen.getByRole('button', { name })
+  const heading = '¿En qué escala está?'
+  beforeEach(() => {
+    played.length = 0
+    paused.mockClear()
+    heard.length = 0
+  })
+
+  test('muestra la tapa para escuchar y las 12 notas de Do a Si', async () => {
+    await toChallenge(key)
+    expect(await screen.findByRole('heading', { name: heading })).toBeTruthy()
+    const names = ['Do', 'Do#/Reb', 'Re', 'Re#/Mib', 'Mi', 'Fa', 'Fa#/Solb', 'Sol', 'Sol#/Lab', 'La', 'La#/Sib', 'Si']
+    expect([...document.querySelectorAll('.notes button')].map((b) => b.textContent)).toEqual(names)
+    expect(document.querySelector('img[src="https://covers/20/600x600bb.jpg"]')).toBeTruthy()
+  })
+
+  test('tocar la tapa reproduce y pausa la vista previa', async () => {
+    await toChallenge(key)
+    await click('Escuchar la canción')
+    expect(played).toEqual(['https://preview'])
+    await click('Pausar la canción')
+    expect(paused).toHaveBeenCalled()
+  })
+
+  test('mientras falte el disco la tapa no se ve, pero igual se escucha', async () => {
+    served = { ...puzzle, puzzles: [key, { type: 'disc', answer: 20, options: [1, 20] }] }
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    await screen.findByRole('heading', { name: heading })
+    expect(document.querySelector('img[src="https://covers/20/600x600bb.jpg"]')).toBeNull()
+    await click('Escuchar la canción')
+    expect(played).toEqual(['https://preview'])
+  })
+
+  test('tocar una nota la selecciona y suena su acorde mayor; Mayor es lo que viene elegido', async () => {
+    await toChallenge(key)
+    await screen.findByRole('heading', { name: heading })
+    expect(note('Mayor').getAttribute('aria-pressed')).toBe('true')
+    await click('Do')
+    expect(note('Do').getAttribute('aria-pressed')).toBe('true')
+    expect(heard.map(Math.round)).toEqual([262, 330, 392])
+  })
+
+  test('con Menor suena el acorde menor, y cambiar de modo lo vuelve a tocar', async () => {
+    await toChallenge(key)
+    await click('Do')
+    heard.length = 0
+    await click('Menor')
+    expect(note('Menor').getAttribute('aria-pressed')).toBe('true')
+    expect(note('Mayor').getAttribute('aria-pressed')).toBe('false')
+    expect(heard.map(Math.round)).toEqual([262, 311, 392])
+  })
+
+  test('elegir otra nota deja una sola seleccionada; no se responde sin elegir ninguna', async () => {
+    await toChallenge(key)
+    await screen.findByRole('heading', { name: heading })
+    expect((note('Responder') as HTMLButtonElement).disabled).toBe(true)
+    await click('La#/Sib')
+    await click('La')
+    expect(note('La#/Sib').getAttribute('aria-pressed')).toBe('false')
+    expect(note('La').getAttribute('aria-pressed')).toBe('true')
+    expect((note('Responder') as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  test('elegir bien la nota y el modo suma 20', async () => {
+    await toChallenge(key)
+    await click('La')
+    await click('Menor')
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('Está en La menor. Dijiste La menor.')
+  })
+
+  test('el relativo suma la mitad; se cuenta con 🎹', async () => {
+    await toChallenge(key)
+    await click('Do')
+    await click('Responder')
+    expect(await screen.findByText('¡Casi!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 10')
+    expect(detail().textContent).toBe('Está en La menor. Dijiste Do mayor.')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('🎹 🟨')
+  })
+
+  test('errar no suma', async () => {
+    await toChallenge(key)
+    await click('Fa#/Solb')
+    await click('Responder')
+    expect(await screen.findByText('No')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 0')
   })
 })
