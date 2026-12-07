@@ -1094,19 +1094,34 @@ describe('BPM', () => {
     expect(heard).toHaveLength(0)
   })
 
-  test('cerca de la respuesta vale todo', async () => {
+  test('a 20 BPM o más no hay crédito', async () => {
     await toChallenge(bpm)
-    await guess(126)
+    await guess(108)
+    expect(await screen.findByText('No')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 0')
+  })
+
+  test('el valor exacto vale todo', async () => {
+    await toChallenge(bpm)
+    await guess(128)
     expect(await screen.findByText('¡Bien!')).toBeTruthy()
     expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 128.')
+  })
+
+  test('cada BPM de diferencia resta uno y se muestra', async () => {
+    await toChallenge(bpm)
+    await guess(126)
+    expect(await screen.findByText('¡Casi!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 18')
     expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 126 (±2).')
   })
 
-  test('más lejos suma parte, y muy lejos nada; se cuenta con 🥁', async () => {
+  test('más lejos suma menos; se cuenta con 🥁', async () => {
     await toChallenge(bpm)
     await guess(141)
     expect(await screen.findByText('¡Casi!')).toBeTruthy()
-    expect(score()).toBe('Puntaje: 10')
+    expect(score()).toBe('Puntaje: 7')
     await click('Continuar')
     expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨')
   })
