@@ -14,6 +14,8 @@ export type Challenge =
   /** IDs de disco, del más viejo al más nuevo */
   | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
+  /** Un verso con una palabra tapada: `before` y `after` rodean el hueco (cualquiera puede ser vacío) */
+  | { type: 'verse'; before: string; answer: string; after: string }
   /** Pulsos por minuto de la canción; margin es cuántos BPM pasada la tolerancia llega a 0 */
   | { type: 'bpm'; answer: number; margin?: number }
   /** Cuál de dos canciones de la banda salió primero; los años salen del catálogo. Sin `songs` se sortean */

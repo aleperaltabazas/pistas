@@ -1012,3 +1012,41 @@ describe('BPM', () => {
     expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨')
   })
 })
+
+describe('completar el verso', () => {
+  const verse = { type: 'verse' as const, before: 'Sueles dejarme', answer: 'solo', after: 'en la oscuridad' }
+
+  test('muestra el verso con un hueco y un campo para la palabra', async () => {
+    await toChallenge(verse)
+    expect(await screen.findByRole('heading', { name: 'Completá el verso' })).toBeTruthy()
+    const line = screen.getByTestId('verse')
+    expect(line.textContent).toBe('Sueles dejarme _____ en la oscuridad')
+    expect(screen.getByLabelText('Palabra que falta')).toBeTruthy()
+  })
+
+  test('el verso puede empezar o terminar en el hueco', async () => {
+    await toChallenge({ type: 'verse', before: '', answer: 'Solo', after: 'en la oscuridad' })
+    expect((await screen.findByTestId('verse')).textContent).toBe('_____ en la oscuridad')
+  })
+
+  test('acertar suma 20 sin importar tildes ni mayúsculas, y muestra el verso entero', async () => {
+    await toChallenge({ ...verse, answer: 'sólo' })
+    await type('Palabra que falta', 'SOLO')
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('Sueles dejarme sólo en la oscuridad.')
+    expect(highlighted()).toEqual(['sólo'])
+  })
+
+  test('errar no suma; se cuenta con ✍️', async () => {
+    await toChallenge(verse)
+    await type('Palabra que falta', 'sola')
+    await click('Responder')
+    expect(await screen.findByText('No')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 0')
+    expect(detail().textContent).toBe('Dice: Sueles dejarme solo en la oscuridad.')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('✍️ ❌')
+  })
+})

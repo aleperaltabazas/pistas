@@ -1,4 +1,4 @@
-import { CHALLENGE_MAX, isOtherSong, pickSongs, sameAlbumDetail, scoreBpm, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, scoreBpm, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
@@ -9,6 +9,7 @@ import { Choices } from './Choices'
 import { FirstSong } from './FirstSong'
 import { HintText } from './HintText'
 import { DiscPicker } from './DiscPicker'
+import { Verse } from './Verse'
 import { OtherSong } from './OtherSong'
 import { Sleeve } from './Sleeve'
 import { TrackPlacer } from './TrackPlacer'
@@ -72,6 +73,17 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
           }} />
       )
+    case 'verse': {
+      const whole = (word: Rich[number]): Rich => [...(challenge.before ? [`${challenge.before} `] : []), word, ...(challenge.after ? [` ${challenge.after}`] : [])]
+      return (
+        <Verse before={challenge.before} after={challenge.after}
+          onAnswer={(word) => {
+            const ok = isSame(word, challenge.answer)
+            if (ok) done('✍️', allOrNothing(ok), [...whole(strong(challenge.answer)), '.'])
+            else done('✍️', allOrNothing(ok), ['Dice: ', ...whole(challenge.answer), '.'])
+          }} />
+      )
+    }
     case 'bpm':
       return (
         <BpmPicker title={<>¿A cuántos BPM va {puzzle.song}?</>}
