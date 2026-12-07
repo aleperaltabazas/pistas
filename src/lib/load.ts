@@ -3,7 +3,7 @@ import type { Catalog } from './catalog'
 import { resolveClips, type Puzzle } from './game'
 import { get } from './http'
 import { clearProgress } from './progress'
-import { dateKey, pickPuzzle, type Schedule } from './schedule'
+import { dateKey, numbering, pickPuzzle, type Schedule } from './schedule'
 import { resolveSource, type Album, type ResolvedSource } from './source'
 
 export type Player = {
@@ -14,6 +14,8 @@ export type Player = {
 }
 export type Loaded = {
   puzzle: Puzzle
+  /** Lugar del puzzle en el calendario */
+  number: number
   /** Lo publicado hasta hoy, para el calendario */
   archive: Entry[]
   today: string
@@ -61,8 +63,9 @@ export async function loadGame(number: number): Promise<Loaded> {
   const puzzles: Puzzle[] = await (await get(`${import.meta.env.BASE_URL}puzzles.json`)).json()
   const schedule: Schedule = await (await get(`${import.meta.env.BASE_URL}schedule.json`)).json()
   const today = dateKey(new Date())
-  // ?n= pide un puzzle puntual; sin eso manda el calendario
-  const puzzle = puzzles.find((p) => p.number === number) ?? pickPuzzle(puzzles, schedule, today)
+  const numbers = numbering(schedule)
+  // ?n= pide un puzzle puntual por su lugar en el calendario; sin eso manda la fecha
+  const puzzle = puzzles.find((p) => numbers[p.id] === number) ?? pickPuzzle(puzzles, schedule, today)
   if (!puzzle) throw new NoPuzzle('no hay puzzle programado hasta hoy')
   // solo en desarrollo: ?reset vuelve a empezar, para probar puzzles
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('reset')) clearProgress(puzzle)
@@ -74,5 +77,5 @@ export async function loadGame(number: number): Promise<Loaded> {
   const albums = await source.albums([...new Set(ids)])
   // Sin catálogo se puede escribir la respuesta igual, solo que sin sugerencias
   const catalog: Catalog = await get(`${import.meta.env.BASE_URL}catalog.json`).then((r) => r.json()).catch(() => [])
-  return { puzzle, archive: pastPuzzles(puzzles, schedule, today), today, catalog, player, album: source.album, albums, albumSongs }
+  return { puzzle, number: numbers[puzzle.id], archive: pastPuzzles(puzzles, schedule, today), today, catalog, player, album: source.album, albums, albumSongs }
 }

@@ -1,12 +1,13 @@
 import type { Puzzle } from './game'
 import { loadProgress } from './progress'
-import type { Schedule } from './schedule'
+import { numbering, type Schedule } from './schedule'
 
-export type Entry = { date: string; puzzle: Puzzle }
+export type Entry = { date: string; puzzle: Puzzle; number: number }
 
 /** Los puzzles publicados hasta hoy, del más nuevo al más viejo */
 export function pastPuzzles(puzzles: Puzzle[], schedule: Schedule, today: string): Entry[] {
   const seen = new Set<string>()
+  const numbers = numbering(schedule)
   return Object.keys(schedule)
     .filter((date) => date <= today)
     .sort()
@@ -15,7 +16,7 @@ export function pastPuzzles(puzzles: Puzzle[], schedule: Schedule, today: string
       const puzzle = puzzles.find((p) => p.id === schedule[date])
       if (!puzzle || seen.has(puzzle.id)) return []
       seen.add(puzzle.id)
-      return [{ date, puzzle }]
+      return [{ date, puzzle, number: numbers[puzzle.id] }]
     })
 }
 

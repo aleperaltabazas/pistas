@@ -27,7 +27,7 @@ Los comandos se corren desde la raíz del proyecto.
    python3 .claude/skills/armar-puzzle/puzzle.py add TRACK_ID --clip 22-23 --clip 22-25 --clip 22-28 --clip 15-30 \
      --hint "primero" --hint "segundo" --hint "tercero"
    ```
-4. **Informar** el número del puzzle, la fecha programada, los 3 desafíos sorteados con sus respuestas, cada `AVISO` del script y el link para probarlo: `npm run dev` y `?n=NÚMERO&reset` (`reset` borra el progreso guardado).
+4. **Informar** el número del puzzle, la fecha programada, los 3 desafíos sorteados con sus respuestas, cada `AVISO` del script y el link para probarlo: `npm run dev` y `?n=NÚMERO&reset` (el número es el lugar de la fecha en el calendario) (`reset` borra el progreso guardado).
 
 ## Cosas a saber
 

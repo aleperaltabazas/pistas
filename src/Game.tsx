@@ -14,7 +14,7 @@ import { effectFor, type ScreenType } from './lib/transitions'
 import { useTransition } from './components/useTransition'
 
 export function Game(game: Loaded) {
-  const { puzzle, player, album } = game
+  const { puzzle, number, player, album } = game
   const [progress, setProgress] = useState(() => loadProgress(puzzle))
   const { step, slots, bandAsked, lines, feedback } = progress
   const [showRules, setShowRules] = useState(() => !hasSeenRules())
@@ -64,7 +64,7 @@ export function Game(game: Loaded) {
   function view() {
     if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} albums={game.albums} onContinue={next} />
     if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} bandAsked={bandAsked} onSpend={spend} onAskBand={askBand} onDone={done} />
-    if (!challenge) return <Result number={puzzle.number} lines={lines} album={album} song={puzzle.song} band={puzzle.band} />
+    if (!challenge) return <Result number={number} lines={lines} album={album} song={puzzle.song} band={puzzle.band} />
     return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
   }
 
@@ -78,7 +78,7 @@ export function Game(game: Loaded) {
               <CalendarIcon />
             </button>
             <button className="help" aria-label="Cómo se juega" onClick={() => setShowRules(true)}>?</button>
-            <span className="soft">#{puzzle.number}</span>
+            <span className="soft">#{number}</span>
           </div>
         </header>
         <Score value={score} />
@@ -97,7 +97,7 @@ export function Game(game: Loaded) {
         </div>
       </main>
       {showRules && <Rules onClose={closeRules} />}
-      {showCalendar && <Calendar entries={game.archive} current={puzzle.number} today={game.today} onClose={() => setShowCalendar(false)} />}
+      {showCalendar && <Calendar entries={game.archive} current={number} today={game.today} onClose={() => setShowCalendar(false)} />}
     </>
   )
 }

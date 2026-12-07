@@ -1,6 +1,5 @@
 [
   {
-    "number": 1,
     "id": "cancion-animal-sodastereo",
     "source": { "type": "itunes", "itunesId": 321882855 },
     "clips": [{ "start": 0, "end": 3 }, { "start": 19, "end": 21.4 }, { "start": 5.8, "end": 8.65 }, { "start": 21, "end": 27 }],
@@ -14,7 +13,6 @@
     ]
   },
   {
-    "number": 2,
     "id": "demoliendo-hoteles-charlygarcia",
     "source": { "type": "itunes", "itunesId": 1421884386 },
     "clips": [{ "start": 24, "end": 26 }, { "start": 20, "end": 23 }, { "start": 15.5, "end": 19.5 }, { "start": 9, "end": 15 }],
@@ -28,7 +26,6 @@
     ]
   },
   {
-    "number": 3,
     "id": "mil-horas-losabuelosdelanada",
     "source": { "type": "itunes", "itunesId": 1838553589 },
     "clips": [{ "start": 0, "end": 4 }, { "start": 16.2, "end": 17.3 }, { "start": 7, "end": 9 }, { "start": 17, "end": 25 }],
@@ -42,7 +39,6 @@
     ]
   },
   {
-    "number": 4,
     "id": "spaghetti-del-rock-divididos",
     "source": { "type": "itunes", "itunesId": 321864794 },
     "clips": [{ "start": 11, "end": 13 }, { "start": 19, "end": 21 }, { "start": 3, "end": 10.5 }, { "start": 25, "end": 30 }],
@@ -56,7 +52,6 @@
     ]
   },
   {
-    "number": 5,
     "id": "la-guitarra-losautenticosdecadentes",
     "source": { "type": "itunes", "itunesId": 321837714 },
     "clips": [{ "start": 4.8, "end": 6.2 }, { "start": 24.5, "end": 28 }, { "start": 9.5, "end": 11.3 }, { "start": 11.5, "end": 18 }],
@@ -70,7 +65,6 @@
     ]
   },
   {
-    "number": 6,
     "id": "good-4-u-oliviarodrigo",
     "source": { "type": "itunes", "itunesId": 1560735856 },
     "clips": [{ "start": 16.3, "end": 18.1 }, { "start": 0, "end": 3.1 }, { "start": 18, "end": 21 }, { "start": 25.3, "end": 30 }],
@@ -84,7 +78,6 @@
     ]
   },
   {
-    "number": 7,
     "id": "persiana-americana-sodastereo",
     "source": { "type": "itunes", "itunesId": 321882520 },
     "clips": [{ "start": 0, "end": 5 }, { "start": 0, "end": 9 }, { "start": 0, "end": 14 }, { "start": 0, "end": 22 }],
@@ -98,7 +91,6 @@
     ]
   },
   {
-    "number": 8,
     "id": "de-musica-ligera-sodastereo",
     "source": { "type": "itunes", "itunesId": 321882958 },
     "clips": [{ "start": 21.8, "end": 23.8 }, { "start": 0.82, "end": 1.45 }, { "start": 16.3, "end": 18.7 }, { "start": 0.85, "end": 5 }],

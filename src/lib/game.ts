@@ -21,7 +21,6 @@ export type Challenge =
 export type Source = { type: 'itunes'; itunesId: number }
 
 export type Puzzle = {
-  number: number
   id: string
   source: Source
   /** El primero suena de entrada; los demás se piden como pista, en orden */

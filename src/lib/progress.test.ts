@@ -4,7 +4,7 @@ import type { Puzzle } from './game'
 import { clearProgress, FRESH, loadProgress, saveProgress } from './progress'
 
 const puzzle: Puzzle = {
-  number: 1, id: 'a', source: { type: 'itunes', itunesId: 1 }, band: 'B', song: 'S', hints: ['1', '2', '3'],
+  id: 'a', source: { type: 'itunes', itunesId: 1 }, band: 'B', song: 'S', hints: ['1', '2', '3'],
   puzzles: [{ type: 'year', answer: 1986 }],
 }
 const advanced = { ...FRESH, step: 1, slots: [{ type: 'miss' as const, guess: 'Signos' }, { type: 'audio' as const }] }

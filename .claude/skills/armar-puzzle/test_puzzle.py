@@ -17,8 +17,8 @@ def build(track=TRACK, catalog=CATALOG, existing=(), seed=0, **kw):
 
 class Build(unittest.TestCase):
     def test_estructura_basica(self):
-        p, _ = build(existing=[{"number": 4, "source": {"type": "itunes", "itunesId": 1}}])
-        self.assertEqual(p["number"], 5)
+        p, _ = build(existing=[{"source": {"type": "itunes", "itunesId": 1}}])
+        self.assertNotIn("number", p)
         self.assertEqual((p["band"], p["song"], p["id"]), ("La Banda", "Tema", "tema-labanda"))
         self.assertEqual(p["source"], {"type": "itunes", "itunesId": 7})
         self.assertEqual(p["clips"], [{"start": 2, "end": 3}, {"start": 2, "end": 7}, {"start": 0, "end": 10.5}, {"start": 12, "end": 30}])
@@ -65,7 +65,7 @@ class Build(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(**kw)
         with self.assertRaises(ValueError):
-            build(existing=[{"number": 1, "source": {"type": "itunes", "itunesId": 7}}])
+            build(existing=[{"source": {"type": "itunes", "itunesId": 7}}])
 
 
 class Schedule(unittest.TestCase):
@@ -108,6 +108,15 @@ class DiscosDeItunes(unittest.TestCase):
         self.assertEqual([(d["itunesId"], d["title"], d["year"]) for d in discos], [(1, "SOUR", 2021), (3, "GUTS", 2023), (8, "Nuevo", 2026)])
 
 
+class Numero(unittest.TestCase):
+    def test_es_el_lugar_en_el_calendario(self):
+        plan = {"2026-12-05": "a", "2026-12-07": "c"}
+        self.assertEqual(puzzle.number_of(plan, "2026-12-06", "b"), 2)
+        self.assertEqual(puzzle.number_of(plan, "2026-12-08", "b"), 3)
+        self.assertEqual(puzzle.number_of(plan, "2026-12-01", "b"), 1)
+        self.assertEqual(puzzle.number_of({}, "2026-12-01", "b"), 1)
+
+
 class Write(unittest.TestCase):
     def test_agrega_al_final_sin_reformatear_lo_anterior(self):
         original = '[\n  {\n    "number": 1,\n    "x": [1, 2]\n  }\n]\n'
@@ -117,7 +126,7 @@ class Write(unittest.TestCase):
             puzzle.append(f, build()[0])
             texto = f.read_text(encoding="utf-8")
             self.assertTrue(texto.startswith(original.rstrip("\n]").rstrip()))
-            self.assertEqual([p["number"] for p in json.loads(texto)], [1, 1])
+            self.assertEqual(len(json.loads(texto)), 2)
 
 
 if __name__ == "__main__":

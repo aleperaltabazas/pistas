@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import puzzles from '../../public/puzzles.json'
 import schedule from '../../public/schedule.json'
-import { dateKey, pickPuzzle } from './schedule'
+import { dateKey, numbering, pickPuzzle } from './schedule'
 
 const list = [{ id: 'a' }, { id: 'b' }, { id: 'c' }]
 const plan = { '2026-12-05': 'b', '2026-12-04': 'a', '2026-12-10': 'c' }
@@ -24,6 +24,19 @@ describe('pickPuzzle', () => {
   })
   test('saltea una fecha que apunta a un puzzle que no existe', () => {
     expect(pickPuzzle(list, { ...plan, '2026-12-06': 'zzz' }, '2026-12-06')).toEqual({ id: 'b' })
+  })
+})
+
+describe('numbering', () => {
+  test('el número es la posición en el calendario, no el orden del archivo', () => {
+    expect(numbering(plan)).toEqual({ a: 1, b: 2, c: 3 })
+    expect(numbering({ '2026-12-01': 'c', '2026-12-02': 'a' })).toEqual({ c: 1, a: 2 })
+  })
+  test('un puzzle repetido conserva su primer lugar y no corre a los demás', () => {
+    expect(numbering({ '2026-12-01': 'a', '2026-12-02': 'b', '2026-12-03': 'a', '2026-12-04': 'c' })).toEqual({ a: 1, b: 2, c: 3 })
+  })
+  test('mover una fecha renumera', () => {
+    expect(numbering({ ...plan, '2026-12-03': 'c' })).toEqual({ c: 1, a: 2, b: 3 })
   })
 })
 

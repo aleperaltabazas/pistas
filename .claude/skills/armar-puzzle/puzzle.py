@@ -114,10 +114,8 @@ def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itune
 
     kinds = rng.sample(sorted(options), 3)
     kinds.sort(key=lambda kind: kind != "disc")  # disco primero: los otros muestran la tapa
-    number = max((p["number"] for p in existing), default=0) + 1
     whole = lambda n: int(n) if n == int(n) else n
     return {
-        "number": number,
         "id": f"{kebab(song)}-{kebab(band).replace('-', '')}",
         "source": {"type": "itunes", "itunesId": track["trackId"]},
         "clips": [{"start": whole(start), "end": whole(end)} for start, end in clips],
@@ -126,6 +124,16 @@ def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itune
         "hints": hints,
         "puzzles": [options[kind]() for kind in kinds],
     }, warnings
+
+
+def number_of(plan, day, puzzle_id):
+    """Número que tendrá en el juego: su lugar en el calendario (el primero si se repite)."""
+    full = {**plan, day: puzzle_id}
+    order = []
+    for date in sorted(full):
+        if full[date] not in order:
+            order.append(full[date])
+    return order.index(puzzle_id) + 1
 
 
 def render(puzzle):
@@ -223,7 +231,7 @@ def main():
     print(render(puzzle))
     for warning in warnings:
         print(f"AVISO: {warning}")
-    print(f"(simulación: no se escribió; quedaría para el {day})" if args.dry_run else f"agregado como #{puzzle['number']}, programado para el {day}")
+    print(f"(simulación: no se escribió; quedaría como #{number_of(plan, day, puzzle['id'])}, para el {day})" if args.dry_run else f"agregado como #{number_of(plan, day, puzzle['id'])}, programado para el {day}")
 
 
 if __name__ == "__main__":

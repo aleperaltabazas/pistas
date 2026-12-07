@@ -7,6 +7,13 @@ export function dateKey(date: Date) {
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`
 }
 
+/** Número de cada puzzle: su posición en el calendario, empezando en 1. Si se repite, vale el primer lugar. */
+export function numbering(schedule: Schedule) {
+  const numbers: Record<string, number> = {}
+  for (const date of Object.keys(schedule).sort()) numbers[schedule[date]] ??= Object.keys(numbers).length + 1
+  return numbers
+}
+
 /** El puzzle de hoy o, si no hay, el programado más reciente. Nunca uno futuro. */
 export function pickPuzzle<T extends { id: string }>(puzzles: T[], schedule: Schedule, today: string) {
   return Object.keys(schedule)

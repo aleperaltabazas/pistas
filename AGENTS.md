@@ -77,7 +77,7 @@ Los `hints` admiten Markdown dentro de la línea (negrita, cursiva, tachado, có
 
 Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skills/armar-puzzle/`).
 
-`public/schedule.json` mapea fecha (`AAAA-MM-DD`) a `id` de puzzle. Se juega el de la fecha local del jugador; si ese día no tiene, el último anterior (nunca uno futuro). `?n=<number>` pide uno puntual. Ordenar los desafíos de modo que uno no revele la respuesta de otro (por ejemplo, `arrange` después de `disc`).
+`public/schedule.json` mapea fecha (`AAAA-MM-DD`) a `id` de puzzle. Se juega el de la fecha local del jugador; si ese día no tiene, el último anterior (nunca uno futuro). El número del puzzle (`#N`) no se guarda en `puzzles.json`: es su posición en `schedule.json`, contando las fechas de más vieja a más nueva (si un puzzle se repite vale su primer lugar), así que mover una fecha renumera. `?n=<N>` pide por ese número, también uno futuro; un puzzle sin fecha no tiene número ni se puede abrir. Ordenar los desafíos de modo que uno no revele la respuesta de otro (por ejemplo, `arrange` después de `disc`).
 
 ## Convenciones
 
@@ -96,7 +96,7 @@ Debajo de la cabecera, alineado a la derecha, se muestra "Puntaje: N" durante to
 
 ## Puzzles anteriores
 
-El ícono de calendario (`Calendar.tsx`) lista lo publicado hasta la fecha del jugador, con su estado según el progreso guardado. No muestra canción ni banda. Cada entrada abre `?n=<number>`.
+El ícono de calendario (`Calendar.tsx`) lista lo publicado hasta la fecha del jugador, con su estado según el progreso guardado. No muestra canción ni banda. Cada entrada abre `?n=<N>`.
 
 ## Progreso
 

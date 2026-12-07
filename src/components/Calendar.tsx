@@ -11,15 +11,15 @@ export function Calendar({ entries, current, today, onClose }: Props) {
     <Modal title="Puzzles anteriores" onClose={onClose}>
       {/* sin canción ni banda: serían la respuesta */}
       <ul className="archive">
-        {entries.map(({ date, puzzle }) => {
+        {entries.map(({ date, puzzle, number }) => {
           const status = statusOf(puzzle)
           return (
             <li key={puzzle.id}>
-              <a href={`?n=${puzzle.number}`} aria-current={puzzle.number === current ? 'page' : undefined}>
-                <b>#{puzzle.number}</b>
+              <a href={`?n=${number}`} aria-current={number === current ? 'page' : undefined}>
+                <b>#{number}</b>
                 <span>
                   {date === today ? 'Hoy' : formatDay(date)}
-                  {puzzle.number === current && <small> · Jugando</small>}
+                  {number === current && <small> · Jugando</small>}
                 </span>
                 <em className={status.type}>{describe(status)}</em>
               </a>

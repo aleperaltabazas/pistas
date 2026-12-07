@@ -6,7 +6,6 @@ import App from './App'
 import type { Puzzle } from './lib/game'
 
 const puzzle: Puzzle = {
-  number: 1,
   id: 'x',
   source: { type: 'itunes', itunesId: 10 },
   clips: [{ start: 1, end: 6 }, { start: 1, end: 10 }, { start: 0, end: 15 }, { start: 20, end: 30 }],
@@ -745,8 +744,8 @@ describe('puzzles anteriores', () => {
 
   async function openCalendar() {
     others = [
-      { ...puzzle, number: 2, id: 'y', song: 'Secreto' },
-      { ...puzzle, number: 3, id: 'z' },
+      { ...puzzle, id: 'y', song: 'Secreto' },
+      { ...puzzle, id: 'z' },
     ]
     plan = { '2000-01-01': 'y', '2000-01-02': 'x', '2999-01-01': 'z' }
     render(<App />)
@@ -763,9 +762,9 @@ describe('puzzles anteriores', () => {
 
   test('lista los publicados con su link, sin los futuros ni nombrar canciones', async () => {
     await openCalendar()
-    expect(entries().map(([, href]) => href)).toEqual(['?n=1', '?n=2'])
-    expect(entries()[0][0]).toMatch(/#1.*Hoy|#1.*Jugando/)
-    expect(entries()[1][0]).toMatch(/#2.*Sin jugar/)
+    expect(entries().map(([, href]) => href)).toEqual(['?n=2', '?n=1'])
+    expect(entries()[0][0]).toMatch(/#2.*Jugando/)
+    expect(entries()[1][0]).toMatch(/#1.*Sin jugar/)
     expect(calendar()!.textContent).not.toMatch(/Secreto|Persiana|Soda|#3/)
     expect(screen.getByRole('main', { hidden: true }).hasAttribute('inert')).toBe(true)
   })
@@ -851,5 +850,35 @@ describe('trivia', () => {
     await click('Responder')
     await click('Continuar')
     expect((await screen.findByTestId('share')).textContent).toContain('💬 ✅')
+  })
+})
+
+describe('numeración', () => {
+  beforeEach(() => {
+    others = [{ ...puzzle, id: 'y', song: 'Otra' }, { ...puzzle, id: 'z' }]
+    // el orden en puzzles.json no importa: manda el lugar en el calendario
+    plan = { '2000-01-01': 'z', '2000-01-02': 'y', '2000-01-03': 'x' }
+  })
+  afterEach(() => window.history.replaceState(null, '', '/'))
+
+  test('el número del puzzle es su posición en el calendario', async () => {
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(screen.getByText('#3')).toBeTruthy()
+  })
+
+  test('?n= pide por posición en el calendario', async () => {
+    window.history.replaceState(null, '', '/?n=2')
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(screen.getByText('#2')).toBeTruthy()
+  })
+
+  test('el resultado compartible usa ese número', async () => {
+    served = { ...puzzle, puzzles: [] }
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toMatch(/^Pistas #3 — /)
   })
 })

@@ -5,7 +5,7 @@ import { formatDay, pastPuzzles, statusOf } from './archive'
 import { FRESH, saveProgress } from './progress'
 
 const make = (number: number, id: string): Puzzle => ({
-  number, id, source: { type: 'itunes', itunesId: number }, band: 'B', song: 'S', hints: ['1', '2', '3'],
+  id, source: { type: 'itunes', itunesId: number }, band: 'B', song: 'S', hints: ['1', '2', '3'],
   puzzles: [{ type: 'year', answer: 1986 }],
 })
 const puzzles = [make(1, 'a'), make(2, 'b'), make(3, 'c')]
@@ -13,9 +13,10 @@ afterEach(() => localStorage.clear())
 
 test('lista los ya publicados, del más nuevo al más viejo, sin adelantar ninguno', () => {
   const schedule = { '2026-12-06': 'c', '2026-12-04': 'a', '2026-12-05': 'b', '2026-12-03': 'no-existe' }
-  expect(pastPuzzles(puzzles, schedule, '2026-12-05').map((e) => [e.date, e.puzzle.number])).toEqual([
-    ['2026-12-05', 2],
-    ['2026-12-04', 1],
+  expect(pastPuzzles(puzzles, schedule, '2026-12-05').map((e) => [e.date, e.number])).toEqual([
+    // la fecha de un puzzle inexistente también ocupa un lugar: otra prueba cuida que no haya
+    ['2026-12-05', 3],
+    ['2026-12-04', 2],
   ])
 })
 
