@@ -5,7 +5,9 @@ description: Use when the user wants to add or create a puzzle for the Pistas ga
 
 # Armar un puzzle
 
-El usuario elige la canción, los 4 clips y los hints. Los 3 desafíos los sortea el script.
+El usuario elige la canción, los 4 clips y los hints. Los 3 desafíos se arman así: los que el usuario trae con sus datos (`--challenge`) entran tal cual y el script sortea el resto entre los que puede armar solo. Un tipo que el usuario trae no se sortea de nuevo.
+
+Los que arma solo el script: `year`, `trackNumber`, `disc`, `arrange`, `anotherSong` y `firstSong` (este último si el catálogo tiene canciones de la banda con dos años distintos). Los demás necesitan datos del usuario; ver la tabla más abajo.
 
 Los comandos se corren desde la raíz del proyecto.
 
@@ -21,13 +23,36 @@ Los comandos se corren desde la raíz del proyecto.
 
    Esperar la respuesta: los clips solo los puede elegir quien escucha.
 
+   Preguntar también si quiere traer algún desafío propio (hasta 3) y con qué datos; si no, se sortean todos.
+
    Si el usuario pidió una fecha, agregar `--date AAAA-MM-DD`; si no, el script usa el primer día libre desde hoy.
 3. **Agregar:**
    ```bash
    python3 .claude/skills/armar-puzzle/puzzle.py add TRACK_ID --clip 22-23 --clip 22-25 --clip 22-28 --clip 15-30 \
-     --hint "primero" --hint "segundo" --hint "tercero"
+     --hint "primero" --hint "segundo" --hint "tercero" \
+     --challenge '{"type":"bpm","answer":128}'   # opcional, repetible hasta 3
    ```
-4. **Informar** el número del puzzle, la fecha programada, los 3 desafíos sorteados con sus respuestas, cada `AVISO` del script y el link para probarlo: `npm run dev` y `?n=NÚMERO&reset` (el número es el lugar de la fecha en el calendario) (`reset` borra el progreso guardado).
+4. **Informar** el número del puzzle, la fecha programada, los 3 desafíos (propios y sorteados) con sus respuestas, cada `AVISO` del script y el link para probarlo: `npm run dev` y `?n=NÚMERO&reset` (el número es el lugar de la fecha en el calendario) (`reset` borra el progreso guardado).
+
+## Desafíos con datos del usuario
+
+Cada uno se pasa como JSON en `--challenge`. El script lo valida y falla con un mensaje si algo no cuadra.
+
+| `type` | Datos | Ejemplo |
+|---|---|---|
+| `trivia` | `question` (admite Markdown en línea), `options` (2 o más), `answer` (posición en `options`, desde 0), `note` opcional | `{"type":"trivia","question":"La canción surgió de...","options":["a","b"],"answer":1,"note":"..."}` |
+| `singer` | `options` (nombres) y `answer` (uno de ellos): quién canta | `{"type":"singer","answer":"Gustavo Cerati","options":["Gustavo Cerati","Zeta Bosio"]}` |
+| `bpm` | `answer` en BPM; `margin` opcional | `{"type":"bpm","answer":128}` |
+| `verse` | `before`, `answer` (una sola palabra), `after`; alguno de los extremos puede ser `""` | `{"type":"verse","before":"Sueles dejarme","answer":"solo","after":"en la oscuridad"}` |
+| `lyrics` | `verses`, 3 o más (conviene 5 o 6), en orden correcto; lo que va en `[corchetes]` se ve borroso | `{"type":"lyrics","verses":["Uno","Tus ropas [caen lentamente]","Tres"]}` |
+| `sameScale` | `options` y `answer`: IDs de canción de iTunes (`search` los muestra); `answer` dentro de `options` y sin la canción del puzzle, que va de referencia | `{"type":"sameScale","options":[101,102,103],"answer":[101,103]}` |
+| `key` | `tonic` (`La`, `Sib`, `Fa#`) y `mode` (`major` o `minor`); el relativo también vale | `{"type":"key","tonic":"La","mode":"minor"}` |
+| `firstSong` | opcional `songs` (2 canciones); sin eso se sortean del catálogo | `{"type":"firstSong"}` |
+
+Sobre los datos:
+- **No inventarlos.** BPM, tonalidad, trivia y cuáles son de la misma escala los aporta el usuario; si no los tiene, dejar que se sorteen otros.
+- **Letras:** pedir pocos versos y no copiarlos de memoria; los versos los escribe el usuario.
+- Los IDs de `sameScale` se buscan con `search`; ninguno puede ser la canción del puzzle.
 
 ## Cosas a saber
 

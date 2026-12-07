@@ -31,7 +31,7 @@ class Build(unittest.TestCase):
             if "disc" in tipos:
                 self.assertEqual(tipos[0], "disc")
             vistos.update(tipos)
-        self.assertEqual(vistos, {"disc", "year", "trackNumber", "arrange", "anotherSong"})
+        self.assertEqual(vistos, {"disc", "year", "trackNumber", "arrange", "anotherSong"})  # sin años propios no hay firstSong
 
     def test_respuestas(self):
         todos = {}
@@ -106,6 +106,94 @@ class DiscosDeItunes(unittest.TestCase):
         ]
         discos = puzzle.studio_like(results, "Ella")
         self.assertEqual([(d["itunesId"], d["title"], d["year"]) for d in discos], [(1, "SOUR", 2021), (3, "GUTS", 2023), (8, "Nuevo", 2026)])
+
+
+# canciones con año propio: así hay dos años distintos para "cuál salió primero"
+YEARS = [{"band": "La Banda", "itunesArtistId": 1, "albums": [
+    {"itunesId": 100 + i, "title": f"Disco {i}", "year": 1980 + i, "songs": [f"Tema {i}"]} for i in range(8)]}]
+
+
+class Desafios(unittest.TestCase):
+    def test_cual_salio_primero_se_sortea_si_el_catalogo_alcanza(self):
+        vistos = set()
+        for seed in range(80):
+            vistos.update(c["type"] for c in build(catalog=YEARS, seed=seed)[0]["puzzles"])
+        self.assertIn("firstSong", vistos)
+        for seed in range(30):
+            self.assertNotIn("firstSong", [c["type"] for c in build(seed=seed)[0]["puzzles"]])  # todas con el mismo año
+
+    def test_cual_salio_primero_necesita_la_banda_en_el_catalogo(self):
+        for seed in range(30):
+            tipos = [c["type"] for c in build(catalog=[], seed=seed)[0]["puzzles"]]
+            self.assertNotIn("firstSong", tipos)
+
+    def test_los_que_trae_el_usuario_entran_y_el_resto_se_sortea(self):
+        extra = [{"type": "bpm", "answer": 128}]
+        for seed in range(20):
+            tipos = [c["type"] for c in build(extra=extra, seed=seed)[0]["puzzles"]]
+            self.assertEqual(len(tipos), 3)
+            self.assertEqual(tipos.count("bpm"), 1)
+            self.assertEqual(len(set(tipos)), 3)
+
+    def test_un_tipo_que_trae_el_usuario_no_se_sortea_de_nuevo(self):
+        extra = [{"type": "year", "answer": 1990, "margin": 3}]
+        for seed in range(30):
+            años = [c for c in build(extra=extra, seed=seed)[0]["puzzles"] if c["type"] == "year"]
+            self.assertEqual(años, extra)
+
+    def test_con_tres_propios_no_se_sortea_nada(self):
+        extra = [{"type": "bpm", "answer": 90}, {"type": "key", "tonic": "Sib", "mode": "major"}, {"type": "singer", "answer": "A", "options": ["A", "B"]}]
+        self.assertEqual(build(extra=extra)[0]["puzzles"], extra)
+
+    def test_disco_va_primero_aunque_el_usuario_lo_ponga_despues(self):
+        extra = [{"type": "bpm", "answer": 90}, {"type": "disc", "answer": 103, "options": [103, 100]}]
+        self.assertEqual(build(extra=extra)[0]["puzzles"][0]["type"], "disc")
+
+    def test_mas_de_tres_se_rechaza(self):
+        extra = [{"type": "bpm", "answer": 90}] * 4
+        with self.assertRaises(ValueError):
+            build(extra=extra)
+
+    def test_validacion_de_cada_tipo(self):
+        validos = [
+            {"type": "trivia", "question": "¿De dónde surgió?", "options": ["a", "b"], "answer": 1},
+            {"type": "trivia", "question": "q", "options": ["a", "b"], "answer": 0, "note": "n"},
+            {"type": "singer", "answer": "A", "options": ["A", "B"]},
+            {"type": "firstSong"},
+            {"type": "firstSong", "songs": ["Uno", "Dos"]},
+            {"type": "bpm", "answer": 128},
+            {"type": "bpm", "answer": 128, "margin": 10},
+            {"type": "verse", "before": "Sueles dejarme", "answer": "solo", "after": "en la oscuridad"},
+            {"type": "verse", "before": "", "answer": "solo", "after": "x"},
+            {"type": "lyrics", "verses": ["a", "b", "c [d]"]},
+            {"type": "sameScale", "options": [101, 102, 103], "answer": [101]},
+            {"type": "key", "tonic": "La", "mode": "minor"},
+            {"type": "key", "tonic": "Sib", "mode": "major"},
+        ]
+        for challenge in validos:
+            self.assertEqual(puzzle.check_challenge(challenge, 7), challenge)
+        invalidos = [
+            {"type": "inventado"},
+            {"type": "trivia", "question": "q", "options": ["a"], "answer": 0},
+            {"type": "trivia", "question": "q", "options": ["a", "b"], "answer": 2},
+            {"type": "trivia", "options": ["a", "b"], "answer": 0},
+            {"type": "singer", "answer": "C", "options": ["A", "B"]},
+            {"type": "firstSong", "songs": ["Uno"]},
+            {"type": "bpm", "answer": 0},
+            {"type": "bpm", "answer": "rápido"},
+            {"type": "verse", "before": "x", "answer": "", "after": "y"},
+            {"type": "verse", "before": "x", "answer": "dos palabras", "after": "y"},
+            {"type": "lyrics", "verses": ["a", "b"]},
+            {"type": "lyrics", "verses": ["a", "", "c"]},
+            {"type": "sameScale", "options": [101, 102], "answer": [103]},
+            {"type": "sameScale", "options": [101, 102], "answer": []},
+            {"type": "sameScale", "options": [7, 102], "answer": [102]},  # la que se juega va de referencia
+            {"type": "key", "tonic": "Xi", "mode": "minor"},
+            {"type": "key", "tonic": "La", "mode": "dorian"},
+        ]
+        for challenge in invalidos:
+            with self.assertRaises(ValueError, msg=str(challenge)):
+                puzzle.check_challenge(challenge, 7)
 
 
 class Numero(unittest.TestCase):

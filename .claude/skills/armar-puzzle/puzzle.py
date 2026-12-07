@@ -3,7 +3,7 @@
 
   python3 puzzle.py search "soda stereo persiana americana"
   python3 puzzle.py add TRACK_ID --clip 22-23 --clip 22-25 --clip 22-28 --clip 15-30 \
-      --hint "..." --hint "..." --hint "..." [--date AAAA-MM-DD] [--dry-run]
+      --hint "..." --hint "..." --hint "..." [--challenge JSON]... [--date AAAA-MM-DD] [--dry-run]
 """
 import argparse, json, random, re, sys, unicodedata, urllib.parse, urllib.request
 from datetime import date, timedelta
@@ -55,7 +55,71 @@ def itunes_albums(artist_id, artist_name):
     return studio_like(itunes("lookup", id=artist_id, entity="album", limit=200), artist_name)
 
 
-def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itunes_albums, year=None):
+NOTE = re.compile(r"^(do|re|mi|fa|sol|la|si)[#♯b♭]?$", re.I)
+MAX_CHALLENGES = 3
+
+
+def check_challenge(c, track_id):
+    """Valida un desafío que trae el usuario, con las mismas reglas que lee la app. Devuelve el desafío o lanza ValueError."""
+    fail = lambda why: ValueError(f"desafío {c.get('type')}: {why}")
+    text = lambda v: isinstance(v, str) and v.strip() != ""
+    kind = c.get("type")
+    if kind in ("year", "trackNumber") and isinstance(c.get("answer"), int):
+        return c
+    if kind == "anotherSong" and isinstance(c.get("answers", []), list):
+        return c
+    if kind in ("disc", "arrange") and isinstance(c.get("answer"), (int, list)):
+        return c
+    if kind == "trivia":
+        options = c.get("options")
+        if not text(c.get("question")) or not isinstance(options, list) or len(options) < 2 or not all(map(text, options)):
+            raise fail("hacen falta question y al menos 2 options de texto")
+        if not isinstance(c.get("answer"), int) or not 0 <= c["answer"] < len(options):
+            raise fail("answer es la posición de la respuesta en options")
+    elif kind == "singer":
+        options = c.get("options")
+        if not isinstance(options, list) or len(options) < 2 or c.get("answer") not in options:
+            raise fail("answer tiene que ser una de al menos 2 options")
+    elif kind == "firstSong":
+        songs = c.get("songs")
+        if songs is not None and not (isinstance(songs, list) and len(songs) == 2 and all(map(text, songs))):
+            raise fail("songs, si está, son exactamente 2 canciones")
+    elif kind == "bpm":
+        if not isinstance(c.get("answer"), int) or isinstance(c["answer"], bool) or c["answer"] <= 0:
+            raise fail("answer es un número de BPM positivo")
+    elif kind == "verse":
+        if not isinstance(c.get("before"), str) or not isinstance(c.get("after"), str) or not text(c.get("answer")) or len(c["answer"].split()) != 1:
+            raise fail("hacen falta before, after y una sola palabra en answer")
+    elif kind == "lyrics":
+        verses = c.get("verses")
+        if not isinstance(verses, list) or len(verses) < 3 or not all(map(text, verses)):
+            raise fail("hacen falta al menos 3 versos con texto")
+    elif kind == "sameScale":
+        options, answer = c.get("options"), c.get("answer")
+        if not isinstance(options, list) or not isinstance(answer, list) or not answer or not all(isinstance(i, int) for i in options + answer):
+            raise fail("options y answer son listas de IDs de canción, y answer no puede estar vacía")
+        if not set(answer) <= set(options):
+            raise fail("answer tiene que estar dentro de options")
+        if track_id in options:
+            raise fail("la canción del puzzle va de referencia: no puede estar en options")
+    elif kind == "key":
+        if not (isinstance(c.get("tonic"), str) and NOTE.match(c["tonic"].strip())) or c.get("mode") not in ("major", "minor"):
+            raise fail("tonic es una nota (La, Sib, Fa#) y mode es major o minor")
+    else:
+        raise ValueError(f"tipo de desafío desconocido: {kind}")
+    return c
+
+
+def can_compare_years(artist, song):
+    """¿Alcanza el catálogo para "cuál salió primero"? Hacen falta canciones de la banda con dos años distintos."""
+    first = {}
+    for album in artist["albums"]:
+        for name in album.get("songs", []):
+            first[key(name)] = min(album["year"], first.get(key(name), album["year"]))
+    return len({year for name, year in first.items() if name != key(song)}) >= 2
+
+
+def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itunes_albums, year=None, extra=()):
     """Devuelve (puzzle, avisos). Lanza ValueError si los datos no sirven."""
     if len(clips) != CLIPS:
         raise ValueError(f"hacen falta exactamente {CLIPS} clips")
@@ -109,11 +173,20 @@ def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itune
             pairs = sorted([(release, album_id)] + [(y, by_year[y]) for y in chosen])
             return {"type": "arrange", "answer": [i for _, i in pairs]}
         options["arrange"] = arrange
-    if len(options) < 3:
-        raise ValueError("no hay datos para armar 3 desafíos")
+    if artist and can_compare_years(artist, song):
+        options["firstSong"] = lambda: {"type": "firstSong"}
 
-    kinds = rng.sample(sorted(options), 3)
-    kinds.sort(key=lambda kind: kind != "disc")  # disco primero: los otros muestran la tapa
+    # los que trae el usuario van tal cual; el resto se sortea entre los tipos que no trajo
+    provided = [check_challenge(c, track["trackId"]) for c in extra]
+    if len(provided) > MAX_CHALLENGES:
+        raise ValueError(f"son {MAX_CHALLENGES} desafíos como mucho")
+    for c in provided:
+        options.pop(c["type"], None)
+    missing = MAX_CHALLENGES - len(provided)
+    if len(options) < missing:
+        raise ValueError(f"no hay datos para armar {MAX_CHALLENGES} desafíos")
+    chosen = provided + [options[kind]() for kind in rng.sample(sorted(options), missing)]
+    chosen.sort(key=lambda c: c["type"] != "disc")  # disco primero: los otros muestran la tapa
     whole = lambda n: int(n) if n == int(n) else n
     return {
         "id": f"{kebab(song)}-{kebab(band).replace('-', '')}",
@@ -122,7 +195,7 @@ def build(track, catalog, existing, clips, hints, rng=random, fetch_albums=itune
         "band": band,
         "song": song,
         "hints": hints,
-        "puzzles": [options[kind]() for kind in kinds],
+        "puzzles": chosen,
     }, warnings
 
 
@@ -183,6 +256,16 @@ def clip_range(text):
     return start, end
 
 
+def parse_challenge(text):
+    try:
+        challenge = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"--challenge no es JSON válido: {error}")
+    if not isinstance(challenge, dict):
+        raise ValueError("--challenge tiene que ser un objeto JSON")
+    return challenge
+
+
 def search(query):
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     studio = {a["itunesId"]: a["year"] for artist in catalog for a in artist["albums"]}
@@ -205,6 +288,8 @@ def main():
     add.add_argument("--clip", type=clip_range, action="append", default=[], dest="clips", help="inicio-fin; repetir 4 veces")
     add.add_argument("--hint", action="append", default=[], dest="hints")
     add.add_argument("--year", type=int, help="año original del disco, si iTunes da el de una reedición")
+    add.add_argument("--challenge", action="append", default=[], metavar="JSON",
+                     help='un desafío con sus datos, por ejemplo \'{"type":"bpm","answer":128}\'; repetir hasta 3. Los que falten se sortean')
     add.add_argument("--date", help="día en que se juega (AAAA-MM-DD); por defecto, el primero libre desde hoy")
     add.add_argument("--file", type=Path, default=PUZZLES)
     add.add_argument("--schedule", type=Path, default=SCHEDULE)
@@ -218,7 +303,8 @@ def main():
     try:
         puzzle, warnings = build(track, json.loads(CATALOG.read_text(encoding="utf-8")),
                                  json.loads(args.file.read_text(encoding="utf-8")),
-                                 clips=args.clips, hints=args.hints, year=args.year)
+                                 clips=args.clips, hints=args.hints, year=args.year,
+                                 extra=[parse_challenge(text) for text in args.challenge])
         plan = json.loads(args.schedule.read_text(encoding="utf-8"))
         day = args.date or next_free(plan, date.today())
         if date.fromisoformat(day).isoformat() != day or day in plan:
