@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, parseVerse, plainVerse, scoreBpm, scoreLyrics, scoreTrack, scoreYear, shareText } from './game'
+import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, parseVerse, plainVerse, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, shareText } from './game'
 
 describe('isSame', () => {
   test('ignora tildes, mayúsculas y puntuación', () => {
@@ -159,5 +159,21 @@ describe('versos', () => {
   })
   test('scoreLyrics ignora los corchetes y no distingue versos repetidos', () => {
     expect(scoreLyrics(['x [y]', 'z', 'x y'], ['x y', 'z', 'x [y]']).mark).toBe('✅')
+  })
+})
+
+describe('scoreSameScale', () => {
+  const answer = [1, 2]
+  test('elegir justo las correctas vale todo', () => {
+    expect(scoreSameScale([2, 1], answer)).toEqual({ points: 20, max: 20, mark: '✅' })
+  })
+  test('cada acierto suma su parte y cada error resta una', () => {
+    expect(scoreSameScale([1], answer)).toEqual({ points: 10, max: 20, mark: '🟨' })
+    expect(scoreSameScale([1, 3], answer)).toEqual({ points: 0, max: 20, mark: '❌' })
+    expect(scoreSameScale([1, 2, 3], answer)).toEqual({ points: 10, max: 20, mark: '🟨' })
+  })
+  test('no baja de 0, y no elegir nada tampoco suma', () => {
+    expect(scoreSameScale([3, 4, 5], answer).points).toBe(0)
+    expect(scoreSameScale([], answer)).toEqual({ points: 0, max: 20, mark: '❌' })
   })
 })

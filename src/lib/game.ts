@@ -14,6 +14,8 @@ export type Challenge =
   /** IDs de disco, del más viejo al más nuevo */
   | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
+  /** options y answer son IDs de canción de iTunes (trackId), sin la que se juega, que va de referencia: answer son las de su misma escala */
+  | { type: 'sameScale'; options: number[]; answer: number[] }
   /** Versos consecutivos, en el orden correcto; lo que va entre [corchetes] se muestra borroso. Se presentan desordenados */
   | { type: 'lyrics'; verses: string[] }
   /** Un verso con una palabra tapada: `before` y `after` rodean el hueco (cualquiera puede ser vacío) */
@@ -118,6 +120,14 @@ export function scoreLyrics(order: string[], verses: string[]): Score {
   const right = verses.filter((verse, i) => plainVerse(verse) === plainVerse(order[i])).length
   const points = Math.round((CHALLENGE_MAX * right) / verses.length)
   return { points, max: CHALLENGE_MAX, mark: right === verses.length ? '✅' : points ? '🟨' : '❌' }
+}
+
+/** Cada correcta elegida suma su parte y cada elegida de más resta una; no baja de 0 */
+export function scoreSameScale(picked: number[], answer: number[]): Score {
+  const hits = picked.filter((id) => answer.includes(id)).length
+  const wrong = picked.length - hits
+  const points = Math.round((CHALLENGE_MAX * Math.max(0, hits - wrong)) / answer.length)
+  return { points, max: CHALLENGE_MAX, mark: hits === answer.length && !wrong ? '✅' : points ? '🟨' : '❌' }
 }
 
 export function scoreTrack(guess: number, answer: number): Score {

@@ -1,4 +1,4 @@
-import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreBpm, scoreLyrics, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
@@ -10,13 +10,14 @@ import { FirstSong } from './FirstSong'
 import { HintText } from './HintText'
 import { DiscPicker } from './DiscPicker'
 import { Lyrics } from './Lyrics'
+import { SameScale } from './SameScale'
 import { Verse } from './Verse'
 import { OtherSong } from './OtherSong'
 import { Sleeve } from './Sleeve'
 import { TrackPlacer } from './TrackPlacer'
 import { YearPicker } from './YearPicker'
 
-type Props = Pick<Loaded, 'puzzle' | 'catalog' | 'album' | 'albums' | 'albumSongs'> & {
+type Props = Pick<Loaded, 'puzzle' | 'catalog' | 'album' | 'albums' | 'albumSongs' | 'tracks' | 'previewUrl'> & {
   challenge: Challenge
   /** false mientras falte adivinar el disco: ni tapa ni nombre */
   revealAlbum: boolean
@@ -25,7 +26,7 @@ type Props = Pick<Loaded, 'puzzle' | 'catalog' | 'album' | 'albums' | 'albumSong
 
 const STAMPS = { '✅': '¡Bien!', '🟨': '¡Casi!', '❌': 'No' }
 
-export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, albums, albumSongs, onDone }: Props) {
+export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, albums, albumSongs, tracks, previewUrl, onDone }: Props) {
   function done(emoji: string, { points, max, mark }: Score, detail: Rich, order?: number[]) {
     onDone({ emoji, mark, points, max }, { stamp: STAMPS[mark], detail, order })
   }
@@ -74,6 +75,22 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
           }} />
       )
+    case 'sameScale': {
+      if (challenge.options.some((id) => !tracks[id]))
+        return (
+          <div className="foot actions">
+            <button onClick={() => onDone(null, { stamp: 'Salteado', detail: ['No se pudieron obtener las canciones: este desafío no cuenta.'] })}>Saltear</button>
+          </div>
+        )
+      return (
+        <SameScale song={puzzle.song} album={revealAlbum ? album : null} previewUrl={previewUrl} options={challenge.options} tracks={tracks}
+          onAnswer={(picked) => {
+            const names = challenge.answer.map((id) => tracks[id]?.title).filter((title) => title !== undefined)
+            const detail: Rich = ['En su misma escala: ', ...names.flatMap((name, i) => (i ? [', ', strong(name)] : [strong(name)])), '.']
+            done('🎼', scoreSameScale(picked, challenge.answer), detail)
+          }} />
+      )
+    }
     case 'lyrics':
       return (
         <Lyrics verses={challenge.verses}

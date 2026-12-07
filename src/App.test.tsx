@@ -33,6 +33,19 @@ class FakeAudioContext {
   createBufferSource = () => (lastSource = { connect: vi.fn(), start, stop, buffer: null, onended: null } as FakeSource)
 }
 
+// las vistas previas de la escala suenan con un <audio>, que jsdom no reproduce
+const played: string[] = []
+const paused = vi.fn()
+class FakeAudio {
+  src: string
+  constructor(src: string) {
+    this.src = src
+  }
+  onended: (() => void) | null = null
+  play = async () => void played.push(this.src)
+  pause = () => paused()
+}
+
 const collection = (id: number, name: string) => ({
   wrapperType: 'collection',
   collectionId: id,
@@ -48,6 +61,11 @@ const track = {
 
 function itunes(url: string) {
   if (url.includes('entity=song')) return [collection(20, 'Signos'), { wrapperType: 'track', trackName: 'Prófugos' }]
+  if (url.includes('id=101,102,103&'))
+    return [101, 102, 103].map((id) => ({
+      wrapperType: 'track', trackId: id, trackName: `Tema ${id}`, previewUrl: `https://preview/${id}`, collectionName: `Disco ${id}`,
+      artworkUrl100: `https://covers/t${id}/100x100bb.jpg`,
+    }))
   if (url.includes('id=10&')) return [track]
   if (url.includes('id=1,20&')) return [collection(1, 'Soda Stereo'), collection(20, 'Signos')]
   return []
@@ -71,6 +89,7 @@ beforeEach(() => {
   others = []
   plan = { '2000-01-01': 'x' }
   vi.stubGlobal('AudioContext', FakeAudioContext)
+  vi.stubGlobal('Audio', FakeAudio)
   vi.stubGlobal('fetch', async (url: string) => {
     const body = url.endsWith('puzzles.json') ? [served, ...others] : url.endsWith('catalog.json') ? catalog : url.endsWith('schedule.json') ? plan : { results: itunes(url) }
     return { ok: true, json: async () => body, arrayBuffer: async () => new ArrayBuffer(0) }
@@ -1098,5 +1117,77 @@ describe('ordenar letras', () => {
     expect(document.querySelector('.verses .blur')).toBeNull()
     await click('Continuar')
     expect((await screen.findByTestId('share')).textContent).toMatch(/📜 (🟨|❌)/)
+  })
+})
+
+describe('misma escala', () => {
+  const scale = { type: 'sameScale' as const, options: [101, 102, 103], answer: [101, 103] }
+  const tile = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name}`) })
+  beforeEach(() => {
+    played.length = 0
+    paused.mockClear()
+  })
+
+  test('muestra la canción que se juega y las demás, cada una con su tapa y su nombre', async () => {
+    await toChallenge(scale)
+    expect(await screen.findByRole('heading', { name: '¿Cuáles están en la misma escala?' })).toBeTruthy()
+    for (const id of [101, 102, 103]) {
+      expect(tile(`Tema ${id}`)).toBeTruthy()
+      expect(document.querySelector(`img[src="https://covers/t${id}/600x600bb.jpg"]`)).toBeTruthy()
+    }
+    // la que se juega es la referencia: no se elige
+    expect(document.querySelector('.reference span')?.textContent).toBe('Persiana Americana')
+    expect(screen.queryByRole('button', { name: /^Persiana Americana/ })).toBeNull()
+  })
+
+  test('cada una tiene su botón para escuchar la vista previa, de a una por vez', async () => {
+    await toChallenge(scale)
+    await click('Escuchar Tema 101')
+    await click('Escuchar Tema 102')
+    expect(played).toEqual(['https://preview/101', 'https://preview/102'])
+    expect(paused).toHaveBeenCalled()
+    await click('Escuchar Persiana Americana')
+    expect(played.at(-1)).toBe('https://preview')
+  })
+
+  test('mientras falte el disco la tapa de la que se juega no se ve', async () => {
+    served = { ...puzzle, puzzles: [scale, { type: 'disc', answer: 20, options: [1, 20] }] }
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    await screen.findByRole('heading', { name: '¿Cuáles están en la misma escala?' })
+    expect(document.querySelector('img[src="https://covers/20/600x600bb.jpg"]')).toBeNull()
+  })
+
+  test('elegir justo las correctas suma 20 y las nombra', async () => {
+    await toChallenge(scale)
+    await click('Tema 101')
+    await click('Tema 103')
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(highlighted()).toEqual(['Tema 101', 'Tema 103'])
+  })
+
+  test('una correcta de dos suma la mitad; se cuenta con 🎼', async () => {
+    await toChallenge(scale)
+    await click('Tema 101')
+    await click('Responder')
+    expect(await screen.findByText('¡Casi!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 10')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('🎼 🟨')
+  })
+
+  test('sin elegir ninguna no se puede responder', async () => {
+    await toChallenge(scale)
+    await screen.findByRole('heading', { name: '¿Cuáles están en la misma escala?' })
+    expect((screen.getByRole('button', { name: 'Responder' }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  test('si iTunes no devuelve alguna, se saltea y no cuenta', async () => {
+    await toChallenge({ ...scale, options: [101, 102, 999] })
+    await click('Saltear')
+    expect(await screen.findByText('Salteado')).toBeTruthy()
   })
 })

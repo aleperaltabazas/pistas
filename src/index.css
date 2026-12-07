@@ -180,6 +180,14 @@ ol button { width: 100%; display: flex; align-items: center; gap: 10px; text-ali
 .blur { filter: blur(5px); user-select: none; }
 .verses { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; text-align: center; font-size: 15px; }
 .verses li { padding: 8px 10px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
+.scale { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.scale li { position: relative; }
+.scale .tile { width: 100%; height: 100%; display: grid; gap: 4px; align-content: start; padding: 4px; font-size: 12px; line-height: 1.2; font-weight: 700; text-align: center; }
+div.tile { background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
+.scale img, .scale .unknown { width: 100%; aspect-ratio: 1; }
+.scale .unknown { display: grid; place-items: center; background: var(--ink); color: var(--on); font: 48px var(--display); }
+.scale .reference { grid-column: 1 / -1; width: 50%; justify-self: center; }
+.listen { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 16px; box-shadow: 2px 2px 0 var(--ink); }
 .order li { position: relative; }
 .order.sorting li { transition: transform 180ms var(--rebote); }
 .order.sorting li.lifted { z-index: 2; transition: scale 120ms; }

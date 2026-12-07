@@ -3,8 +3,13 @@ import { get } from './http'
 
 export type Album = { title: string; cover: string }
 
+/** Una canción para mostrar con su tapa y escuchar su vista previa */
+export type Track = { title: string; cover: string; preview: string }
+
 export type ResolvedSource = {
   audioUrl: string
+  /** Canciones por ID, para los desafíos que las muestran; las que no se encuentran faltan */
+  tracks: (ids: number[]) => Promise<Record<number, Track>>
   /** Disco de la canción */
   album: Album & { trackCount: number }
   /** Otros temas del disco; vacío si la fuente no los conoce */
@@ -15,6 +20,7 @@ export type ResolvedSource = {
 
 type ItunesResult = {
   wrapperType?: string
+  trackId?: number
   trackName?: string
   previewUrl?: string
   collectionId?: number
@@ -43,11 +49,22 @@ async function itunesAlbums(ids: number[]) {
   return Object.fromEntries(found)
 }
 
+async function itunesTracks(ids: number[]): Promise<Record<number, Track>> {
+  if (!ids.length) return {}
+  const results = await lookup(`id=${ids.join(',')}`)
+  return Object.fromEntries(
+    results
+      .filter((r) => r.wrapperType === 'track' && r.previewUrl && r.artworkUrl100)
+      .map((r) => [r.trackId!, { title: r.trackName!, cover: toAlbum(r).cover, preview: r.previewUrl! }]),
+  )
+}
+
 async function itunes(id: number): Promise<ResolvedSource> {
   const [track] = await lookup(`id=${id}`)
   if (!track?.previewUrl) throw new Error(`iTunes no tiene preview para ${id}`)
   return {
     audioUrl: track.previewUrl,
+    tracks: itunesTracks,
     album: { ...toAlbum(track), trackCount: track.trackCount! },
     albumSongs: async (current) => {
       const results = await lookup(`id=${track.collectionId}&entity=song`)

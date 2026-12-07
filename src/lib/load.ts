@@ -4,7 +4,7 @@ import { resolveClips, type Puzzle } from './game'
 import { get } from './http'
 import { clearProgress } from './progress'
 import { dateKey, numbering, pickPuzzle, type Schedule } from './schedule'
-import { resolveSource, type Album, type ResolvedSource } from './source'
+import { resolveSource, type Album, type ResolvedSource, type Track } from './source'
 
 export type Player = {
   /** Cuántos clips tiene el puzzle */
@@ -24,6 +24,10 @@ export type Loaded = {
   album: ResolvedSource['album']
   albums: Record<number, Album>
   albumSongs: string[]
+  /** Canciones de los desafíos de escala, con su vista previa */
+  tracks: Record<number, Track>
+  /** Vista previa de la canción que se juega */
+  previewUrl: string
 }
 
 async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
@@ -75,7 +79,10 @@ export async function loadGame(number: number): Promise<Loaded> {
   const albumSongs = await source.albumSongs(puzzle.song).catch(() => [])
   const ids = puzzle.puzzles.flatMap((c) => (c.type === 'disc' ? c.options : c.type === 'arrange' ? c.answer : []))
   const albums = await source.albums([...new Set(ids)])
+  // Si iTunes no las devuelve el juego sigue; solo se saltea ese desafío
+  const trackIds = puzzle.puzzles.flatMap((c) => (c.type === 'sameScale' ? c.options : []))
+  const tracks = await source.tracks([...new Set(trackIds)]).catch(() => ({}))
   // Sin catálogo se puede escribir la respuesta igual, solo que sin sugerencias
   const catalog: Catalog = await get(`${import.meta.env.BASE_URL}catalog.json`).then((r) => r.json()).catch(() => [])
-  return { puzzle, number: numbers[puzzle.id], archive: pastPuzzles(puzzles, schedule, today), today, catalog, player, album: source.album, albums, albumSongs }
+  return { puzzle, number: numbers[puzzle.id], archive: pastPuzzles(puzzles, schedule, today), today, catalog, player, album: source.album, albums, albumSongs, tracks, previewUrl: source.audioUrl }
 }
