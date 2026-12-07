@@ -5,6 +5,7 @@ import type { Feedback } from '../lib/progress'
 import { strong, type Rich } from '../lib/text'
 import { Arrange } from './Arrange'
 import { Choices } from './Choices'
+import { FirstSong } from './FirstSong'
 import { HintText } from './HintText'
 import { DiscPicker } from './DiscPicker'
 import { OtherSong } from './OtherSong'
@@ -70,6 +71,8 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
           }} />
       )
+    case 'firstSong':
+      return <FirstSong catalog={catalog} band={puzzle.band} song={puzzle.song} songs={challenge.songs} onDone={onDone} />
     case 'singer':
       return (
         <Choices title={<>¿Quién canta {puzzle.song}?</>} options={challenge.options}

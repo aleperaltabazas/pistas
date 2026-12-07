@@ -57,14 +57,16 @@ let served: Puzzle
 let others: Puzzle[]
 let plan: Record<string, string>
 
-const catalog = [
+const baseCatalog = [
   { band: 'Soda Stereo', itunesArtistId: 1, albums: [{ itunesId: 20, title: 'Signos', year: 1986, songs: ['Persiana Americana', 'Prófugos'] }] },
   { band: 'Virus', itunesArtistId: 2, albums: [{ itunesId: 30, title: 'Locura', year: 1985, songs: ['Pronta Entrega', 'Prófugos'] }] },
 ]
+let catalog = baseCatalog
 
 beforeEach(() => {
   // salvo en las pruebas de las reglas, quien juega ya las vio
   localStorage.setItem('pistas:reglas-vistas', '1')
+  catalog = baseCatalog
   served = puzzle
   others = []
   plan = { '2000-01-01': 'x' }
@@ -910,5 +912,64 @@ describe('quién la canta', () => {
     expect(highlighted()).toEqual(['Gustavo Cerati'])
     await click('Continuar')
     expect((await screen.findByTestId('share')).textContent).toContain('🎤 ❌')
+  })
+})
+
+describe('cuál salió primero', () => {
+  const withYears = [
+    {
+      band: 'Soda Stereo', itunesArtistId: 1,
+      albums: [
+        { itunesId: 20, title: 'Signos', year: 1986, songs: ['Persiana Americana', 'Prófugos'] },
+        { itunesId: 21, title: 'Canción Animal', year: 1990, songs: ['De música ligera'] },
+        { itunesId: 22, title: 'Dynamo', year: 1992, songs: ['Primavera 0'] },
+      ],
+    },
+  ]
+  beforeEach(() => {
+    catalog = withYears
+  })
+
+  test('con las canciones indicadas pregunta cuál salió primero', async () => {
+    await toChallenge({ type: 'firstSong', songs: ['Prófugos', 'De música ligera'] })
+    expect(await screen.findByRole('heading', { name: '¿Cuál salió primero?' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Prófugos' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'De música ligera' })).toBeTruthy()
+  })
+
+  test('acertar suma 20 y muestra los años', async () => {
+    await toChallenge({ type: 'firstSong', songs: ['De música ligera', 'Prófugos'] })
+    await click('Prófugos')
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('Prófugos salió en 1986; De música ligera, en 1990.')
+  })
+
+  test('errar no suma; se cuenta con ⏳', async () => {
+    await toChallenge({ type: 'firstSong', songs: ['De música ligera', 'Prófugos'] })
+    await click('De música ligera')
+    await click('Responder')
+    expect(await screen.findByText('No')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 0')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('⏳ ❌')
+  })
+
+  test('sin canciones indicadas las sortea del catálogo, sin la del puzzle', async () => {
+    await toChallenge({ type: 'firstSong' })
+    await screen.findByRole('heading', { name: '¿Cuál salió primero?' })
+    const options = screen.getAllByRole('button').map((b) => b.textContent).filter((t) => ['Prófugos', 'De música ligera', 'Primavera 0'].includes(t!))
+    expect(options).toHaveLength(2)
+    expect(screen.queryByRole('button', { name: 'Persiana Americana' })).toBeNull()
+  })
+
+  test('si no se puede armar el par, se saltea y no cuenta', async () => {
+    catalog = []
+    await toChallenge({ type: 'firstSong', songs: ['Prófugos', 'De música ligera'] })
+    await click('Saltear')
+    expect(await screen.findByText('Salteado')).toBeTruthy()
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).not.toContain('⏳')
   })
 })

@@ -48,6 +48,25 @@ export function otherSongOptions(catalog: Catalog, band: string, albumSongs: str
   return sorted([...artist.flatMap(songsOf), ...albumSongs]).filter((song) => !isSame(song, current))
 }
 
+/** Año del disco de la banda donde sale la canción; el más antiguo si está en varios */
+export function songYear(catalog: Catalog, band: string, song: string) {
+  const years = catalog
+    .filter((artist) => isSame(artist.band, band))
+    .flatMap((artist) => artist.albums.filter((album) => album.songs.some((other) => isSame(other, song))).map((album) => album.year))
+  return years.length ? Math.min(...years) : undefined
+}
+
+/** Dos canciones de la banda, de años distintos y sin la del puzzle; nada si el catálogo no alcanza */
+export function pickByYear(catalog: Catalog, band: string, current: string): [string, string] | undefined {
+  const songs = sorted(catalog.filter((artist) => isSame(artist.band, band)).flatMap(songsOf)).filter((song) => !isSame(song, current))
+  const first = songs[Math.floor(Math.random() * songs.length)]
+  if (first === undefined) return undefined
+  const year = songYear(catalog, band, first)
+  const others = songs.filter((song) => songYear(catalog, band, song) !== year)
+  const second = others[Math.floor(Math.random() * others.length)]
+  return second === undefined ? undefined : [first, second]
+}
+
 export function search(options: string[], query: string) {
   const key = normalize(query)
   if (!key) return options

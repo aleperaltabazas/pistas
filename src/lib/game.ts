@@ -14,6 +14,8 @@ export type Challenge =
   /** IDs de disco, del más viejo al más nuevo */
   | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
+  /** Cuál de dos canciones de la banda salió primero; los años salen del catálogo. Sin `songs` se sortean */
+  | { type: 'firstSong'; songs?: [string, string] }
   /** answer es una de las options: quién canta la canción del puzzle */
   | { type: 'singer'; answer: string; options: string[] }
   /** question admite Markdown dentro de la línea; answer es la posición en options; note aclara después */
