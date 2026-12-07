@@ -30,8 +30,7 @@ export function KeyPicker({ album, previewUrl, onAnswer }: Props) {
 
   return (
     <>
-      <h2>¿En qué escala está?</h2>
-      <p className="soft">Escuchá la canción, probá notas hasta que una encaje y confirmala.</p>
+      <h2 className="center">¿En qué escala está?</h2>
       <PreviewCover album={album} previewUrl={previewUrl} preview={preview} />
       <div className="modes">
         {MODES.map(([value, label]) => (
@@ -40,9 +39,10 @@ export function KeyPicker({ album, previewUrl, onAnswer }: Props) {
           </button>
         ))}
       </div>
-      <div className="notes">
+      {/* una escala vertical, como un teclado de costado: los sostenidos son las teclas negras */}
+      <div className="notes" role="group" aria-label="Notas">
         {NOTES.map((label, i) => (
-          <button key={label} type="button" aria-pressed={note === i} onClick={() => pick(i, mode)}>
+          <button key={label} type="button" className={label.includes('#') ? 'sharp' : undefined} aria-pressed={note === i} onClick={() => pick(i, mode)}>
             {label}
           </button>
         ))}

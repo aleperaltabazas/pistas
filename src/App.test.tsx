@@ -1330,6 +1330,24 @@ describe('adivinar la escala', () => {
     expect(document.querySelector('img[src="https://covers/20/600x600bb.jpg"]')).toBeTruthy()
   })
 
+  test('las notas van en una escala vertical, de Do arriba a Si abajo, con los sostenidos como teclas negras', async () => {
+    await toChallenge(key)
+    await screen.findByRole('heading', { name: heading })
+    const notes = document.querySelector('.notes')!
+    expect(notes.getAttribute('role')).toBe('group')
+    const buttons = [...notes.querySelectorAll('button')]
+    expect(buttons[0].textContent).toBe('Do')
+    expect(buttons.at(-1)!.textContent).toBe('Si')
+    expect(buttons.filter((b) => b.classList.contains('sharp')).map((b) => b.textContent)).toEqual(['Do#/Reb', 'Re#/Mib', 'Fa#/Solb', 'Sol#/Lab', 'La#/Sib'])
+  })
+
+  test('el título está centrado y no hay subtítulo', async () => {
+    await toChallenge(key)
+    const title = await screen.findByRole('heading', { name: heading })
+    expect(title.classList.contains('center')).toBe(true)
+    expect(screen.queryByText(/probá notas/)).toBeNull()
+  })
+
   test('tocar la tapa reproduce y pausa la vista previa', async () => {
     await toChallenge(key)
     await click('Escuchar la canción')

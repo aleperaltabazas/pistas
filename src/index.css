@@ -201,8 +201,10 @@ div.tile { background: var(--card); border: 1.5px solid var(--ink); border-radiu
 .tempo button { width: 48px; height: 48px; flex: none; font-size: 24px; }
 input[type='range'] { width: 100%; accent-color: var(--accent); }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.notes button { padding: 12px 2px; font-size: 14px; }
+.center { text-align: center; }
+.notes { width: min(100%, 300px); align-self: center; display: grid; gap: 3px; }
+.notes button { padding: 8px 14px; font-size: 14px; text-align: left; }
+.notes .sharp { width: 62%; justify-self: end; padding-block: 5px; background: var(--ink); color: var(--on); text-align: right; font-size: 12px; }
 .order li { position: relative; }
 .order.sorting li { transition: transform 180ms var(--rebote); }
 .order.sorting li.lifted { z-index: 2; transition: scale 120ms; }
