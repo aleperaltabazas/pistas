@@ -14,6 +14,8 @@ export type Challenge =
   /** IDs de disco, del más viejo al más nuevo */
   | { type: 'arrange'; answer: number[] }
   | { type: 'anotherSong'; answers: string[] }
+  /** Versos consecutivos, en el orden correcto; lo que va entre [corchetes] se muestra borroso. Se presentan desordenados */
+  | { type: 'lyrics'; verses: string[] }
   /** Un verso con una palabra tapada: `before` y `after` rodean el hueco (cualquiera puede ser vacío) */
   | { type: 'verse'; before: string; answer: string; after: string }
   /** Pulsos por minuto de la canción; margin es cuántos BPM pasada la tolerancia llega a 0 */
@@ -91,6 +93,31 @@ export function scoreBpm(guess: number, answer: number, margin = 20): Score & { 
   const diff = Math.abs(guess - answer)
   const points = Math.round((CHALLENGE_MAX * Math.max(0, margin - Math.max(0, diff - BPM_TOLERANCE))) / margin)
   return { points, max: CHALLENGE_MAX, mark: diff <= BPM_TOLERANCE ? '✅' : points ? '🟨' : '❌', diff }
+}
+
+export type VersePart = { text: string; blurred: boolean }
+
+/** Lo que va entre corchetes se muestra borroso: "Tus ropas [caen lentamente]". Un corchete sin cierre queda como texto. */
+export function parseVerse(verse: string): VersePart[] {
+  const parts: VersePart[] = []
+  let last = 0
+  for (const match of verse.matchAll(/\[([^\]]*)\]/g)) {
+    if (match.index > last) parts.push({ text: verse.slice(last, match.index), blurred: false })
+    parts.push({ text: match[1], blurred: true })
+    last = match.index + match[0].length
+  }
+  if (last < verse.length) parts.push({ text: verse.slice(last), blurred: false })
+  return parts
+}
+
+/** El verso sin las marcas de lo borroso */
+export const plainVerse = (verse: string) => parseVerse(verse).map((part) => part.text).join('')
+
+/** Cada verso en su lugar vale lo mismo; versos iguales (un estribillo) se pueden intercambiar */
+export function scoreLyrics(order: string[], verses: string[]): Score {
+  const right = verses.filter((verse, i) => plainVerse(verse) === plainVerse(order[i])).length
+  const points = Math.round((CHALLENGE_MAX * right) / verses.length)
+  return { points, max: CHALLENGE_MAX, mark: right === verses.length ? '✅' : points ? '🟨' : '❌' }
 }
 
 export function scoreTrack(guess: number, answer: number): Score {

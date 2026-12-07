@@ -18,6 +18,7 @@ const EFFECTS: Record<ScreenType, Effect> = {
   firstSong: 'down',
   bpm: 'up',
   verse: 'zoom-in',
+  lyrics: 'down',
   result: 'zoom-out',
 }
 

@@ -1050,3 +1050,53 @@ describe('completar el verso', () => {
     expect((await screen.findByTestId('share')).textContent).toContain('✍️ ❌')
   })
 })
+
+describe('ordenar letras', () => {
+  const lyrics = { type: 'lyrics' as const, verses: ['Uno dos', 'Tres [cuatro cinco]', 'Seis siete', 'Ocho nueve'] }
+  const shown = () => [...document.querySelectorAll('.lines li > button > span:first-child')].map((el) => el.textContent)
+
+  // ordena tocando de a dos versos, como lo haría una persona
+  async function sortByTaps() {
+    for (let i = 0; i < lyrics.verses.length; i++) {
+      const want = lyrics.verses[i].replace(/[[\]]/g, '')
+      const at = shown().indexOf(want)
+      if (at === i) continue
+      const buttons = document.querySelectorAll('.lines li button')
+      await user.click(buttons[i])
+      await user.click(buttons[at])
+    }
+  }
+
+  test('muestra los versos desordenados, con lo marcado borroso y sin corchetes', async () => {
+    await toChallenge(lyrics)
+    expect(await screen.findByRole('heading', { name: 'Ordená los versos' })).toBeTruthy()
+    expect(shown().sort()).toEqual(['Ocho nueve', 'Seis siete', 'Tres cuatro cinco', 'Uno dos'])
+    expect(shown()).not.toEqual(['Uno dos', 'Tres cuatro cinco', 'Seis siete', 'Ocho nueve'])
+    expect([...document.querySelectorAll('.lines .blur')].map((b) => b.textContent)).toEqual(['cuatro cinco'])
+  })
+
+  test('ordenarlos bien suma 20 y muestra el orden', async () => {
+    await toChallenge(lyrics)
+    await screen.findByRole('heading', { name: 'Ordená los versos' })
+    await sortByTaps()
+    expect(shown()).toEqual(['Uno dos', 'Tres cuatro cinco', 'Seis siete', 'Ocho nueve'])
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+  })
+
+  test('errar muestra el orden correcto con todo a la vista; se cuenta con 📜', async () => {
+    await toChallenge({ type: 'lyrics', verses: ['a', 'b', 'c [d]'] })
+    await screen.findByRole('heading', { name: 'Ordená los versos' })
+    const first = shown()
+    // el desorden inicial nunca es el correcto
+    expect(first).not.toEqual(['a', 'b', 'c d'])
+    await click('Responder')
+    const mark = (await screen.findAllByText(/./, { selector: '.stamp' }))[0].textContent
+    expect(['¡Casi!', 'No']).toContain(mark)
+    expect([...document.querySelectorAll('.verses li')].map((li) => li.textContent)).toEqual(['a', 'b', 'c d'])
+    expect(document.querySelector('.verses .blur')).toBeNull()
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toMatch(/📜 (🟨|❌)/)
+  })
+})

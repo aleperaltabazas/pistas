@@ -1,4 +1,4 @@
-import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, scoreBpm, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreBpm, scoreLyrics, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
 import type { Feedback } from '../lib/progress'
@@ -9,6 +9,7 @@ import { Choices } from './Choices'
 import { FirstSong } from './FirstSong'
 import { HintText } from './HintText'
 import { DiscPicker } from './DiscPicker'
+import { Lyrics } from './Lyrics'
 import { Verse } from './Verse'
 import { OtherSong } from './OtherSong'
 import { Sleeve } from './Sleeve'
@@ -71,6 +72,18 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
           onAnswer={(i) => {
             const answer = challenge.options[challenge.answer]
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
+          }} />
+      )
+    case 'lyrics':
+      return (
+        <Lyrics verses={challenge.verses}
+          onAnswer={(order) => {
+            const score = scoreLyrics(order, challenge.verses)
+            const detail: Rich = score.mark === '✅' ? ['Ese era el orden.'] : ['Así iban:']
+            onDone(
+              { emoji: '📜', mark: score.mark, points: score.points, max: score.max },
+              { stamp: STAMPS[score.mark], detail, verses: score.mark === '✅' ? undefined : challenge.verses.map(plainVerse) },
+            )
           }} />
       )
     case 'verse': {

@@ -40,6 +40,7 @@ Cada desafío suma hasta 20 puntos (`CHALLENGE_MAX`); con 3 desafíos el puzzle 
 | `trackNumber` | exacto 20, a uno de distancia 10; se ubica la canción en la lista del disco |
 | `arrange` | 20, todo o nada; `answer` son IDs de disco, del más viejo al más nuevo |
 | `anotherSong` | 20 o 0; con `answers: []` se toman los temas del disco desde iTunes. La respuesta nombra 3 al azar. Se elige de un desplegable con todas las canciones de la banda según el catálogo (sin catálogo, texto libre) |
+| `lyrics` | hasta 20, parejo por verso en su lugar; `verses` son los versos consecutivos en orden correcto y se muestran desordenados (se arrastran o se tocan de a dos). Lo que va entre `[corchetes]` se ve borroso (`parseVerse`): `"Tus ropas [caen lentamente]"`. El borroso es solo visual: el texto está en `puzzles.json`, que es público. Al errar se muestra el orden correcto con todo a la vista |
 | `verse` | 20 o 0; muestra `before` + hueco + `after` y se escribe la palabra (`answer`, sin importar tildes ni mayúsculas). Un solo verso con una palabra tapada: no se guarda más letra que eso |
 | `bpm` | 20 hasta 3 BPM de diferencia (`BPM_TOLERANCE`) y baja parejo hasta 0 en `margin` BPM más (por defecto 20); se escribe o se ajusta de a 5 desde 120. El dato va a mano en `answer` |
 | `firstSong` | 20 o 0; elige cuál de dos canciones de la banda salió primero. Los años salen del catálogo (hace falta la banda); `songs` es opcional y, sin ella, se sortean dos de años distintos. Si no hay datos, se saltea y no cuenta |

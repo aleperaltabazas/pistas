@@ -176,6 +176,10 @@ ol button { width: 100%; display: flex; align-items: center; gap: 10px; text-ali
 .order button { padding: 8px 10px; cursor: grab; touch-action: none; }
 .order img { width: 62px; pointer-events: none; }
 /* arrastre: el disco levantado sigue al puntero sin demora; el resto se desliza */
+.lines button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; font-size: 15px; line-height: 1.35; }
+.blur { filter: blur(5px); user-select: none; }
+.verses { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; text-align: center; font-size: 15px; }
+.verses li { padding: 8px 10px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
 .order li { position: relative; }
 .order.sorting li { transition: transform 180ms var(--rebote); }
 .order.sorting li.lifted { z-index: 2; transition: scale 120ms; }

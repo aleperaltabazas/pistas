@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, scoreBpm, scoreTrack, scoreYear, shareText } from './game'
+import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, parseVerse, plainVerse, scoreBpm, scoreLyrics, scoreTrack, scoreYear, shareText } from './game'
 
 describe('isSame', () => {
   test('ignora tildes, mayúsculas y puntuación', () => {
@@ -128,5 +128,36 @@ describe('canciones del mismo disco', () => {
     expect(text(['A', 'B'])).toBe('En el mismo disco estaban *A* y *B*.')
     expect(text(['A'])).toBe('En el mismo disco estaba *A*.')
     expect(text([])).toBe('No hay otras canciones para mostrar de ese disco.')
+  })
+})
+
+describe('versos', () => {
+  test('parseVerse separa lo que va borroso, marcado entre corchetes', () => {
+    expect(parseVerse('Tus ropas [caen lentamente]')).toEqual([
+      { text: 'Tus ropas ', blurred: false },
+      { text: 'caen lentamente', blurred: true },
+    ])
+    expect(parseVerse('[Nada] pasa [nunca] más')).toEqual([
+      { text: 'Nada', blurred: true },
+      { text: ' pasa ', blurred: false },
+      { text: 'nunca', blurred: true },
+      { text: ' más', blurred: false },
+    ])
+  })
+  test('sin corchetes, o con uno suelto, queda todo a la vista', () => {
+    expect(parseVerse('Sin nada')).toEqual([{ text: 'Sin nada', blurred: false }])
+    expect(parseVerse('Uno [abierto')).toEqual([{ text: 'Uno [abierto', blurred: false }])
+  })
+  test('plainVerse saca los corchetes', () => {
+    expect(plainVerse('Tus ropas [caen lentamente]')).toBe('Tus ropas caen lentamente')
+  })
+  test('scoreLyrics reparte los puntos por verso en su lugar', () => {
+    const verses = ['a', 'b', 'c', 'd']
+    expect(scoreLyrics(['a', 'b', 'c', 'd'], verses)).toEqual({ points: 20, max: 20, mark: '✅' })
+    expect(scoreLyrics(['a', 'b', 'd', 'c'], verses)).toEqual({ points: 10, max: 20, mark: '🟨' })
+    expect(scoreLyrics(['b', 'a', 'd', 'c'], verses)).toEqual({ points: 0, max: 20, mark: '❌' })
+  })
+  test('scoreLyrics ignora los corchetes y no distingue versos repetidos', () => {
+    expect(scoreLyrics(['x [y]', 'z', 'x y'], ['x y', 'z', 'x [y]']).mark).toBe('✅')
   })
 })

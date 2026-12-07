@@ -7,6 +7,8 @@ export type Feedback = {
   detail: Rich
   /** IDs de disco en el orden correcto, para mostrarlo cuando se erró al ordenar */
   order?: number[]
+  /** Versos en el orden correcto, para mostrarlo cuando no se ordenaron bien */
+  verses?: string[]
 }
 
 export type Progress = {
