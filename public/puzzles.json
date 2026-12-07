@@ -102,5 +102,18 @@
       { "type": "year", "answer": 1990 },
       { "type": "anotherSong", "answers": [] }
     ]
+  },
+  {
+    "id": "el-septimo-dia-sodastereo",
+    "source": { "type": "itunes", "itunesId": 321882775 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 5, "end": 9 }, { "start": 10, "end": 15 }, { "start": 20, "end": 30 }],
+    "band": "Soda Stereo",
+    "song": "(En) el Séptimo Día",
+    "hints": ["Es de una banda argentina", "Abre su disco, que salió en 1990", "Su título menciona el día en que, según la tradición, se descansa"],
+    "puzzles": [
+      { "type": "bpm", "answer": 106 },
+      { "type": "key", "tonic": "Si", "mode": "minor" },
+      { "type": "sameScale", "options": [321882958, 321883390, 321884368, 321882520], "answer": [321882958] }
+    ]
   }
 ]
