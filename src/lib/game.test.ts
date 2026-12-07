@@ -57,23 +57,21 @@ describe('scoreBpm', () => {
   test('el valor exacto vale todo', () => {
     expect(scoreBpm(120, 120)).toEqual({ points: 20, max: 20, mark: '✅', diff: 0 })
   })
-  test('cada BPM de diferencia resta uno, para cualquier lado', () => {
-    expect([119, 121].map((n) => scoreBpm(n, 120))).toEqual([
-      { points: 19, max: 20, mark: '🟨', diff: 1 },
-      { points: 19, max: 20, mark: '🟨', diff: 1 },
-    ])
-    expect([109, 133].map((n) => scoreBpm(n, 120).points)).toEqual([9, 7])
+  test('baja rápido al principio y se va aplanando, para cualquier lado', () => {
+    expect([1, 2, 5, 10, 20, 25].map((d) => scoreBpm(120 + d, 120).points)).toEqual([19, 17, 14, 9, 2, 1])
+    expect([119, 110].map((n) => scoreBpm(n, 120).points)).toEqual([19, 9])
+    expect(scoreBpm(121, 120).mark).toBe('🟨')
   })
-  test('a 20 BPM o más no hay crédito', () => {
-    expect([100, 140, 75, 200].map((n) => scoreBpm(n, 120))).toEqual([
-      { points: 0, max: 20, mark: '❌', diff: 20 },
-      { points: 0, max: 20, mark: '❌', diff: 20 },
+  test('a 30 BPM o más no hay crédito', () => {
+    expect([90, 150, 75, 200].map((n) => scoreBpm(n, 120))).toEqual([
+      { points: 0, max: 20, mark: '❌', diff: 30 },
+      { points: 0, max: 20, mark: '❌', diff: 30 },
       { points: 0, max: 20, mark: '❌', diff: 45 },
       { points: 0, max: 20, mark: '❌', diff: 80 },
     ])
   })
   test('un margen propio cambia el límite', () => {
-    expect(scoreBpm(113, 120, 10).points).toBe(6)
+    expect(scoreBpm(113, 120, 10).points).toBe(2)
     expect(scoreBpm(130, 120, 10).points).toBe(0)
   })
 })

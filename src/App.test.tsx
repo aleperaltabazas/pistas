@@ -1094,9 +1094,9 @@ describe('BPM', () => {
     expect(heard).toHaveLength(0)
   })
 
-  test('a 20 BPM o más no hay crédito', async () => {
+  test('a 30 BPM o más no hay crédito', async () => {
     await toChallenge(bpm)
-    await guess(108)
+    await guess(98)
     expect(await screen.findByText('No')).toBeTruthy()
     expect(score()).toBe('Puntaje: 0')
   })
@@ -1109,11 +1109,11 @@ describe('BPM', () => {
     expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 128.')
   })
 
-  test('cada BPM de diferencia resta uno y se muestra', async () => {
+  test('la diferencia resta puntos y se muestra', async () => {
     await toChallenge(bpm)
     await guess(126)
     expect(await screen.findByText('¡Casi!')).toBeTruthy()
-    expect(score()).toBe('Puntaje: 18')
+    expect(score()).toBe('Puntaje: 17')
     expect(detail().textContent).toBe('Va a 128 BPM. Dijiste 126 (±2).')
   })
 
@@ -1121,7 +1121,7 @@ describe('BPM', () => {
     await toChallenge(bpm)
     await guess(141)
     expect(await screen.findByText('¡Casi!')).toBeTruthy()
-    expect(score()).toBe('Puntaje: 7')
+    expect(score()).toBe('Puntaje: 6')
     await click('Continuar')
     expect((await screen.findByTestId('share')).textContent).toContain('🥁 🟨')
   })

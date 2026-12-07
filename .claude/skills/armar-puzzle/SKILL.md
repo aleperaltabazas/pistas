@@ -42,7 +42,7 @@ Cada uno se pasa como JSON en `--challenge`. El script lo valida y falla con un 
 |---|---|---|
 | `trivia` | `question` (admite Markdown en línea), `options` (2 o más), `answer` (posición en `options`, desde 0), `note` opcional | `{"type":"trivia","question":"La canción surgió de...","options":["a","b"],"answer":1,"note":"..."}` |
 | `singer` | `options` (nombres) y `answer` (uno de ellos): quién canta | `{"type":"singer","answer":"Gustavo Cerati","options":["Gustavo Cerati","Zeta Bosio"]}` |
-| `bpm` | `answer` en BPM, entre 40 y 220 (el rango del slider); `margin` opcional (BPM de diferencia a los que ya no suma, 20 por defecto) | `{"type":"bpm","answer":128}` |
+| `bpm` | `answer` en BPM, entre 40 y 220 (el rango del slider); `margin` opcional (BPM de diferencia a los que ya no suma, 30 por defecto) | `{"type":"bpm","answer":128}` |
 | `verse` | `before`, `answer` (una sola palabra), `after`; alguno de los extremos puede ser `""` | `{"type":"verse","before":"Sueles dejarme","answer":"solo","after":"en la oscuridad"}` |
 | `lyrics` | `verses`, 3 o más (conviene 5 o 6), en orden correcto; lo que va en `[corchetes]` se ve borroso | `{"type":"lyrics","verses":["Uno","Tus ropas [caen lentamente]","Tres"]}` |
 | `sameScale` | `options` y `answer`: IDs de canción de iTunes (`search` los muestra); `answer` dentro de `options` y sin la canción del puzzle, que va de referencia | `{"type":"sameScale","options":[101,102,103],"answer":[101,103]}` |

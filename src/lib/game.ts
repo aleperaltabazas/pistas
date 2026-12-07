@@ -93,10 +93,13 @@ export function scoreYear(guess: number, answer: number, margin = 5): Score & { 
 export const BPM_MIN = 40
 export const BPM_MAX = 220
 
-/** El valor exacto vale todo y cada BPM de diferencia resta una parte pareja, hasta 0 a `margin` BPM (20 por defecto) */
-export function scoreBpm(guess: number, answer: number, margin = 20): Score & { diff: number } {
+/**
+ * El valor exacto vale todo. Con la diferencia baja rápido al principio y se va aplanando, como una parábola:
+ * premia el acierto justo pero deja una cola larga, hasta 0 a `margin` BPM (30 por defecto)
+ */
+export function scoreBpm(guess: number, answer: number, margin = 30): Score & { diff: number } {
   const diff = Math.abs(guess - answer)
-  const points = Math.round((CHALLENGE_MAX * Math.max(0, margin - diff)) / margin)
+  const points = Math.round(CHALLENGE_MAX * Math.max(0, 1 - diff / margin) ** 2)
   return { points, max: CHALLENGE_MAX, mark: diff === 0 ? '✅' : points ? '🟨' : '❌', diff }
 }
 

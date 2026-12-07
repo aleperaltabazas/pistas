@@ -35,7 +35,7 @@ export function BpmPicker({ title, album, previewUrl, onAnswer }: Props) {
         <button type="button" aria-label="Sumar 1 BPM" onClick={() => set(bpm + 1)}>+</button>
       </div>
       <input type="range" aria-label="BPM" min={BPM_MIN} max={BPM_MAX} step={1} value={bpm} onChange={(event) => set(Number(event.target.value))} />
-      <p className="soft">Exacto vale {CHALLENGE_MAX}; cada BPM de diferencia resta un punto, hasta 20 BPM.</p>
+      <p className="soft">Exacto vale {CHALLENGE_MAX}; cuanto más lejos, menos, hasta 30 BPM.</p>
       <div className="foot actions">
         <button className="primary" onClick={() => onAnswer(bpm)}>Responder</button>
       </div>
