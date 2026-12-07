@@ -26,10 +26,11 @@ export const chord = (note: number, mode: Mode) => [note, note + (mode === 'majo
 export const relative = (note: number, mode: Mode): Key =>
   mode === 'major' ? { note: (note + 9) % 12, mode: 'minor' } : { note: (note + 3) % 12, mode: 'major' }
 
-/** Exacta vale todo; el relativo o la misma nota con otro modo, la mitad */
+/** La tonalidad y su relativo (mismas notas: Do mayor y La menor) valen todo; la misma nota con otro modo, la mitad */
 export function scoreKey(guess: Key, answer: Key): Score {
-  const same = guess.note === answer.note && guess.mode === answer.mode
-  const near = guess.note === answer.note || (relative(answer.note, answer.mode).note === guess.note && relative(answer.note, answer.mode).mode === guess.mode)
-  const points = same ? CHALLENGE_MAX : near ? CHALLENGE_MAX / 2 : 0
-  return { points, max: CHALLENGE_MAX, mark: same ? '✅' : near ? '🟨' : '❌' }
+  const twin = relative(answer.note, answer.mode)
+  const is = (key: Key) => guess.note === key.note && guess.mode === key.mode
+  const exact = is(answer) || is(twin)
+  const points = exact ? CHALLENGE_MAX : guess.note === answer.note ? CHALLENGE_MAX / 2 : 0
+  return { points, max: CHALLENGE_MAX, mark: exact ? '✅' : points ? '🟨' : '❌' }
 }

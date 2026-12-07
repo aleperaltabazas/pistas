@@ -49,8 +49,11 @@ describe('scoreKey', () => {
   test('nota y modo exactos valen todo', () => {
     expect(scoreKey({ note: 9, mode: 'minor' }, answer)).toEqual({ points: 20, max: 20, mark: '✅' })
   })
-  test('el relativo (mismas notas) o la misma nota con otro modo valen la mitad', () => {
-    expect(scoreKey({ note: 0, mode: 'major' }, answer)).toEqual({ points: 10, max: 20, mark: '🟨' })
+  test('el relativo (mismas notas) vale todo: Do mayor es La menor y al revés', () => {
+    expect(scoreKey({ note: 0, mode: 'major' }, answer)).toEqual({ points: 20, max: 20, mark: '✅' })
+    expect(scoreKey({ note: 9, mode: 'minor' }, { note: 0, mode: 'major' })).toEqual({ points: 20, max: 20, mark: '✅' })
+  })
+  test('la misma nota con el otro modo vale la mitad', () => {
     expect(scoreKey({ note: 9, mode: 'major' }, answer)).toEqual({ points: 10, max: 20, mark: '🟨' })
   })
   test('cualquier otra no suma', () => {

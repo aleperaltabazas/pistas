@@ -1280,13 +1280,21 @@ describe('adivinar la escala', () => {
     expect(detail().textContent).toBe('Está en La menor. Dijiste La menor.')
   })
 
-  test('el relativo suma la mitad; se cuenta con 🎹', async () => {
+  test('el relativo también es correcto: Do mayor por La menor suma 20', async () => {
     await toChallenge(key)
     await click('Do')
     await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(score()).toBe('Puntaje: 20')
+    expect(detail().textContent).toBe('Está en La menor. Dijiste Do mayor.')
+  })
+
+  test('la misma nota con el otro modo suma la mitad; se cuenta con 🎹', async () => {
+    await toChallenge(key)
+    await click('La')
+    await click('Responder')
     expect(await screen.findByText('¡Casi!')).toBeTruthy()
     expect(score()).toBe('Puntaje: 10')
-    expect(detail().textContent).toBe('Está en La menor. Dijiste Do mayor.')
     await click('Continuar')
     expect((await screen.findByTestId('share')).textContent).toContain('🎹 🟨')
   })
