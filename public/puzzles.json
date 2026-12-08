@@ -5,7 +5,7 @@
     "clips": [{ "start": 0, "end": 3 }, { "start": 19, "end": 21.4 }, { "start": 5.8, "end": 8.65 }, { "start": 21, "end": 27 }],
     "band": "Soda Stereo",
     "song": "Canción Animal",
-    "hints": ["Es de Argentina", "La canción se llama igual que su disco", "La letra de la canción alude al acto de **dos leones** en la tapa del disco"],
+    "hints": ["La canción se llama igual que su disco", "La letra de la canción alude al acto de **dos leones** en la tapa del disco", "«Música salvaje»"],
     "puzzles": [
       { "type": "year", "answer": 1990 },
       { "type": "trackNumber", "answer": 3 },
@@ -41,14 +41,14 @@
   {
     "id": "spaghetti-del-rock-divididos",
     "source": { "type": "itunes", "itunesId": 321864794 },
-    "clips": [{ "start": 11, "end": 13 }, { "start": 19, "end": 21 }, { "start": 3, "end": 10.5 }, { "start": 25, "end": 30 }],
+    "clips": [{ "start": 11, "end": 13 }, { "start": 20, "end": 23 }, { "start": 3, "end": 6 }, { "start": 25, "end": 30 }],
     "band": "Divididos",
     "song": "Spaghetti del Rock",
-    "hints": ["Es de **Argentina**", "La compone **Mollo**", "«Pasta del **género musical**»"],
+    "hints": ["Es de **Argentina**", "En la tapa del disco hay un **narigón**", "«Pasta del **género musical**»"],
     "puzzles": [
       { "type": "disc", "answer": 321864763, "options": [321837580, 321864763, 1443302863, 1443386845, 6783478514, 6783870343] },
-      { "type": "year", "answer": 2000 },
-      { "type": "anotherSong", "answers": [] }
+      { "type": "verse", "before": "Las", "answer": "momias", "after": "de este amor" },
+      { "type": "lyrics", "verses": ["Remontar", "El barrilete en esta tempestad", "Solo hará entender", "Que ayer no es hoy", "Que hoy es hoy", "Y que no soy actor de lo que fui"] }
     ]
   },
   {
@@ -57,7 +57,7 @@
     "clips": [{ "start": 4.8, "end": 6.2 }, { "start": 24.5, "end": 28 }, { "start": 9.5, "end": 11.3 }, { "start": 11.5, "end": 18 }],
     "band": "Los Auténticos Decadentes",
     "song": "La Guitarra",
-    "hints": ["La banda mezcla ska con otros ritmos populares", "La banda es argentina", "La canción se llama como un instrumento de cuerdas"],
+    "hints": ["La banda mezcla ska con otros ritmos populares", "La canción se llama como un instrumento de cuerdas", "«La **viola**»"],
     "puzzles": [
       { "type": "anotherSong", "answers": [] },
       { "type": "arrange", "answer": [477005385, 321837704, 403930493, 930969934] },
@@ -70,7 +70,7 @@
     "clips": [{ "start": 16.3, "end": 18.1 }, { "start": 0, "end": 3.1 }, { "start": 18, "end": 21 }, { "start": 25.3, "end": 30 }],
     "band": "Olivia Rodrigo",
     "song": "good 4 u",
-    "hints": ["La canción es en inglés", "La cantante se hizo conocida actuando en Disney", "La canción felicita con sarcasmo a un ex por seguir adelante"],
+    "hints": ["La canción es en inglés", "La cantante se hizo conocida actuando en Disney", "«Bien por vos»"],
     "puzzles": [
       { "type": "disc", "answer": 1560734944, "options": [1560734944, 1694767605, 6779097512] },
       { "type": "trackNumber", "answer": 6 },
@@ -83,7 +83,7 @@
     "clips": [{ "start": 0, "end": 5 }, { "start": 0, "end": 9 }, { "start": 0, "end": 14 }, { "start": 0, "end": 22 }],
     "band": "Soda Stereo",
     "song": "Persiana Americana",
-    "hints": ["Es de Argentina", "Es de rock", "Es un trío"],
+    "hints": ["Es de Argentina", "Es de rock", "«**Cortina de enrollar** que permite regular la entrada de luz»"],
     "puzzles": [
       { "type": "disc", "answer": 321882453, "options": [321883646, 321883378, 321882453, 321882524, 321882757, 309452426] },
       { "type": "year", "answer": 1986 },
@@ -96,7 +96,7 @@
     "clips": [{ "start": 21.8, "end": 23.8 }, { "start": 0.82, "end": 1.45 }, { "start": 16.3, "end": 18.7 }, { "start": 0.85, "end": 5 }],
     "band": "Soda Stereo",
     "song": "De Música Ligera",
-    "hints": ["Posiblemente la canción más popular del rock argentino", "«gracias totales»", "No es pesada"],
+    "hints": ["Posiblemente la canción más popular del rock argentino", "El tema que tocó la banda antes de separarse", "«De canción **no pesada**»"],
     "puzzles": [
       { "type": "arrange", "answer": [321883646, 321882453, 321882757, 321884222] },
       { "type": "year", "answer": 1990 },
@@ -109,11 +109,128 @@
     "clips": [{ "start": 0, "end": 3 }, { "start": 5, "end": 9 }, { "start": 10, "end": 15 }, { "start": 20, "end": 30 }],
     "band": "Soda Stereo",
     "song": "(En) el Séptimo Día",
-    "hints": ["Es de una banda argentina", "Abre su disco, que salió en 1990", "Su título menciona el día en que, según la tradición, se descansa"],
+    "hints": ["Es de una banda argentina", "Abre su disco, que salió en 1990", "«El **día** que Dios **descansó**»"],
     "puzzles": [
       { "type": "bpm", "answer": 106 },
       { "type": "key", "tonic": "Si", "mode": "minor" },
       { "type": "sameScale", "options": [321882958, 321883390, 321884368, 321882520], "answer": [321882958] }
+    ]
+  },
+  {
+    "id": "ocarina-airbag",
+    "source": { "type": "itunes", "itunesId": 6842010145 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Airbag",
+    "song": "Ocarina",
+    "hints": ["Banda de rock argentina que sigue en actividad", "El disco suena a secuela de una peli: **El Club de la Pelea**", "«Flauta de barro, de forma ovalada»"],
+    "puzzles": [
+      { "type": "arrange", "answer": [201543884, 1561809102, 1755430135, 6842010139] },
+      { "type": "trackNumber", "answer": 1 },
+      { "type": "year", "answer": 2026 }
+    ]
+  },
+  {
+    "id": "ingrediente-babasonicos",
+    "source": { "type": "itunes", "itunesId": 1437850102 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Babasónicos",
+    "song": "Ingrediente",
+    "hints": ["Banda de rock argentina nacida en Buenos Aires", "Es del disco **Discutible**, de 2018", "«Elemento de una receta, parte de la mezcla»"],
+    "puzzles": [
+      { "type": "disc", "answer": 1437850031, "options": [321601915, 321741692, 403461379, 1437850031, 1442976251, 1619206665] },
+      { "type": "firstSong" },
+      { "type": "arrange", "answer": [403461379, 1437850031, 1619206665, 1852749840] }
+    ]
+  },
+  {
+    "id": "mi-gin-tonic-andrescalamaro",
+    "source": { "type": "itunes", "itunesId": 263048690 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Andrés Calamaro",
+    "song": "Mi Gin Tonic",
+    "hints": ["Cantautor argentino de rock, con carrera desde los 80", "Es del disco **La Lengua Popular**, de 2007", "«Trago largo con ginebra y agua tónica»"],
+    "puzzles": [
+      { "type": "disc", "answer": 263048621, "options": [101053346, 156874032, 263048621, 1083245975, 1442573305, 1442593152] },
+      { "type": "arrange", "answer": [321709591, 101053346, 263048621, 373158867] },
+      { "type": "anotherSong", "answers": [] }
+    ]
+  },
+  {
+    "id": "quizas-porque-suigeneris",
+    "source": { "type": "itunes", "itunesId": 321615289 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Sui Generis",
+    "song": "Quizás, Porque",
+    "hints": ["Banda argentina de los 70 que empezó como dúo", "Es del disco **Vida**, de 1972", "«Capaz que, por alguna razón»"],
+    "puzzles": [
+      { "type": "anotherSong", "answers": [] },
+      { "type": "year", "answer": 1972 },
+      { "type": "firstSong" }
+    ]
+  },
+  {
+    "id": "el-toro-terciopelo-catupecumachu",
+    "source": { "type": "itunes", "itunesId": 721210548 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Catupecu Machu",
+    "song": "El Toro Terciopelo",
+    "hints": ["Banda argentina de rock de fusión", "Del disco **El Mezcal y la Cobra**, de 2011", "«Un toro de pelaje suave»"],
+    "puzzles": [
+      { "type": "trackNumber", "answer": 9 },
+      { "type": "arrange", "answer": [724573601, 724076274, 713963401, 721209869] },
+      { "type": "anotherSong", "answers": [] }
+    ]
+  },
+  {
+    "id": "simple-man-lynyrdskynyrd",
+    "source": { "type": "itunes", "itunesId": 1440838314 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Lynyrd Skynyrd",
+    "song": "Simple Man",
+    "hints": ["Banda de southern rock nacida en Florida", "Del disco **Pronounced Leh-Nerd Skin-Nerd**, de 1973", "«Un tipo llano, sin vueltas»"],
+    "puzzles": [
+      { "type": "trackNumber", "answer": 4 },
+      { "type": "year", "answer": 1973 },
+      { "type": "anotherSong", "answers": [] }
+    ]
+  },
+  {
+    "id": "holiday-greenday",
+    "source": { "type": "itunes", "itunesId": 1161539473 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Green Day",
+    "song": "Holiday",
+    "hints": ["Banda de punk rock de California", "Del disco **American Idiot**, de 2004", "«Día libre, de vacaciones»"],
+    "puzzles": [
+      { "type": "firstSong" },
+      { "type": "anotherSong", "answers": [] },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "take-it-easy-eagles",
+    "source": { "type": "itunes", "itunesId": 635791802 },
+    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "band": "Eagles",
+    "song": "Take It Easy",
+    "hints": ["Banda estadounidense de rock de Los Ángeles", "La escribieron Jackson Browne y Glenn Frey", "«Tomalo con calma, con tranquilidad»"],
+    "puzzles": [
+      { "type": "trackNumber", "answer": 1 },
+      { "type": "year", "answer": 1972 },
+      { "type": "anotherSong", "answers": [] }
+    ]
+  },
+  {
+    "id": "ala-delta-divididos",
+    "source": { "type": "itunes", "itunesId": 1443303330 },
+    "clips": [{ "start": 1.1, "end": 4.18 }, { "start": 22.4, "end": 25 }, { "start": 10, "end": 13 }, { "start": 16.8, "end": 21 }],
+    "band": "Divididos",
+    "song": "Ala Delta",
+    "hints": ["Es de **Argentina**", "La letra es un **collage de imágenes** de un viaje en colectivo", "«Parapente»"],
+    "puzzles": [
+      { "type": "disc", "answer": 1443302863, "options": [321837580, 321864763, 1443302863, 1443386845, 6783478514, 6783870343] },
+      { "type": "verse", "before": "Y la", "answer": "virgen", "after": "pasó haciendo ala delta" },
+      { "type": "lyrics", "verses": ["Una radio que se cae", "Mientras duermen pájaros acá", "Una radio en el mar", "Una chica en el cielo todo el tiempo", "Puedo ver, pero no sé", "Todo está muy rápido acá"] }
     ]
   }
 ]
