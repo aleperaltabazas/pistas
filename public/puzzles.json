@@ -197,13 +197,13 @@
   {
     "id": "holiday-greenday",
     "source": { "type": "itunes", "itunesId": 1161539473 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "clips": [{ "start": 6.3, "end": 7.3 }, { "start": 10.2, "end": 13.15 }, {"start": 25.2, "end": 28.3}, { "start": 14, "end": 20.5 }],
     "band": "Green Day",
     "song": "Holiday",
-    "hints": ["Banda de punk rock de California", "Del disco **American Idiot**, de 2004", "«Día libre, de vacaciones»"],
+    "hints": ["Es en inglés", "Es una crítica directa al gobierno de **George W. Bush**", "«De vacaciones»"],
     "puzzles": [
-      { "type": "firstSong" },
-      { "type": "anotherSong", "answers": [] },
+      { "type": "year", "answer": 2004 },
+      { "type": "arrange", "answer": [210274067, 1159778204, 1161539183, 1156538220, 1478976850] },
       { "type": "trackNumber", "answer": 3 }
     ]
   },
