@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, parseVerse, plainVerse, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, shareText } from './game'
+import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, parseVerse, plainVerse, scoreArrange, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, shareText } from './game'
 
 describe('isSame', () => {
   test('ignora tildes, mayúsculas y puntuación', () => {
@@ -169,6 +169,14 @@ describe('versos', () => {
   test('scoreLyrics ignora los corchetes y no distingue versos repetidos', () => {
     expect(scoreLyrics(['x [y]', 'z', 'x y'], ['x y', 'z', 'x [y]']).mark).toBe('✅')
   })
+})
+
+test('scoreArrange reparte los puntos por disco en su lugar', () => {
+  const answer = [1, 2, 3, 4]
+  expect(scoreArrange([1, 2, 3, 4], answer)).toEqual({ points: 20, max: 20, mark: '✅' })
+  expect(scoreArrange([1, 2, 4, 3], answer)).toEqual({ points: 10, max: 20, mark: '🟨' })
+  expect(scoreArrange([2, 3, 4, 1], answer)).toEqual({ points: 0, max: 20, mark: '❌' })
+  expect(scoreArrange([1, 3, 2], [1, 2, 3])).toEqual({ points: 7, max: 20, mark: '🟨' })
 })
 
 describe('scoreSameScale', () => {

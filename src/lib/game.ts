@@ -132,6 +132,13 @@ export function scoreLyrics(order: string[], verses: string[]): Score {
   return { points, max: CHALLENGE_MAX, mark: right === verses.length ? '✅' : points ? '🟨' : '❌' }
 }
 
+/** Cada disco en su lugar vale lo mismo */
+export function scoreArrange(order: number[], answer: number[]): Score {
+  const right = answer.filter((id, i) => order[i] === id).length
+  const points = Math.round((CHALLENGE_MAX * right) / answer.length)
+  return { points, max: CHALLENGE_MAX, mark: right === answer.length ? '✅' : points ? '🟨' : '❌' }
+}
+
 /** Cada correcta elegida suma su parte y cada elegida de más resta una; no baja de 0 */
 export function scoreSameScale(picked: number[], answer: number[]): Score {
   const hits = picked.filter((id) => answer.includes(id)).length

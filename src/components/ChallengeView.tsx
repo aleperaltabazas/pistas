@@ -1,4 +1,4 @@
-import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreArrange, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import { NOTES, pitchClass, scoreKey } from '../lib/music'
 import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
@@ -65,9 +65,9 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
       return (
         <Arrange answer={challenge.answer} albums={albums}
           onAnswer={(order) => {
-            const ok = order.every((id, i) => id === challenge.answer[i])
-            if (ok) done('⏮️', allOrNothing(ok), ['Ese era el orden.'])
-            else done('⏮️', allOrNothing(ok), ['Así iban, del ', strong('más viejo al más nuevo'), ':'], challenge.answer)
+            const score = scoreArrange(order, challenge.answer)
+            if (score.mark === '✅') done('⏮️', score, ['Ese era el orden.'])
+            else done('⏮️', score, ['Así iban, del ', strong('más viejo al más nuevo'), ':'], challenge.answer)
           }} />
       )
     case 'trivia':
