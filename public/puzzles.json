@@ -232,5 +232,18 @@
       { "type": "verse", "before": "Y la", "answer": "virgen", "after": "pasó haciendo ala delta" },
       { "type": "lyrics", "verses": ["Una radio que se cae", "Mientras duermen pájaros acá", "Una radio en el mar", "Una chica en el cielo todo el tiempo", "Puedo ver, pero no sé", "Todo está muy rápido acá"] }
     ]
+  },
+  {
+    "id": "while-my-guitar-gently-weeps-thebeatles",
+    "source": { "type": "itunes", "itunesId": 1441133644 },
+    "clips": [{ "start": 2.15, "end": 4.5 }, { "start": 10.4, "end": 13.49 }, { "start": 23.2, "end": 26.89 }, { "start": 14.4, "end": 22 }],
+    "band": "The Beatles",
+    "song": "While My Guitar Gently Weeps",
+    "hints": ["Es de una banda **británica**", "**Eric Clapton** participó en el solo final de la canción", "«Mientras mi instrumento de cuerdas se lamenta»"],
+    "puzzles": [
+      { "type": "disc", "answer": 1441133180, "options": [1441133180, 1474815798, 1573250333, 1642995371, 6818180566, 6818181444] },
+      { "type": "year", "answer": 1968 },
+      { "type": "bpm", "answer": 115 }
+    ]
   }
 ]
