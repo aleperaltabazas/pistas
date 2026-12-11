@@ -145,13 +145,13 @@
   {
     "id": "mi-gin-tonic-andrescalamaro",
     "source": { "type": "itunes", "itunesId": 263048690 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
+    "clips": [{ "start": 21.2, "end": 23 }, { "start": 25, "end": 28 }, { "start": 1.3, "end": 4.5 }, { "start": 28, "end": 30 }],
     "band": "Andrés Calamaro",
     "song": "Mi Gin Tonic",
-    "hints": ["Cantautor argentino de rock, con carrera desde los 80", "Es del disco **La Lengua Popular**, de 2007", "«Trago largo con ginebra y agua tónica»"],
+    "hints": ["Es de **Argentina**", "Es un **solista**", "«Mi trago a base de ginebra»"],
     "puzzles": [
       { "type": "disc", "answer": 263048621, "options": [101053346, 156874032, 263048621, 1083245975, 1442573305, 1442593152] },
-      { "type": "arrange", "answer": [321709591, 101053346, 263048621, 373158867] },
+      { "type": "year", "answer": 2007 },
       { "type": "anotherSong", "answers": [] }
     ]
   },
