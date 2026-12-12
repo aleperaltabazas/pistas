@@ -87,7 +87,10 @@
     {"itunesId": 321890644, "title": "Mordisco", "year": 2007}
   ]},
   {"band": "Estelares", "itunesArtistId": 201817117, "albums": [
+    {"itunesId": 404699844, "title": "Ardimos", "year": 2004},
     {"itunesId": 201817114, "title": "Sistema Nervioso Central", "year": 2006},
+    {"itunesId": 404699744, "title": "Una Temporada en el Amor", "year": 2010},
+    {"itunesId": 538808193, "title": "El Costado Izquierdo", "year": 2012},
     {"itunesId": 1135614004, "title": "Las Antenas", "year": 2016}
   ]},
   {"band": "Fabiana Cantilo", "itunesArtistId": 159222812, "albums": [

@@ -245,5 +245,18 @@
       { "type": "year", "answer": 1968 },
       { "type": "bpm", "answer": 115 }
     ]
+  },
+  {
+    "id": "un-dia-perfecto-estelares",
+    "source": { "type": "itunes", "itunesId": 201817122 },
+    "clips": [{ "start": 15.8, "end": 17.8 }, { "start": 2, "end": 4.5 }, { "start": 12, "end": 15.6 }, { "start": 18, "end": 24 }],
+    "band": "Estelares",
+    "song": "Un Dia Perfecto",
+    "hints": ["es una banda platense", "la canción celebra el amor y la vida", "«Una jornada insuperable»"],
+    "puzzles": [
+      { "type": "disc", "answer": 201817114, "options": [201817114, 404699744, 404699844, 538808193, 1135614004] },
+      { "type": "verse", "before": "Dicen que está Frank", "answer": "Sinatra", "after": "en mí" },
+      { "type": "firstSong" }
+    ]
   }
 ]
