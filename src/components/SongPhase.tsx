@@ -17,12 +17,15 @@ type Props = {
   slots: Slot[]
   /** Se pidió la banda */
   bandAsked: boolean
-  onSpend: (slot: Slot) => void
+  /** Se acertó la banda al errar la canción */
+  bandFound: boolean
+  /** found: la banda arriesgada era la correcta y queda fija */
+  onSpend: (slot: Slot, found?: boolean) => void
   onAskBand: () => void
   onDone: (line: Line, feedback: Feedback) => void
 }
 
-export function SongPhase({ puzzle, catalog, player, slots, bandAsked, onSpend, onAskBand, onDone }: Props) {
+export function SongPhase({ puzzle, catalog, player, slots, bandAsked, bandFound, onSpend, onAskBand, onDone }: Props) {
   const unlocked = Math.min(1 + slots.filter((slot) => slot.type === 'audio').length, player.clips)
   const audio = useClips(player)
   const full = slots.length >= SLOT_COUNT
@@ -33,7 +36,9 @@ export function SongPhase({ puzzle, catalog, player, slots, bandAsked, onSpend, 
   // auto: la completó el juego a partir de la canción, no la eligió la persona
   const [band, setBand] = useState({ name: '', auto: false })
   // una banda autocompletada no limita las canciones: si no, no se podría cambiar de tema
-  const bandName = bandAsked ? puzzle.band : band.name
+  // pedida o acertada, la banda queda fija
+  const bandSet = bandAsked || bandFound
+  const bandName = bandSet ? puzzle.band : band.name
   const filter = band.auto ? '' : bandName
   const songs = useMemo(() => songOptions(catalog, filter), [catalog, filter])
   const performers = useMemo(() => bandsPlaying(catalog, song), [catalog, song])
@@ -41,7 +46,7 @@ export function SongPhase({ puzzle, catalog, player, slots, bandAsked, onSpend, 
 
   function chooseSong(value: string) {
     setSong(value)
-    if (bandAsked || band.name && !band.auto) return
+    if (bandSet || band.name && !band.auto) return
     const playing = bandsPlaying(catalog, value)
     setBand(playing.length === 1 ? { name: playing[0], auto: true } : { name: '', auto: false })
   }
@@ -60,11 +65,13 @@ export function SongPhase({ puzzle, catalog, player, slots, bandAsked, onSpend, 
     const guess = `${song} · ${bandName}`
     // enviando con Enter el foco queda en un campo y su lista taparía el aviso
     if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur()
-    if (!bandAsked) setBand({ name: '', auto: false })
+    // errar la canción con la banda correcta la fija, sin costo extra
+    const found = !bandSet && isSame(bandName, puzzle.band)
+    if (!bandSet) setBand({ name: '', auto: false })
     setSong('')
     if (full) return finish(false)
     setMissed(true)
-    onSpend({ type: 'miss', guess })
+    onSpend({ type: 'miss', guess, band: found || undefined }, found)
   }
 
   // pedir una pista conserva lo que se estaba escribiendo
@@ -101,10 +108,10 @@ export function SongPhase({ puzzle, catalog, player, slots, bandAsked, onSpend, 
         <div className="fields foot">
           <Combobox label="Canción" options={songs} value={song} onChange={chooseSong} />
           <div className="band-row">
-            <Combobox label="Banda" options={bands} value={bandName} disabled={bandAsked} onChange={(name) => setBand({ name, auto: false })} />
+            <Combobox label="Banda" options={bands} value={bandName} disabled={bandSet} onChange={(name) => setBand({ name, auto: false })} />
             {/* el tooltip va en el contenedor: un botón deshabilitado se ve tenue y no recibe el hover */}
-            <span className="tipped" data-tip={bandAsked ? undefined : locked ? 'Se desbloquea en el segundo intento' : `Resta ${BAND_COST} puntos`}>
-              <button type="button" className="reveal" disabled={bandAsked || locked} onClick={onAskBand}>
+            <span className="tipped" data-tip={bandSet ? undefined : locked ? 'Se desbloquea en el segundo intento' : `Resta ${BAND_COST} puntos`}>
+              <button type="button" className="reveal" disabled={bandSet || locked} onClick={onAskBand}>
                 Revelar artista
               </button>
             </span>

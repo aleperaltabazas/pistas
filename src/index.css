@@ -1,4 +1,4 @@
-:root { --bg: #f2e8d5; --ink: #2b1d14; --soft: #7a6555; --card: #fbf5e9; --accent: #c4472d; --on: #fff8ec; --label: #e2a233;
+:root { --bg: #f2e8d5; --ink: #2b1d14; --soft: #7a6555; --card: #fbf5e9; --accent: #c4472d; --on: #fff8ec; --label: #e2a233; --warn: #b9770e;
   --display: 'Abril Fatface', Georgia, serif; --body: 'DM Sans', system-ui, sans-serif; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); }
@@ -113,6 +113,7 @@ small { font-size: 12px; opacity: .65; }
 .hint { min-height: 48px; display: flex; align-items: center; gap: 8px; }
 .locked { opacity: .45; border-style: dashed; }
 .hint.wrong { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.hint.wrong.near { border-color: var(--warn); color: var(--warn); }
 .hint.next { font-weight: 700; }
 .hint.next, .hint.locked { letter-spacing: .3em; }
 

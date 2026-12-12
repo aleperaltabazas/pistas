@@ -16,7 +16,7 @@ import { useTransition } from './components/useTransition'
 export function Game(game: Loaded) {
   const { puzzle, number, player, album } = game
   const [progress, setProgress] = useState(() => loadProgress(puzzle))
-  const { step, slots, bandAsked, lines, feedback } = progress
+  const { step, slots, bandAsked, bandFound, lines, feedback } = progress
   const [showRules, setShowRules] = useState(() => !hasSeenRules())
   const [showCalendar, setShowCalendar] = useState(false)
 
@@ -49,8 +49,8 @@ export function Game(game: Loaded) {
   }
 
   // pedir una pista no cambia de pantalla
-  function spend(slot: Slot) {
-    const spent = { ...progress, slots: [...slots, slot] }
+  function spend(slot: Slot, found = false) {
+    const spent = { ...progress, slots: [...slots, slot], bandFound: bandFound || found }
     saveProgress(puzzle, spent)
     setProgress(spent)
   }
@@ -63,7 +63,7 @@ export function Game(game: Loaded) {
 
   function view() {
     if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} albums={game.albums} onContinue={next} />
-    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} bandAsked={bandAsked} onSpend={spend} onAskBand={askBand} onDone={done} />
+    if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} bandAsked={bandAsked} bandFound={bandFound} onSpend={spend} onAskBand={askBand} onDone={done} />
     if (!challenge) return <Result number={number} lines={lines} album={album} song={puzzle.song} band={puzzle.band} />
     return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
   }

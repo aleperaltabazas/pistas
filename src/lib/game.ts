@@ -46,7 +46,8 @@ export type Puzzle = {
 }
 
 /** En qué se gastó cada oportunidad: pedir una pista de texto, pedir un clip o arriesgar y errar */
-export type Slot = { type: 'text' } | { type: 'audio' } | { type: 'miss'; guess: string }
+export type Slot = { type: 'text' } | { type: 'audio' } /** band: la banda arriesgada era la correcta */
+  | { type: 'miss'; guess: string; band?: boolean }
 
 export const SONG_MAX = 40
 /** Lo máximo que suma cada desafío de la segunda fase */
@@ -59,6 +60,10 @@ export const BAND_UNLOCK = 2
 export const BAND_EMOJI = '🎸'
 export const SLOT_COST: Record<Slot['type'], number> = { miss: 1, text: 2, audio: 5 }
 export const SLOT_EMOJI: Record<Slot['type'], string> = { miss: '❌', text: '📝', audio: '🔊' }
+
+export const BAND_HIT_EMOJI = '🟨'
+/** Un error con la banda correcta se marca en amarillo */
+export const slotEmoji = (slot: Slot) => (slot.type === 'miss' && slot.band ? BAND_HIT_EMOJI : SLOT_EMOJI[slot.type])
 
 export const normalize = (text: string) =>
   text
@@ -77,7 +82,7 @@ export const songValue = (slots: Slot[], bandAsked = false) =>
 
 export const songLine = (slots: Slot[], guessed: boolean, bandAsked = false): Line => ({
   emoji: '🎵',
-  mark: slots.map((slot) => SLOT_EMOJI[slot.type]).join('') + (bandAsked ? BAND_EMOJI : '') + (guessed ? '✅' : '❌'),
+  mark: slots.map(slotEmoji).join('') + (bandAsked ? BAND_EMOJI : '') + (guessed ? '✅' : '❌'),
   points: guessed ? songValue(slots, bandAsked) : 0,
   max: SONG_MAX,
 })

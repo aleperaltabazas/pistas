@@ -405,9 +405,9 @@ describe('oportunidades de la canción', () => {
 
   test('las respuestas erradas siguen a la vista al recargar', async () => {
     render(<App />)
-    await guess('Signos', 'Soda Stereo')
+    await guess('Signos', 'otra')
     reload()
-    expect(await screen.findByText('❌ Signos · Soda Stereo')).toBeTruthy()
+    expect(await screen.findByText('❌ Signos · otra')).toBeTruthy()
   })
 
   test('pista, error, clip y acierto', async () => {
@@ -470,6 +470,54 @@ describe('oportunidades de la canción', () => {
     expect(screen.getByRole('button', { name: 'Rendirse' }).parentElement).toBe(screen.getByRole('button', { name: 'Responder' }).parentElement)
     await wrong()
     expect(await screen.findByText('No salió')).toBeTruthy()
+  })
+
+  describe('banda acertada', () => {
+    const bandField = () => screen.getByLabelText('Banda') as HTMLInputElement
+
+    test('errar la canción con la banda correcta la deja fija, sin costo extra', async () => {
+      render(<App />)
+      await guess('otra', 'soda stereo')
+      expect(score()).toBe('Puntaje: 39')
+      expect(bandField().value).toBe('Soda Stereo')
+      expect(bandField().disabled).toBe(true)
+    })
+
+    test('con la banda fija solo queda adivinar la canción y no se puede revelar', async () => {
+      render(<App />)
+      await guess('otra', 'soda stereo')
+      await click('Revelar pista')
+      expect((screen.getByRole('button', { name: 'Revelar artista' }) as HTMLButtonElement).disabled).toBe(true)
+      await type('Canción', 'persiana americana')
+      await click('Responder')
+      expect(await screen.findByText('¡Bien! +37')).toBeTruthy()
+    })
+
+    test('ese error se marca en amarillo y los demás siguen en rojo', async () => {
+      render(<App />)
+      await guess('otra', 'soda stereo')
+      const row = (await screen.findByText(/^🟨 otra/)) as HTMLElement
+      expect(row.textContent).toBe('🟨 otra · soda stereo')
+      expect(row.className).toContain('near')
+      await type('Canción', 'otra')
+      await click('Responder')
+      expect((await screen.findByText(/^❌ otra/)).className).not.toContain('near')
+    })
+
+    test('con la banda equivocada no se fija', async () => {
+      render(<App />)
+      await guess('otra', 'otra')
+      expect(bandField().disabled).toBe(false)
+      expect(bandField().value).toBe('')
+    })
+
+    test('recargar lo conserva', async () => {
+      const { unmount } = render(<App />)
+      await guess('otra', 'soda stereo')
+      unmount()
+      render(<App />)
+      expect(((await screen.findByLabelText('Banda')) as HTMLInputElement).disabled).toBe(true)
+    })
   })
 
   describe('revelar al artista', () => {

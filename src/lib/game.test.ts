@@ -24,6 +24,8 @@ describe('songLine', () => {
     expect(songLine([{ type: 'text' }, { type: 'miss', guess: 'x' }, { type: 'audio' }], true)).toMatchObject({ mark: '📝❌🔊✅', points: 32 })
     expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }, { type: 'miss', guess: 'x' }], true).points).toBe(37)
     expect(songLine([{ type: 'audio' }, { type: 'audio' }, { type: 'audio' }], true).points).toBe(25)
+    // errar con la banda correcta se marca en amarillo y cuesta igual
+    expect(songLine([{ type: 'miss', guess: 'x', band: true }, { type: 'miss', guess: 'x' }], true)).toMatchObject({ mark: '🟨❌✅', points: 38 })
   })
   test('pedir la banda resta la mitad del máximo, y se marca con 🎸 antes del resultado', () => {
     expect(songLine([{ type: 'miss', guess: 'x' }, { type: 'text' }], true, true)).toMatchObject({ mark: '❌📝🎸✅', points: 17 })

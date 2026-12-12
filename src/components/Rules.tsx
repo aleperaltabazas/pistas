@@ -14,7 +14,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
           <li><span>{SLOT_EMOJI.audio}</span> Escuchar otro clip <b>−{SLOT_COST.audio}</b></li>
         </ul>
         <p>
-          Después de {BAND_UNLOCK} oportunidades también podés revelar al artista (<b>−{BAND_COST}</b>): no ocupa lugar y solo queda adivinar la canción.
+          Después de {BAND_UNLOCK} oportunidades también podés revelar al artista (<b>−{BAND_COST}</b>): no ocupa lugar y solo queda adivinar la canción. Si errás la canción pero la banda era la correcta, queda fija sin costo extra.
         </p>
         <p>
           Después vienen los desafíos sobre el disco, con una sola chance cada uno: suman hasta <b>{CHALLENGE_MAX} puntos</b> cada uno.
