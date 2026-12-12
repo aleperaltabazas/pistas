@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba embed YouTube</title>
+<style>
+  body { font: 16px system-ui; max-width: 560px; margin: 1.5rem auto; padding: 0 1rem; }
+  input, button { font: inherit; padding: .4rem .6rem; margin: .2rem 0; }
+  #log { background: #111; color: #9f9; padding: .6rem; height: 16rem; overflow: auto; font: 13px monospace; white-space: pre-wrap; }
+  .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  #box { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; background: #000; }
+  #box iframe { width: 100%; height: 100%; }
+  #cover { position: absolute; inset: 0; background: #e8dcc0; display: none; align-items: center; justify-content: center; font-size: 3rem; }
+  #cover.on { display: flex; }
+</style>
+<h1>Prueba embed YouTube</h1>
+<p>El player mide 360x360 como mínimo permitido (200x200). Con "tapar" se pone un overlay encima, solo para probar cómo se comporta.</p>
+<div class="row">
+  <label>Video (link o ID): <input id="vid" size="30" value="dQw4w9WgXcQ"></label>
+  <button id="load">Cargar</button>
+</div>
+<div id="box"><div id="yt"></div><div id="cover">🎧</div></div>
+<div class="row">
+  <label>Desde (s) <input id="start" type="number" value="60" min="0" style="width:5rem"></label>
+  <label>Duración (s) <input id="len" type="number" value="3" min="1" style="width:4rem"></label>
+  <label><input id="hide" type="checkbox"> tapar</label>
+</div>
+<div class="row"><button id="clip">Tocar clip</button><button id="pause">Pausar</button></div>
+<p>Último clip: <b id="verdict">sin datos</b></p>
+<div id="log"></div>
+<script>
+  const $ = (id) => document.getElementById(id)
+  const t0 = performance.now()
+  const log = (m) => { $('log').textContent += `[${((performance.now()-t0)/1000).toFixed(2)}] ${m}\n`; $('log').scrollTop = 1e9 }
+  const idOf = (s) => (s.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/) || [])[1]
+  const STATES = { '-1': 'sin iniciar', 0: 'terminó', 1: 'suena', 2: 'pausa', 3: 'buffering', 5: 'en cola' }
+  let player, run = null, poll = null
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('yt', {
+      width: '100%', height: '100%', videoId: idOf($('vid').value),
+      playerVars: { playsinline: 1, controls: 1, rel: 0, origin: location.origin },
+      events: {
+        onReady: () => log('player listo'),
+        onError: (e) => log('ERROR ' + e.data + ' (101/150 = no permite embed, 100 = no existe)'),
+        onStateChange: (e) => {
+          log('estado: ' + (STATES[e.data] ?? e.data) + `  t=${player.getCurrentTime().toFixed(2)}s dur=${player.getDuration().toFixed(0)}s`)
+          if (run && e.data === 1 && run.startedAt === null) {
+            run.startedAt = performance.now()
+            log(`arrancó a los ${((run.startedAt - run.clickedAt)/1000).toFixed(2)} s del click`)
+          }
+        },
+      },
+    })
+  }
+  $('load').onclick = () => { const id = idOf($('vid').value); if (id) { player.cueVideoById(id); log('video ' + id) } }
+  $('hide').onchange = () => $('cover').classList.toggle('on', $('hide').checked)
+  $('pause').onclick = () => player && player.pauseVideo()
+  $('clip').onclick = () => {
+    const s = +$('start').value, n = +$('len').value
+    run = { s, end: s + n, clickedAt: performance.now(), startedAt: null }
+    log(`clip ${s}→${s+n}s`)
+    player.loadVideoById({ videoId: idOf($('vid').value), startSeconds: s })
+    clearInterval(poll)
+    poll = setInterval(() => {
+      if (!run || run.startedAt === null) return
+      const t = player.getCurrentTime()
+      if (t >= run.end) {
+        player.pauseVideo(); clearInterval(poll)
+        const heard = (performance.now() - run.startedAt) / 1000
+        $('verdict').textContent = `pedí ${n} s, sonó ${heard.toFixed(2)} s; cortó en ${t.toFixed(2)}s (pedido ${run.end}s)`
+        log('--- corte --- ' + $('verdict').textContent)
+        run = null
+      }
+    }, 20)
+  }
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</html>
