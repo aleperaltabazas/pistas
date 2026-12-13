@@ -3,7 +3,7 @@ import { shareText, type Line } from '../lib/game'
 import type { Album } from '../lib/source'
 import { Sleeve } from './Sleeve'
 
-type Props = { number: number; lines: Line[]; album: Album; song: string; band: string }
+type Props = { number?: number; lines: Line[]; album: Album; song: string; band: string }
 
 export function Result({ number, lines, album, song, band }: Props) {
   const [status, setStatus] = useState('Copiar resultado')

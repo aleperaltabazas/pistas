@@ -84,7 +84,7 @@ Los `hints` admiten Markdown dentro de la línea (negrita, cursiva, tachado, có
 
 Para agregar uno desde una canción está la skill `armar-puzzle` (`.claude/skills/armar-puzzle/`).
 
-`public/schedule.json` mapea fecha (`AAAA-MM-DD`) a `id` de puzzle. Se juega el de la fecha local del jugador; si ese día no tiene, el último anterior (nunca uno futuro). El número del puzzle (`#N`) no se guarda en `puzzles.json`: es su posición en `schedule.json`, contando las fechas de más vieja a más nueva (si un puzzle se repite vale su primer lugar), así que mover una fecha renumera. `?n=<N>` pide por ese número, también uno futuro; un puzzle sin fecha no tiene número ni se puede abrir. Ordenar los desafíos de modo que uno no revele la respuesta de otro (por ejemplo, `arrange` después de `disc`).
+`public/schedule.json` mapea fecha (`AAAA-MM-DD`) a `id` de puzzle. Se juega el de la fecha local del jugador; si ese día no tiene, el último anterior (nunca uno futuro). El número del puzzle (`#N`) no se guarda en `puzzles.json`: es su posición en `schedule.json`, contando las fechas de más vieja a más nueva (si un puzzle se repite vale su primer lugar), así que mover una fecha renumera. `?n=<N>` pide por ese número, también uno futuro; `?id=<id>` abre cualquier puzzle, tenga fecha o no, y manda sobre `?n=`. Un puzzle sin fecha no tiene número (ni en la cabecera ni en el resultado compartido) y solo se abre por `?id=`. Ordenar los desafíos de modo que uno no revele la respuesta de otro (por ejemplo, `arrange` después de `disc`).
 
 ## Convenciones
 

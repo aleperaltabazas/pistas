@@ -178,10 +178,10 @@ export function sameAlbumDetail(songs: string[]): Rich {
   return [songs.length === 1 ? 'En el mismo disco estaba ' : 'En el mismo disco estaban ', ...list.filter((part) => part !== ''), '.']
 }
 
-export function shareText(number: number, lines: Line[], url: string) {
+export function shareText(number: number | undefined, lines: Line[], url: string) {
   const total = (key: 'points' | 'max') => lines.reduce((sum, line) => sum + line[key], 0)
   return [
-    `Pistas #${number} — ${total('points')}/${total('max')}`,
+    `Pistas${number ? ` #${number}` : ''} — ${total('points')}/${total('max')}`,
     ...lines.map((line) => `${line.emoji} ${line.mark}`),
     '',
     url,

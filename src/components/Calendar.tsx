@@ -1,7 +1,7 @@
 import { formatDay, statusOf, type Entry, type Status } from '../lib/archive'
 import { Modal } from './Modal'
 
-type Props = { entries: Entry[]; current: number; today: string; onClose: () => void }
+type Props = { entries: Entry[]; current?: number; today: string; onClose: () => void }
 
 const describe = (status: Status) =>
   status.type === 'done' ? `${status.points}/${status.max}` : status.type === 'started' ? 'En curso' : 'Sin jugar'

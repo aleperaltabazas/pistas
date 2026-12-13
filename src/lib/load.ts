@@ -14,8 +14,8 @@ export type Player = {
 }
 export type Loaded = {
   puzzle: Puzzle
-  /** Lugar del puzzle en el calendario */
-  number: number
+  /** Lugar del puzzle en el calendario; sin fecha no tiene */
+  number?: number
   /** Lo publicado hasta hoy, para el calendario */
   archive: Entry[]
   today: string
@@ -63,13 +63,13 @@ async function loadPlayer(url: string, puzzle: Puzzle): Promise<Player> {
 
 export class NoPuzzle extends Error {}
 
-export async function loadGame(number: number): Promise<Loaded> {
+export async function loadGame(number: number, id: string | null): Promise<Loaded> {
   const puzzles: Puzzle[] = await (await get(`${import.meta.env.BASE_URL}puzzles.json`)).json()
   const schedule: Schedule = await (await get(`${import.meta.env.BASE_URL}schedule.json`)).json()
   const today = dateKey(new Date())
   const numbers = numbering(schedule)
-  // ?n= pide un puzzle puntual por su lugar en el calendario; sin eso manda la fecha
-  const puzzle = puzzles.find((p) => numbers[p.id] === number) ?? pickPuzzle(puzzles, schedule, today)
+  // ?id= pide un puzzle puntual, con o sin fecha; ?n=, por su lugar en el calendario; sin eso manda la fecha
+  const puzzle = puzzles.find((p) => p.id === id) ?? puzzles.find((p) => numbers[p.id] === number) ?? pickPuzzle(puzzles, schedule, today)
   if (!puzzle) throw new NoPuzzle('no hay puzzle programado hasta hoy')
   // solo en desarrollo: ?reset vuelve a empezar, para probar puzzles
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('reset')) clearProgress(puzzle)

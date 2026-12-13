@@ -78,7 +78,7 @@ export function Game(game: Loaded) {
               <CalendarIcon />
             </button>
             <button className="help" aria-label="Cómo se juega" onClick={() => setShowRules(true)}>?</button>
-            <span className="soft">#{number}</span>
+            {number && <span className="soft">#{number}</span>}
           </div>
         </header>
         <Score value={score} />

@@ -959,6 +959,23 @@ describe('numeración', () => {
     expect(screen.getByText('#2')).toBeTruthy()
   })
 
+  test('?id= abre un puzzle sin fecha, que no tiene número', async () => {
+    others = [...others, { ...puzzle, id: 'suelto', puzzles: [] }]
+    window.history.replaceState(null, '', '/?id=suelto')
+    render(<App />)
+    await giveUp()
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toMatch(/^Pistas — 0\/40\n/)
+    expect(screen.queryByText(/^#/)).toBeNull()
+  })
+
+  test('?id= de un puzzle con fecha conserva su número', async () => {
+    window.history.replaceState(null, '', '/?id=y')
+    render(<App />)
+    await screen.findByTestId('turntable')
+    expect(screen.getByText('#2')).toBeTruthy()
+  })
+
   test('el resultado compartible usa ese número', async () => {
     served = { ...puzzle, puzzles: [] }
     render(<App />)

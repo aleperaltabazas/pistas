@@ -7,7 +7,8 @@ export default function App() {
   const [failure, setFailure] = useState<string>()
 
   useEffect(() => {
-    loadGame(Number(new URLSearchParams(window.location.search).get('n'))).then(setGame, (error) => {
+    const params = new URLSearchParams(window.location.search)
+    loadGame(Number(params.get('n')), params.get('id')).then(setGame, (error) => {
       console.error(error)
       setFailure(error instanceof NoPuzzle ? 'Todavía no hay puzzle para hoy.' : 'No se pudo cargar el puzzle.')
     })
