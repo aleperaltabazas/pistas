@@ -78,71 +78,6 @@
     ]
   },
   {
-    "id": "persiana-americana-sodastereo",
-    "source": { "type": "itunes", "itunesId": 321882520 },
-    "clips": [{ "start": 0, "end": 5 }, { "start": 0, "end": 9 }, { "start": 0, "end": 14 }, { "start": 0, "end": 22 }],
-    "band": "Soda Stereo",
-    "song": "Persiana Americana",
-    "hints": ["Es de Argentina", "Es de rock", "«**Cortina de enrollar** que permite regular la entrada de luz»"],
-    "puzzles": [
-      { "type": "disc", "answer": 321882453, "options": [321883646, 321883378, 321882453, 321882524, 321882757, 309452426] },
-      { "type": "year", "answer": 1986 },
-      { "type": "arrange", "answer": [321883646, 321882453, 321882757, 309452426] }
-    ]
-  },
-  {
-    "id": "de-musica-ligera-sodastereo",
-    "source": { "type": "itunes", "itunesId": 321882958 },
-    "clips": [{ "start": 21.8, "end": 23.8 }, { "start": 0.82, "end": 1.45 }, { "start": 16.3, "end": 18.7 }, { "start": 0.85, "end": 5 }],
-    "band": "Soda Stereo",
-    "song": "De Música Ligera",
-    "hints": ["Posiblemente la canción más popular del rock argentino", "El tema que tocó la banda antes de separarse", "«De canción **no pesada**»"],
-    "puzzles": [
-      { "type": "arrange", "answer": [321883646, 321882453, 321882757, 321884222] },
-      { "type": "year", "answer": 1990 },
-      { "type": "anotherSong", "answers": [] }
-    ]
-  },
-  {
-    "id": "el-septimo-dia-sodastereo",
-    "source": { "type": "itunes", "itunesId": 321882775 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 5, "end": 9 }, { "start": 10, "end": 15 }, { "start": 20, "end": 30 }],
-    "band": "Soda Stereo",
-    "song": "(En) el Séptimo Día",
-    "hints": ["Es de una banda argentina", "Abre su disco, que salió en 1990", "«El **día** que Dios **descansó**»"],
-    "puzzles": [
-      { "type": "bpm", "answer": 106 },
-      { "type": "key", "tonic": "Si", "mode": "minor" },
-      { "type": "sameScale", "options": [321882958, 321883390, 321884368, 321882520], "answer": [321882958] }
-    ]
-  },
-  {
-    "id": "ocarina-airbag",
-    "source": { "type": "itunes", "itunesId": 6842010145 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
-    "band": "Airbag",
-    "song": "Ocarina",
-    "hints": ["Banda de rock argentina que sigue en actividad", "El disco suena a secuela de una peli: **El Club de la Pelea**", "«Flauta de barro, de forma ovalada»"],
-    "puzzles": [
-      { "type": "arrange", "answer": [201543884, 1561809102, 1755430135, 6842010139] },
-      { "type": "trackNumber", "answer": 1 },
-      { "type": "year", "answer": 2026 }
-    ]
-  },
-  {
-    "id": "ingrediente-babasonicos",
-    "source": { "type": "itunes", "itunesId": 1437850102 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
-    "band": "Babasónicos",
-    "song": "Ingrediente",
-    "hints": ["Banda de rock argentina nacida en Buenos Aires", "Es del disco **Discutible**, de 2018", "«Elemento de una receta, parte de la mezcla»"],
-    "puzzles": [
-      { "type": "disc", "answer": 1437850031, "options": [321601915, 321741692, 403461379, 1437850031, 1442976251, 1619206665] },
-      { "type": "firstSong" },
-      { "type": "arrange", "answer": [403461379, 1437850031, 1619206665, 1852749840] }
-    ]
-  },
-  {
     "id": "mi-gin-tonic-andrescalamaro",
     "source": { "type": "itunes", "itunesId": 263048690 },
     "clips": [{ "start": 21.2, "end": 23 }, { "start": 25, "end": 28 }, { "start": 1.3, "end": 4.5 }, { "start": 28, "end": 30 }],
@@ -152,45 +87,6 @@
     "puzzles": [
       { "type": "disc", "answer": 263048621, "options": [101053346, 156874032, 263048621, 1083245975, 1442573305, 1442593152] },
       { "type": "year", "answer": 2007 },
-      { "type": "anotherSong", "answers": [] }
-    ]
-  },
-  {
-    "id": "quizas-porque-suigeneris",
-    "source": { "type": "itunes", "itunesId": 321615289 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
-    "band": "Sui Generis",
-    "song": "Quizás, Porque",
-    "hints": ["Banda argentina de los 70 que empezó como dúo", "Es del disco **Vida**, de 1972", "«Capaz que, por alguna razón»"],
-    "puzzles": [
-      { "type": "anotherSong", "answers": [] },
-      { "type": "year", "answer": 1972 },
-      { "type": "firstSong" }
-    ]
-  },
-  {
-    "id": "el-toro-terciopelo-catupecumachu",
-    "source": { "type": "itunes", "itunesId": 721210548 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
-    "band": "Catupecu Machu",
-    "song": "El Toro Terciopelo",
-    "hints": ["Banda argentina de rock de fusión", "Del disco **El Mezcal y la Cobra**, de 2011", "«Un toro de pelaje suave»"],
-    "puzzles": [
-      { "type": "trackNumber", "answer": 9 },
-      { "type": "arrange", "answer": [724573601, 724076274, 713963401, 721209869] },
-      { "type": "anotherSong", "answers": [] }
-    ]
-  },
-  {
-    "id": "simple-man-lynyrdskynyrd",
-    "source": { "type": "itunes", "itunesId": 1440838314 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
-    "band": "Lynyrd Skynyrd",
-    "song": "Simple Man",
-    "hints": ["Banda de southern rock nacida en Florida", "Del disco **Pronounced Leh-Nerd Skin-Nerd**, de 1973", "«Un tipo llano, sin vueltas»"],
-    "puzzles": [
-      { "type": "trackNumber", "answer": 4 },
-      { "type": "year", "answer": 1973 },
       { "type": "anotherSong", "answers": [] }
     ]
   },
@@ -205,19 +101,6 @@
       { "type": "year", "answer": 2004 },
       { "type": "arrange", "answer": [210274067, 1159778204, 1161539183, 1156538220, 1478976850] },
       { "type": "trackNumber", "answer": 3 }
-    ]
-  },
-  {
-    "id": "take-it-easy-eagles",
-    "source": { "type": "itunes", "itunesId": 635791802 },
-    "clips": [{ "start": 0, "end": 3 }, { "start": 6, "end": 9 }, { "start": 12, "end": 16 }, { "start": 20, "end": 30 }],
-    "band": "Eagles",
-    "song": "Take It Easy",
-    "hints": ["Banda estadounidense de rock de Los Ángeles", "La escribieron Jackson Browne y Glenn Frey", "«Tomalo con calma, con tranquilidad»"],
-    "puzzles": [
-      { "type": "trackNumber", "answer": 1 },
-      { "type": "year", "answer": 1972 },
-      { "type": "anotherSong", "answers": [] }
     ]
   },
   {
@@ -257,6 +140,45 @@
       { "type": "disc", "answer": 201817114, "options": [201817114, 404699744, 404699844, 538808193, 1135614004] },
       { "type": "verse", "before": "Dicen que está Frank", "answer": "Sinatra", "after": "en mí" },
       { "type": "firstSong" }
+    ]
+  },
+  {
+    "id": "luna-de-miel-en-la-mano-virus",
+    "source": { "type": "itunes", "itunesId": 470515930 },
+    "clips": [{ "start": 0.9, "end": 2 }, { "start": 3.77, "end": 5.17 }, { "start": 14.6, "end": 17.25 }, { "start": 25.8, "end": 27.89 }],
+    "band": "Virus",
+    "song": "Luna de Miel en la Mano",
+    "hints": ["Es una banda **argentina**", "Los **Auténticos Decadentes** hicieron un cover junto a Bandalos Chinos", "«Satélite de jarabe en la mano»"],
+    "puzzles": [
+      { "type": "disc", "answer": 470515893, "options": [401537369, 401859194, 401881446, 470515893, 1443399318, 1529309734] },
+      { "type": "year", "answer": 1985 },
+      { "type": "singer", "answer": "Federico Moura", "options": ["Federico Moura", "Julio Moura", "Marcelo Moura"] }
+    ]
+  },
+  {
+    "id": "fortunate-son-creedenceclearwaterrevival",
+    "source": { "type": "itunes", "itunesId": 1440950725 },
+    "clips": [{ "start": 1.5, "end": 2 }, { "start": 18, "end": 20 }, { "start": 2.4, "end": 5.78 }, { "start": 27.5, "end": 30 }],
+    "band": "Creedence Clearwater Revival",
+    "song": "Fortunate Son",
+    "hints": ["Es una banda **estadounidense**", "Es una canción icónica de la **guerra de Vietnam**", "«Primogénito de la suerte»"],
+    "puzzles": [
+      { "type": "year", "answer": 1969 },
+      { "type": "lyrics", "verses": ["Some folks are born made to wave the flag", "Hoo, they're red, white and blue", "And when the band plays \"Hail to the chief\"", "Ooh, they point the cannon at you, Lord"] },
+      { "type": "trivia", "question": "Según la letra, el cantante no es hijo de...", "options": ["Un senador", "Un embajador", "Un profesor"], "answer": 0 }
+    ]
+  },
+  {
+    "id": "clocks-coldplay",
+    "source": { "type": "itunes", "itunesId": 1122776156 },
+    "clips": [{ "start": 23, "end": 23.7 }, { "start": 0, "end": 1 }, { "start": 4.5, "end": 8.47 }, { "start": 15.6, "end": 22 }],
+    "band": "Coldplay",
+    "song": "Clocks",
+    "hints": ["Es una banda **inglesa**", "Se reconoce por un arpegio de piano que se repite", "«Instrumentos usados para medir la hora»"],
+    "puzzles": [
+      { "type": "disc", "answer": 1122775993, "options": [1122773394, 1122775993, 1122782080, 1123076757] },
+      { "type": "arrange", "answer": [1122782080, 1122775993, 1123076757, 1122773394] },
+      { "type": "sameScale", "options": [1122773680, 1122776152, 1123076813, 726373148, 1122782281], "answer": [1122773680, 1122776152] }
     ]
   }
 ]
