@@ -7,7 +7,10 @@ description: Use when the user wants to add or create a puzzle for the Pistas ga
 
 El usuario elige la canción, los 4 clips y los hints. Los 3 desafíos se arman así: los que el usuario trae con sus datos (`--challenge`) entran tal cual y el script sortea el resto entre los que puede armar solo. Un tipo que el usuario trae no se sortea de nuevo.
 
-Los que arma solo el script: `year`, `trackNumber`, `disc`, `arrange`, `anotherSong` y `firstSong` (este último si el catálogo tiene canciones de la banda con dos años distintos). Los demás necesitan datos del usuario; ver la tabla más abajo.
+Los que arma solo el script: `year`, `trackNumber`, `disc`, `arrange`, `anotherSong` y `firstSong` (este último si el catálogo tiene canciones de la banda con dos años distintos). Los demás necesitan datos; ver la tabla más abajo. De esos:
+
+- `bpm` y `key`: **solo si el usuario los pide explícitamente.** No forman parte del sorteo: no proponerlos ni sumarlos por iniciativa propia, aunque se puedan encontrar los datos.
+- `sameScale`: se puede sumar sin que el usuario lo pida, si se cumple lo de [sameScale por cuenta propia](#samescale-por-cuenta-propia).
 
 Los comandos se corren desde la raíz del proyecto.
 
@@ -23,7 +26,7 @@ Los comandos se corren desde la raíz del proyecto.
 
    Esperar la respuesta: los clips solo los puede elegir quien escucha.
 
-   Preguntar también si quiere traer algún desafío propio (hasta 3) y con qué datos; si no, se sortean todos.
+   Preguntar también si quiere traer algún desafío propio (hasta 3) y con qué datos; si no, se sortean (con o sin un `sameScale` propio).
 
    Si el usuario pidió una fecha, agregar `--date AAAA-MM-DD`; si no, el script usa el primer día libre desde hoy.
 3. **Agregar:**
@@ -50,9 +53,22 @@ Cada uno se pasa como JSON en `--challenge`. El script lo valida y falla con un 
 | `firstSong` | opcional `songs` (2 canciones); sin eso se sortean del catálogo | `{"type":"firstSong"}` |
 
 Sobre los datos:
-- **No inventarlos.** BPM, tonalidad, trivia y cuáles son de la misma escala los aporta el usuario; si no los tiene, dejar que se sorteen otros.
+- **No inventarlos.** BPM, tonalidad y trivia los aporta el usuario; si no los tiene, dejar que se sorteen otros. Los de `sameScale` los puede aportar el usuario o salir de fuentes, como se explica abajo.
 - **Letras:** pedir pocos versos y no copiarlos de memoria; los versos los escribe el usuario.
 - Los IDs de `sameScale` se buscan con `search`; ninguno puede ser la canción del puzzle.
+
+## sameScale por cuenta propia
+
+Si quedan lugares libres, se puede armar un `sameScale` y pasarlo con `--challenge`; el resto lo sortea el script. Solo si:
+
+- la tonalidad de la canción del puzzle está **confirmada**: se buscó en la web (la memoria no alcanza) y las fuentes coinciden, con al menos dos;
+- **cada** canción de `options`, correcta o no, es de la misma banda y tiene la tonalidad confirmada igual (una opción "incorrecta" sin confirmar puede ser correcta);
+- el relativo cuenta como la misma escala (Do mayor = La menor);
+- quedan al menos una correcta y una incorrecta.
+
+Una canción con fuentes que no coinciden o con cambio de tonalidad se descarta. Si no alcanza, no usar `sameScale` y dejar que se sortee otro, sin preguntarle los datos al usuario.
+
+Al informar, listar la tonalidad de cada canción y sus fuentes.
 
 ## Cosas a saber
 
