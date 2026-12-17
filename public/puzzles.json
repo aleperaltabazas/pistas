@@ -193,5 +193,668 @@
       { "type": "year", "answer": 1984 },
       { "type": "lightning", "questions": [{ "question": "La canción fue fusionada con...", "options": ["Por Qué No Puedo Ser Del Jet Set?", "Sobredosis de T.V."], "answer": 0 }, { "question": "¿Quién se supone que viene a despertarte?", "options": ["Alguien", "Nadie"], "answer": 0 }, { "question": "Al momento de escribir la canción Cerati trabajaba en...", "options": ["Una farmacia", "Un laboratorio"], "answer": 1 }] }
     ]
+  },
+  {
+    "id": "rasguna-las-piedras-suigeneris",
+    "source": { "type": "itunes", "itunesId": 321730089 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Sui Generis",
+    "song": "Rasguña las Piedras",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 321729832, "options": [321615255, 321716229, 321729832, 1443658537] },
+      { "type": "year", "answer": 1973 },
+      { "type": "trackNumber", "answer": 5 }
+    ]
+  },
+  {
+    "id": "muchacha-almendra",
+    "source": { "type": "itunes", "itunesId": 1492113362 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Almendra",
+    "song": "Muchacha",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1492113349, "options": [534269748, 1492113349, 1604279194] },
+      { "type": "year", "answer": 1969 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "blues-de-cris-pescadorabioso",
+    "source": { "type": "itunes", "itunesId": 321510125 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Pescado Rabioso",
+    "song": "Blues de Cris",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 321510069, "options": [321510069, 321645242, 958034064] },
+      { "type": "year", "answer": 1972 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "seminare-serugiran",
+    "source": { "type": "itunes", "itunesId": 1606809107 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Serú Girán",
+    "song": "Seminare",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1606808538, "options": [321763522, 1420666042, 1444022554, 1491467959, 1606808538] },
+      { "type": "year", "answer": 1978 },
+      { "type": "trackNumber", "answer": 6 }
+    ]
+  },
+  {
+    "id": "el-amor-despues-del-amor-fitopaez",
+    "source": { "type": "itunes", "itunesId": 201571436 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Fito Páez",
+    "song": "El Amor Después del Amor",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 201571360, "options": [201571360, 321883977, 719110830, 723789679, 859237114, 6802514401] },
+      { "type": "year", "answer": 1992 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "sin-documentos-losrodriguez",
+    "source": { "type": "itunes", "itunesId": 79381932 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Los Rodríguez",
+    "song": "Sin Documentos",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 79382515, "options": [79354385, 79382515, 1443347407] },
+      { "type": "year", "answer": 1993 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "lamento-boliviano-losenanitosverdes",
+    "source": { "type": "itunes", "itunesId": 721632344 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Los Enanitos Verdes",
+    "song": "Lamento Boliviano",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 721632150, "options": [321742450, 615614849, 713941111, 721632150, 1443471521, 1443487742] },
+      { "type": "year", "answer": 1994 },
+      { "type": "trackNumber", "answer": 2 }
+    ]
+  },
+  {
+    "id": "puente-gustavocerati",
+    "source": { "type": "itunes", "itunesId": 304793008 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Gustavo Cerati",
+    "song": "Puente",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 304792998, "options": [157363880, 304792998, 325221745, 325223569, 1358493163, 1527328472] },
+      { "type": "year", "answer": 1999 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "vencedores-vencidos-patricioreyysusredonditosdericota",
+    "source": { "type": "itunes", "itunesId": 1722336106 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Patricio Rey y sus Redonditos de Ricota",
+    "song": "Vencedores Vencidos",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1722336096, "options": [1722336096, 1722339994, 1722367046, 1722371220, 1722376358, 1722550265] },
+      { "type": "year", "answer": 1988 },
+      { "type": "trackNumber", "answer": 5 }
+    ]
+  },
+  {
+    "id": "el-revelde-larenga",
+    "source": { "type": "itunes", "itunesId": 1443783609 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "La Renga",
+    "song": "El Revelde",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1443783593, "options": [1442549689, 1443783593, 1443997199, 1881332773, 1881584251, 1881756196] },
+      { "type": "year", "answer": 1998 },
+      { "type": "trackNumber", "answer": 6 }
+    ]
+  },
+  {
+    "id": "tan-solo-lospiojos",
+    "source": { "type": "itunes", "itunesId": 1603848151 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Los Piojos",
+    "song": "Tan Solo",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1603848137, "options": [1603833834, 1603848137, 1613765846, 1613767827, 6784238425, 6784808484] },
+      { "type": "year", "answer": 1992 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "y-que-babasonicos",
+    "source": { "type": "itunes", "itunesId": 403659543 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Babasónicos",
+    "song": "Y qué",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 403659432, "options": [321741692, 321752056, 403659432, 697183315, 1443195823, 1852749840] },
+      { "type": "year", "answer": 2003 },
+      { "type": "trackNumber", "answer": 10 }
+    ]
+  },
+  {
+    "id": "abarajame-illyakuryakithevalderramas",
+    "source": { "type": "itunes", "itunesId": 1443775899 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Illya Kuryaki & The Valderramas",
+    "song": "Abarajame",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1443775419, "options": [569890789, 1093606977, 1443775419, 1444047576, 1444085682, 1651482616] },
+      { "type": "year", "answer": 1995 },
+      { "type": "trackNumber", "answer": 2 }
+    ]
+  },
+  {
+    "id": "runaway-lospericos",
+    "source": { "type": "itunes", "itunesId": 723548150 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Los Pericos",
+    "song": "Runaway",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 723547800, "options": [721632909, 723346809, 723547800, 724010854, 1163680380, 1443645694] },
+      { "type": "year", "answer": 1994 },
+      { "type": "trackNumber", "answer": 7 }
+    ]
+  },
+  {
+    "id": "don-miranda",
+    "source": { "type": "itunes", "itunesId": 1043847390 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Miranda!",
+    "song": "Don",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1043847381, "options": [1043847381, 1043848308, 1043848894, 1044479511, 1072704987, 1809840732] },
+      { "type": "year", "answer": 2004 },
+      { "type": "trackNumber", "answer": 2 }
+    ]
+  },
+  {
+    "id": "chica-de-oro-elmatoaunpoliciamotorizado",
+    "source": { "type": "itunes", "itunesId": 1441207482 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Él Mató a un Policía Motorizado",
+    "song": "Chica de Oro",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1441207237, "options": [1154177909, 1246459054, 1441207237, 1692996616] },
+      { "type": "year", "answer": 2012 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "yendo-a-la-casa-de-damian-elcuartetodenos",
+    "source": { "type": "itunes", "itunesId": 1573663034 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "El Cuarteto de Nos",
+    "song": "Yendo a la Casa de Damián",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1573662612, "options": [339615499, 523330948, 913342118, 1573662612, 1813999038] },
+      { "type": "year", "answer": 2006 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "mujer-amante-ratablanca",
+    "source": { "type": "itunes", "itunesId": 1728732434 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Rata Blanca",
+    "song": "Mujer Amante",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1728732426, "options": [403438852, 1728732426] },
+      { "type": "year", "answer": 1990 },
+      { "type": "trackNumber", "answer": 2 }
+    ]
+  },
+  {
+    "id": "solo-le-pido-a-dios-leongieco",
+    "source": { "type": "itunes", "itunesId": 1689240330 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "León Gieco",
+    "song": "Sólo Le Pido a Dios",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1689240329, "options": [721669843, 723777318, 723951336, 1689240329, 1689242440, 1689251701] },
+      { "type": "year", "answer": 1978 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "la-rubia-tarada-sumo",
+    "source": { "type": "itunes", "itunesId": 321550493 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Sumo",
+    "song": "La Rubia Tarada",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 321550458, "options": [321550458, 321567831, 321858252] },
+      { "type": "year", "answer": 1985 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "los-piratas-losautenticosdecadentes",
+    "source": { "type": "itunes", "itunesId": 478021000 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Los Auténticos Decadentes",
+    "song": "Los Piratas",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 478019993, "options": [267097451, 478019993, 930969934, 1585879631, 1613569704, 1694793718] },
+      { "type": "year", "answer": 1997 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "hacelo-por-mi-attaque77",
+    "source": { "type": "itunes", "itunesId": 1613774620 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Attaque 77",
+    "song": "Hacelo por Mí",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1613773510, "options": [337619421, 337623484, 337658990, 343875509, 1457384159, 1613773510] },
+      { "type": "year", "answer": 1990 },
+      { "type": "trackNumber", "answer": 8 }
+    ]
+  },
+  {
+    "id": "una-nueva-noche-fria-callejeros",
+    "source": { "type": "itunes", "itunesId": 1043397515 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Callejeros",
+    "song": "Una Nueva Noche Fría",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1043397022, "options": [1043374272, 1043397022, 1043408290] },
+      { "type": "year", "answer": 2003 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "wadu-wadu-virus",
+    "source": { "type": "itunes", "itunesId": 401859210 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Virus",
+    "song": "Wadu Wadu",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 401859194, "options": [337610559, 401537369, 401859194, 401881446, 470516834, 1443399318] },
+      { "type": "year", "answer": 1981 },
+      { "type": "trackNumber", "answer": 12 }
+    ]
+  },
+  {
+    "id": "chau-notevagustar",
+    "source": { "type": "itunes", "itunesId": 1442399281 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "No Te Va Gustar",
+    "song": "Chau",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1442399276, "options": [258874321, 1442399276, 1442403891, 1442408685] },
+      { "type": "year", "answer": 2010 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "presente-voxdei",
+    "source": { "type": "itunes", "itunesId": 1067848952 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Vox Dei",
+    "song": "Presente",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1067848942, "options": [78500547, 470518126, 1067344706, 1067848942] },
+      { "type": "year", "answer": 1974 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "seguir-viviendo-sin-tu-amor-luisalbertospinetta",
+    "source": { "type": "itunes", "itunesId": 723583764 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Luis Alberto Spinetta",
+    "song": "Seguir Viviendo Sin Tu Amor",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 723583622, "options": [430583777, 471641089, 723583622, 859237114, 1099342666, 1443613748] },
+      { "type": "year", "answer": 1991 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "capitan-america-laspelotas",
+    "source": { "type": "itunes", "itunesId": 864883225 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Las Pelotas",
+    "song": "Capitán América",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 864883145, "options": [547599380, 864763128, 864883145, 866065649, 1498526124, 6803916301] },
+      { "type": "year", "answer": 1994 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "mil-anos-lostipitos",
+    "source": { "type": "itunes", "itunesId": 635370340 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Los Tipitos",
+    "song": "Mil Años",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 635370330, "options": [635370330, 988089518] },
+      { "type": "year", "answer": 2013 },
+      { "type": "trackNumber", "answer": 5 }
+    ]
+  },
+  {
+    "id": "loco-un-poco-turf",
+    "source": { "type": "itunes", "itunesId": 267094968 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Turf",
+    "song": "Loco un Poco",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 267094479, "options": [267094479, 267097385, 1269100192, 1457444291, 1672386064, 1825413963] },
+      { "type": "year", "answer": 2001 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "vasos-vacios-losfabulososcadillacs",
+    "source": { "type": "itunes", "itunesId": 297860436 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Los Fabulosos Cadillacs",
+    "song": "Vasos Vacíos",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 297860433, "options": [297448804, 297723078, 297762615, 297860433, 298978402, 298979026] },
+      { "type": "year", "answer": 1988 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "como-dueles-en-los-labios-mana",
+    "source": { "type": "itunes", "itunesId": 306124302 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Maná",
+    "song": "Cómo Dueles en los Labios",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 306124292, "options": [179573002, 306124292] },
+      { "type": "year", "answer": 1997 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "magia-veneno-catupecumachu",
+    "source": { "type": "itunes", "itunesId": 722225875 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Catupecu Machu",
+    "song": "Magia Veneno",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 722225843, "options": [713963401, 721209869, 722225843, 724076274, 724573601, 1563254188] },
+      { "type": "year", "answer": 2004 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "la-banda-de-rock-and-roll-ratonesparanoicos",
+    "source": { "type": "itunes", "itunesId": 280518122 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Ratones Paranoicos",
+    "song": "La Banda de Rock and Roll",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 280518104, "options": [280518104, 430564956, 431061765, 470840943, 471648530, 471659832] },
+      { "type": "year", "answer": 2004 },
+      { "type": "trackNumber", "answer": 6 }
+    ]
+  },
+  {
+    "id": "bohemian-rhapsody-queen",
+    "source": { "type": "itunes", "itunesId": 6781023657 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Queen",
+    "song": "Bohemian Rhapsody",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 6781023399, "options": [6781023113, 6781023399, 6781075236, 6781076099, 6781077459, 6781078143] },
+      { "type": "year", "answer": 1975 },
+      { "type": "trackNumber", "answer": 11 }
+    ]
+  },
+  {
+    "id": "time-pinkfloyd",
+    "source": { "type": "itunes", "itunesId": 1665303762 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Pink Floyd",
+    "song": "Time",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1665303755, "options": [1065975633, 1665303755] },
+      { "type": "year", "answer": 1973 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "sultans-of-swing-direstraits",
+    "source": { "type": "itunes", "itunesId": 1440801919 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Dire Straits",
+    "song": "Sultans of Swing",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1440801714, "options": [1440566256, 1440721443, 1440752001, 1440801714, 1440910966, 1565391787] },
+      { "type": "year", "answer": 1978 },
+      { "type": "trackNumber", "answer": 6 }
+    ]
+  },
+  {
+    "id": "in-the-end-linkinpark",
+    "source": { "type": "itunes", "itunesId": 528437613 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Linkin Park",
+    "song": "In the End",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 528436018, "options": [518869932, 528435845, 528436018, 1766137049] },
+      { "type": "year", "answer": 2000 },
+      { "type": "trackNumber", "answer": 8 }
+    ]
+  },
+  {
+    "id": "london-calling-theclash",
+    "source": { "type": "itunes", "itunesId": 684811768 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "The Clash",
+    "song": "London Calling",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 684811762, "options": [684811762, 685585931, 1606178446] },
+      { "type": "year", "answer": 1979 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "black-dog-ledzeppelin",
+    "source": { "type": "itunes", "itunesId": 580708177 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Led Zeppelin",
+    "song": "Black Dog",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 580708175, "options": [580707889, 580707916, 580708175] },
+      { "type": "year", "answer": 1971 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "sweet-child-o-mine-gunsnroses",
+    "source": { "type": "itunes", "itunesId": 1377813701 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Guns N' Roses",
+    "song": "Sweet Child O' Mine",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1377813284, "options": [1377813284, 1644728613] },
+      { "type": "year", "answer": 1987 },
+      { "type": "trackNumber", "answer": 9 }
+    ]
+  },
+  {
+    "id": "purple-haze-jimihendrix",
+    "source": { "type": "itunes", "itunesId": 344789907 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Jimi Hendrix",
+    "song": "Purple Haze",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 344789894, "options": [343567560, 344789894] },
+      { "type": "year", "answer": 1967 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "dream-on-aerosmith",
+    "source": { "type": "itunes", "itunesId": 1658644941 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Aerosmith",
+    "song": "Dream On",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1658644936, "options": [1658644643, 1658644936, 1658645027, 1658654048, 1883816624] },
+      { "type": "year", "answer": 1973 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "smoke-on-the-water-deeppurple",
+    "source": { "type": "itunes", "itunesId": 1440787908 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Deep Purple",
+    "song": "Smoke on the Water",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1440787519, "options": [696798568, 1440787519, 1442685970] },
+      { "type": "year", "answer": 1972 },
+      { "type": "trackNumber", "answer": 5 }
+    ]
+  },
+  {
+    "id": "are-you-gonna-go-my-way-lennykravitz",
+    "source": { "type": "itunes", "itunesId": 712353794 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Lenny Kravitz",
+    "song": "Are You Gonna Go My Way",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 712353727, "options": [712308582, 712353727] },
+      { "type": "year", "answer": 1993 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "seven-nation-army-thewhitestripes",
+    "source": { "type": "itunes", "itunesId": 1533513537 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "The White Stripes",
+    "song": "Seven Nation Army",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1533513536, "options": [1533513361, 1533513464, 1533513536, 1533513654] },
+      { "type": "year", "answer": 2003 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "are-you-gonna-be-my-girl-jet",
+    "source": { "type": "itunes", "itunesId": 1778047973 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Jet",
+    "song": "Are You Gonna Be My Girl",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1778047969, "options": [1713938956, 1778047969, 1778048644] },
+      { "type": "year", "answer": 2003 },
+      { "type": "trackNumber", "answer": 2 }
+    ]
+  },
+  {
+    "id": "bat-country-avengedsevenfold",
+    "source": { "type": "itunes", "itunesId": 65621021 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Avenged Sevenfold",
+    "song": "Bat Country",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 65621096, "options": [65621096, 266612870, 378658663, 672046408, 1895865206] },
+      { "type": "year", "answer": 2005 },
+      { "type": "trackNumber", "answer": 4 }
+    ]
+  },
+  {
+    "id": "basket-case-greenday",
+    "source": { "type": "itunes", "itunesId": 1160082180 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Green Day",
+    "song": "Basket Case",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1160081985, "options": [210274067, 210332704, 1156539533, 1156548651, 1160079960, 1160081985] },
+      { "type": "year", "answer": 1994 },
+      { "type": "trackNumber", "answer": 7 }
+    ]
+  },
+  {
+    "id": "drivers-license-oliviarodrigo",
+    "source": { "type": "itunes", "itunesId": 1560735424 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Olivia Rodrigo",
+    "song": "drivers license",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 1560735414, "options": [1560735414, 1694386825, 6779097512] },
+      { "type": "year", "answer": 2021 },
+      { "type": "trackNumber", "answer": 3 }
+    ]
+  },
+  {
+    "id": "dani-california-redhotchilipeppers",
+    "source": { "type": "itunes", "itunesId": 945568998 },
+    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "band": "Red Hot Chili Peppers",
+    "song": "Dani California",
+    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "puzzles": [
+      { "type": "disc", "answer": 945562992, "options": [945562992, 945578420, 1109250450] },
+      { "type": "year", "answer": 2006 },
+      { "type": "trackNumber", "answer": 1 }
+    ]
   }
 ]
