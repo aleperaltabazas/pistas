@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "backoffice": "vite --config backoffice/vite.config.ts",
     "test": "vitest run"
   },
   "dependencies": {
@@ -26,6 +27,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^29.1.1",
     "oxlint": "^1.94.0",
+    "react-select": "^5.10.2",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^4.1.12"

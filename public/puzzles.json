@@ -67,7 +67,7 @@
   {
     "id": "good-4-u-oliviarodrigo",
     "source": { "type": "itunes", "itunesId": 1560735856 },
-    "clips": [{ "start": 9.8, "end": 10.7 }, { "start": 16.3, "end": 18.1 }, { "start": 25.3, "end": 27.8 }, {"start": 12.5, "end": 16.2}],
+    "clips": [{ "start": 9.8, "end": 10.7 }, { "start": 16.3, "end": 18.1 }, { "start": 25.3, "end": 27.8 }, { "start": 12.5, "end": 16.2 }],
     "band": "Olivia Rodrigo",
     "song": "good 4 u",
     "hints": ["La canción es en inglés", "La cantante se hizo conocida actuando en Disney", "«Bien por vos (sarcástico)»"],
@@ -93,7 +93,7 @@
   {
     "id": "holiday-greenday",
     "source": { "type": "itunes", "itunesId": 1161539473 },
-    "clips": [{ "start": 6.3, "end": 7.3 }, { "start": 10.2, "end": 13.15 }, {"start": 25.2, "end": 28.3}, { "start": 14, "end": 20.5 }],
+    "clips": [{ "start": 6.3, "end": 7.3 }, { "start": 10.2, "end": 13.15 }, { "start": 25.2, "end": 28.3 }, { "start": 14, "end": 20.5 }],
     "band": "Green Day",
     "song": "Holiday",
     "hints": ["Es en inglés", "Es una crítica directa al gobierno de **George W. Bush**", "«De vacaciones»"],
@@ -135,7 +135,7 @@
     "clips": [{ "start": 15.8, "end": 17.8 }, { "start": 2, "end": 4.5 }, { "start": 12, "end": 15.6 }, { "start": 18, "end": 24 }],
     "band": "Estelares",
     "song": "Un Dia Perfecto",
-    "hints": ["es una banda platense", "la canción celebra el amor y la vida", "«Una jornada insuperable»"],
+    "hints": ["Es una banda platense", "La canción celebra el amor y la vida", "«Una jornada insuperable»"],
     "puzzles": [
       { "type": "disc", "answer": 201817114, "options": [201817114, 404699744, 404699844, 538808193, 1135614004] },
       { "type": "verse", "before": "Dicen que está Frank", "answer": "Sinatra", "after": "en mí" },
@@ -179,6 +179,19 @@
       { "type": "disc", "answer": 1122775993, "options": [1122773394, 1122775993, 1122782080, 1123076757] },
       { "type": "arrange", "answer": [1122782080, 1122775993, 1123076757, 1122773394] },
       { "type": "sameScale", "options": [1122773680, 1122776152, 1123076813, 726373148, 1122782281], "answer": [1122773680, 1122776152] }
+    ]
+  },
+  {
+    "id": "te-hacen-falta-vitaminas-sodastereo",
+    "source": { "type": "itunes", "itunesId": 321883726 },
+    "clips": [{ "start": 6.2, "end": 7.7 }, { "start": 12.7, "end": 14.3 }, { "start": 19, "end": 20 }, { "start": 20.6, "end": 25 }],
+    "band": "Soda Stereo",
+    "song": "Te Hacen Falta Vítaminas",
+    "hints": ["La banda es **argentina**", "Con esta canción **cierra el último recital en vivo**", "«Careces de micronutrientes esenciales»"],
+    "puzzles": [
+      { "type": "disc", "answer": 321883646, "options": [309452426, 321882453, 321882757, 321883378, 321883646] },
+      { "type": "year", "answer": 1984 },
+      { "type": "lightning", "questions": [{ "question": "La canción fue fusionada con...", "options": ["Por Qué No Puedo Ser Del Jet Set?", "Sobredosis de T.V."], "answer": 0 }, { "question": "¿Quién se supone que viene a despertarte?", "options": ["Alguien", "Nadie"], "answer": 0 }, { "question": "Al momento de escribir la canción Cerati trabajaba en...", "options": ["Una farmacia", "Un laboratorio"], "answer": 1 }] }
     ]
   }
 ]
