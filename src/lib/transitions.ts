@@ -21,6 +21,7 @@ const EFFECTS: Record<ScreenType, Effect> = {
   lyrics: 'down',
   sameScale: 'left',
   key: 'up',
+  lightning: 'zoom-in',
   result: 'zoom-out',
 }
 

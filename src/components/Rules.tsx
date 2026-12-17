@@ -1,4 +1,4 @@
-import { BAND_COST, BAND_UNLOCK, CHALLENGE_MAX, SLOT_COST, SLOT_COUNT, SLOT_EMOJI, SONG_MAX } from '../lib/game'
+import { BAND_COST, BAND_UNLOCK, CHALLENGE_MAX, LIGHTNING_SECONDS, SLOT_COST, SLOT_COUNT, SLOT_EMOJI, SONG_MAX } from '../lib/game'
 import { Modal } from './Modal'
 
 export function Rules({ onClose }: { onClose: () => void }) {
@@ -18,6 +18,9 @@ export function Rules({ onClose }: { onClose: () => void }) {
         </p>
         <p>
           Después vienen los desafíos sobre el disco, con una sola chance cada uno: suman hasta <b>{CHALLENGE_MAX} puntos</b> cada uno.
+        </p>
+        <p>
+          El <b>relámpago</b> son preguntas de dos opciones, con {LIGHTNING_SECONDS} segundos cada una: si se acaba el tiempo, cuenta como error. Si sacás todo, te espera una <b>extra</b> de regalo, sin puntos.
         </p>
         <button className="primary" autoFocus onClick={onClose}>¡A jugar!</button>
     </Modal>

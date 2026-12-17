@@ -7,7 +7,7 @@ import { Result } from './components/Result'
 import { Rules } from './components/Rules'
 import { Score } from './components/Score'
 import { SongPhase } from './components/SongPhase'
-import { songValue, type Line, type Slot } from './lib/game'
+import { BONUS_EMOJI, isPerfect, songValue, type Line, type Slot } from './lib/game'
 import type { Loaded } from './lib/load'
 import { hasSeenRules, loadProgress, markRulesSeen, saveProgress, type Feedback, type Progress } from './lib/progress'
 import { effectFor, type ScreenType } from './lib/transitions'
@@ -24,7 +24,9 @@ export function Game(game: Loaded) {
     markRulesSeen()
     setShowRules(false)
   }
-  const challenge = puzzle.puzzles[step - 1]
+  // la extra viene después de los desafíos y solo si se sacó todo
+  const bonus = step === puzzle.puzzles.length + 1 && isPerfect(lines) ? puzzle.bonus : undefined
+  const challenge = puzzle.puzzles[step - 1] ?? bonus
   // mientras la canción sigue en juego, cuenta lo que todavía vale
   const score = lines.length ? lines.reduce((sum, line) => sum + line.points, 0) : songValue(slots, bandAsked)
   const { leaving, leaveThen } = useTransition()
@@ -65,7 +67,9 @@ export function Game(game: Loaded) {
     if (feedback) return <Answer {...feedback} album={step > 0 && revealAlbum ? album : null} albums={game.albums} onContinue={next} />
     if (step === 0) return <SongPhase puzzle={puzzle} catalog={game.catalog} player={player} slots={slots} bandAsked={bandAsked} bandFound={bandFound} onSpend={spend} onAskBand={askBand} onDone={done} />
     if (!challenge) return <Result number={number} lines={lines} album={album} song={puzzle.song} band={puzzle.band} />
-    return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={done} />
+    // la extra no suma ni resta: queda en el resultado solo como ⭐ con su marca
+    const onDone = bonus ? (line: Line | null, answer: Feedback) => done(line && { emoji: BONUS_EMOJI, mark: line.mark, points: 0, max: 0 }, answer) : done
+    return <ChallengeView {...game} challenge={challenge} revealAlbum={revealAlbum} onDone={onDone} />
   }
 
   return (
@@ -90,7 +94,7 @@ export function Game(game: Loaded) {
         >
           {step > 0 && challenge && (
           <p className="step">
-            {step} de {puzzle.puzzles.length} · <b>{puzzle.song}</b>
+            {bonus ? 'Extra' : `${step} de ${puzzle.puzzles.length}`} · <b>{puzzle.song}</b>
           </p>
         )}
           {view()}

@@ -11,3 +11,7 @@ test('canción, respuesta y resultado tienen su efecto', () => {
   expect(effectFor({ type: 'answer' })).toBe('zoom-in')
   expect(effectFor({ type: 'result' })).toBe('zoom-out')
 })
+
+test('el relámpago tiene su efecto', () => {
+  expect(effectFor({ type: 'lightning' })).toBeTruthy()
+})

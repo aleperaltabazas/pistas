@@ -30,6 +30,10 @@ export type Challenge =
   | { type: 'singer'; answer: string; options: string[] }
   /** question admite Markdown dentro de la línea; answer es la posición en options; note aclara después */
   | { type: 'trivia'; question: string; options: string[]; answer: number; note?: string }
+  /** Preguntas binarias contestadas contra reloj: LIGHTNING_SECONDS cada una, igual para todos los relámpagos */
+  | { type: 'lightning'; questions: LightningQuestion[] }
+
+export type LightningQuestion = { question: string; options: [string, string]; answer: 0 | 1 }
 
 /** De dónde sale el audio. Para sumar una fuente: agregar su variante acá y resolverla en source.ts */
 export type Source = { type: 'itunes'; itunesId: number }
@@ -43,6 +47,8 @@ export type Puzzle = {
   song: string
   hints: string[]
   puzzles: Challenge[]
+  /** Trivia de nicho que solo se juega si se llegó al máximo en todo lo anterior; no suma puntos */
+  bonus?: Extract<Challenge, { type: 'trivia' }>
 }
 
 /** En qué se gastó cada oportunidad: pedir una pista de texto, pedir un clip o arriesgar y errar */
@@ -60,6 +66,12 @@ export const BAND_UNLOCK = 2
 export const BAND_EMOJI = '🎸'
 export const SLOT_COST: Record<Slot['type'], number> = { miss: 1, text: 2, audio: 5 }
 export const SLOT_EMOJI: Record<Slot['type'], string> = { miss: '❌', text: '📝', audio: '🔊' }
+
+/** Segundos para cada pregunta del relámpago: el mismo en todos */
+export const LIGHTNING_SECONDS = 8
+/** Cuánto se ve si estuvo bien o mal antes de pasar a la siguiente */
+export const LIGHTNING_PAUSE_MS = 700
+export const BONUS_EMOJI = '⭐'
 
 export const BAND_HIT_EMOJI = '🟨'
 /** Un error con la banda correcta se marca en amarillo */
@@ -151,6 +163,15 @@ export function scoreSameScale(picked: number[], answer: number[]): Score {
   const points = Math.round((CHALLENGE_MAX * Math.max(0, hits - wrong)) / answer.length)
   return { points, max: CHALLENGE_MAX, mark: hits === answer.length && !wrong ? '✅' : points ? '🟨' : '❌' }
 }
+
+/** Cada pregunta vale lo mismo; las que se pasan de tiempo cuentan como error */
+export function scoreLightning(hits: number, total: number): Score {
+  const points = Math.round((CHALLENGE_MAX * hits) / total)
+  return { points, max: CHALLENGE_MAX, mark: hits === total ? '✅' : points ? '🟨' : '❌' }
+}
+
+/** Todo lo jugado hasta ahora valió su máximo: habilita la fase extra */
+export const isPerfect = (lines: Line[]) => lines.length > 0 && lines.every((line) => line.points === line.max)
 
 export function scoreTrack(guess: number, answer: number): Score {
   const diff = Math.abs(guess - answer)

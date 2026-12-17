@@ -1,4 +1,4 @@
-import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreArrange, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
+import { CHALLENGE_MAX, isOtherSong, isSame, pickSongs, sameAlbumDetail, plainVerse, scoreArrange, scoreBpm, scoreLightning, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, type Challenge, type Line, type Score } from '../lib/game'
 import { NOTES, pitchClass, scoreKey } from '../lib/music'
 import { otherSongOptions } from '../lib/catalog'
 import type { Loaded } from '../lib/load'
@@ -10,6 +10,7 @@ import { Choices } from './Choices'
 import { FirstSong } from './FirstSong'
 import { HintText } from './HintText'
 import { DiscPicker } from './DiscPicker'
+import { Lightning } from './Lightning'
 import { Lyrics } from './Lyrics'
 import { KeyPicker } from './KeyPicker'
 import { SameScale } from './SameScale'
@@ -77,6 +78,11 @@ export function ChallengeView({ challenge, revealAlbum, puzzle, catalog, album, 
             const answer = challenge.options[challenge.answer]
             done('💬', allOrNothing(i === challenge.answer), [strong(answer), `.${challenge.note ? ` ${challenge.note}` : ''}`])
           }} />
+      )
+    case 'lightning':
+      return (
+        <Lightning questions={challenge.questions}
+          onDone={(hits) => done('⚡', scoreLightning(hits, challenge.questions.length), ['Acertaste ', strong(hits), ` de ${challenge.questions.length}.`])} />
       )
     case 'key': {
       const name = (note: number, mode: string) => `${note === pitchClass(challenge.tonic) ? challenge.tonic : NOTES[note]} ${mode === 'major' ? 'mayor' : 'menor'}`

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, parseVerse, plainVerse, scoreArrange, scoreBpm, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, shareText } from './game'
+import { pickSongs, sameAlbumDetail, isOtherSong, isSame, resolveClips, songLine, parseVerse, plainVerse, scoreArrange, scoreBpm, scoreLightning, isPerfect, scoreLyrics, scoreSameScale, scoreTrack, scoreYear, shareText } from './game'
 
 describe('isSame', () => {
   test('ignora tildes, mayúsculas y puntuación', () => {
@@ -194,5 +194,25 @@ describe('scoreSameScale', () => {
   test('no baja de 0, y no elegir nada tampoco suma', () => {
     expect(scoreSameScale([3, 4, 5], answer).points).toBe(0)
     expect(scoreSameScale([], answer)).toEqual({ points: 0, max: 20, mark: '❌' })
+  })
+})
+
+describe('scoreLightning', () => {
+  test('cada acierto vale lo mismo y suman 20', () => {
+    expect(scoreLightning(4, 4)).toEqual({ points: 20, max: 20, mark: '✅' })
+    expect(scoreLightning(2, 4)).toEqual({ points: 10, max: 20, mark: '🟨' })
+    expect(scoreLightning(1, 3)).toEqual({ points: 7, max: 20, mark: '🟨' })
+    expect(scoreLightning(0, 3)).toEqual({ points: 0, max: 20, mark: '❌' })
+  })
+})
+
+describe('isPerfect', () => {
+  const line = (points: number, max: number) => ({ emoji: 'x', mark: '', points, max })
+  test('solo si todas las líneas valen su máximo', () => {
+    expect(isPerfect([line(40, 40), line(20, 20)])).toBe(true)
+    expect(isPerfect([line(40, 40), line(19, 20)])).toBe(false)
+  })
+  test('sin líneas no es perfecto', () => {
+    expect(isPerfect([])).toBe(false)
   })
 })

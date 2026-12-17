@@ -32,8 +32,8 @@ const keyFor = (puzzle: Puzzle) => `pistas:progreso:${puzzle.id}`
 /** Subir al cambiar la forma de Progress, para no leer datos viejos */
 const FORMAT = 7
 
-// lo guardado solo sirve si la canción y los desafíos son los mismos
-const fingerprint = (puzzle: Puzzle) => JSON.stringify([FORMAT, puzzle.source, puzzle.clips, puzzle.puzzles])
+// lo guardado solo sirve si la canción y los desafíos son los mismos (la extra solo cuenta si hay)
+const fingerprint = (puzzle: Puzzle) => JSON.stringify([FORMAT, puzzle.source, puzzle.clips, puzzle.puzzles, ...(puzzle.bonus ? [puzzle.bonus] : [])])
 
 // el almacenamiento puede estar bloqueado o lleno: en ese caso se juega sin guardar
 export function loadProgress(puzzle: Puzzle): Progress {

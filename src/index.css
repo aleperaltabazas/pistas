@@ -144,6 +144,15 @@ img { display: block; aspect-ratio: 1; border-radius: 3px; background: #d9ccb4; 
 .verse { margin: 0; padding: 8px 10px; font-size: 15px; line-height: 1.35; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; }
 .choices { display: grid; gap: 8px; }
 .choices button { padding: 12px 14px; text-align: left; font-size: 15px; line-height: 1.3; }
+.lightning-count { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 14px; color: var(--soft); }
+.lightning-count b { font: 28px var(--display); color: var(--accent); }
+.lightning-bar { height: 8px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--card); overflow: hidden; }
+.lightning-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: relampago var(--seconds) linear forwards; }
+.lightning-bar.stopped i { animation-play-state: paused; }
+@keyframes relampago { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.choices.lightning button:disabled { opacity: 1; }
+.choices.lightning button[data-result='right'] { background: #2f7d4f; color: var(--on); border-color: #2f7d4f; }
+.choices.lightning button[data-result='wrong'] { background: var(--accent); color: var(--on); }
 .covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .covers button { display: grid; gap: 4px; align-content: start; padding: 4px; font-size: 11px; line-height: 1.2; }
 .covers img { width: 100%; }

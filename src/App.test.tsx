@@ -938,6 +938,124 @@ describe('trivia', () => {
   })
 })
 
+describe('relámpago', () => {
+  const lightning = {
+    type: 'lightning' as const,
+    questions: [
+      { question: '¿Signos salió en 1986?', options: ['Sí', 'No'] as [string, string], answer: 0 as const },
+      { question: '¿Zeta toca el bajo?', options: ['Sí', 'No'] as [string, string], answer: 1 as const },
+    ],
+  }
+  const answer = async (name: string, next: string | null) => {
+    await click(name)
+    if (next) await screen.findByRole('heading', { name: next }, { timeout: 3000 })
+  }
+
+  test('se responde tocando, sin Responder, y suma por cada acierto', async () => {
+    await toChallenge(lightning)
+    await screen.findByRole('heading', { name: lightning.questions[0].question })
+    expect(screen.queryByRole('button', { name: 'Responder' })).toBeNull()
+    await answer('Sí', lightning.questions[1].question)
+    await click('Sí') // error
+    await screen.findByText('¡Casi!', {}, { timeout: 3000 })
+    expect(score()).toBe('Puntaje: 10')
+    expect(detail().textContent).toBe('Acertaste 1 de 2.')
+  })
+
+  test('acertar todas vale 20 y el resultado compartible lo cuenta con ⚡', async () => {
+    await toChallenge(lightning)
+    await answer('Sí', lightning.questions[1].question)
+    await click('No')
+    await screen.findByText('¡Bien!', {}, { timeout: 3000 })
+    expect(score()).toBe('Puntaje: 20')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('⚡ ✅')
+  })
+})
+
+describe('fase extra', () => {
+  const bonus = {
+    type: 'trivia' as const,
+    question: '¿Quién grabó los coros?',
+    options: ['Gustavo', 'Charly'],
+    answer: 0,
+    note: 'Dato de nicho.',
+  }
+  const trivia = { type: 'trivia' as const, question: 'Pregunta', options: ['Bien', 'Mal'], answer: 0 }
+
+  async function perfectSong() {
+    render(<App />)
+    await type('Banda', 'soda stereo')
+    await type('Canción', 'persiana americana')
+    await click('Responder')
+    await click('Continuar')
+  }
+
+  test('con 100% aparece al final, sin sumar puntos', async () => {
+    served = { ...puzzle, puzzles: [trivia], bonus }
+    await perfectSong()
+    await click('Bien')
+    await click('Responder')
+    await click('Continuar')
+    expect(await screen.findByRole('heading', { name: '¿Quién grabó los coros?' })).toBeTruthy()
+    expect(document.querySelector('.step')!.textContent).toContain('Extra')
+    await click('Gustavo')
+    await click('Responder')
+    expect(await screen.findByText('¡Bien!')).toBeTruthy()
+    expect(detail().textContent).toBe('Gustavo. Dato de nicho.')
+    expect(score()).toBe('Puntaje: 60')
+    await click('Continuar')
+    const share = (await screen.findByTestId('share')).textContent!
+    expect(share).toContain('Pistas #1 — 60/60')
+    expect(share).toContain('⭐ ✅')
+  })
+
+  test('errar la extra también se cuenta, sin restar', async () => {
+    served = { ...puzzle, puzzles: [trivia], bonus }
+    await perfectSong()
+    await click('Bien')
+    await click('Responder')
+    await click('Continuar')
+    await click('Charly')
+    await click('Responder')
+    await screen.findByText('No')
+    await click('Continuar')
+    const share = (await screen.findByTestId('share')).textContent!
+    expect(share).toContain('Pistas #1 — 60/60')
+    expect(share).toContain('⭐ ❌')
+  })
+
+  test('si no se llegó al 100% no aparece', async () => {
+    served = { ...puzzle, puzzles: [trivia], bonus }
+    await perfectSong()
+    await click('Mal')
+    await click('Responder')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).not.toContain('⭐')
+    expect(screen.queryByRole('heading', { name: '¿Quién grabó los coros?' })).toBeNull()
+  })
+
+  test('un puzzle sin extra termina igual con el 100%', async () => {
+    served = { ...puzzle, puzzles: [trivia] }
+    await perfectSong()
+    await click('Bien')
+    await click('Responder')
+    await click('Continuar')
+    expect((await screen.findByTestId('share')).textContent).toContain('Pistas #1 — 60/60')
+  })
+
+  test('recargar en la extra no la salta ni la repite', async () => {
+    served = { ...puzzle, puzzles: [trivia], bonus }
+    await perfectSong()
+    await click('Bien')
+    await click('Responder')
+    await click('Continuar')
+    await screen.findByRole('heading', { name: '¿Quién grabó los coros?' })
+    reload()
+    expect(await screen.findByRole('heading', { name: '¿Quién grabó los coros?' })).toBeTruthy()
+  })
+})
+
 describe('numeración', () => {
   beforeEach(() => {
     others = [{ ...puzzle, id: 'y', song: 'Otra' }, { ...puzzle, id: 'z' }]
