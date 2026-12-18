@@ -188,10 +188,11 @@
     "band": "Soda Stereo",
     "song": "Te Hacen Falta Vítaminas",
     "hints": ["La banda es **argentina**", "Con esta canción **cierra el último recital en vivo**", "«Careces de micronutrientes esenciales»"],
+    "bonus": { "type": "trivia", "question": "Al momento de grabar el vídeoclip Gustavo Cerati se encontraba trabajando en...", "options": ["Una farmacia", "Un laboratorio", "Un consultorio médico"], "answer": 1 },
     "puzzles": [
       { "type": "disc", "answer": 321883646, "options": [309452426, 321882453, 321882757, 321883378, 321883646] },
       { "type": "year", "answer": 1984 },
-      { "type": "lightning", "questions": [{ "question": "La canción fue fusionada con...", "options": ["Por Qué No Puedo Ser Del Jet Set?", "Sobredosis de T.V."], "answer": 0 }, { "question": "¿Quién se supone que viene a despertarte?", "options": ["Alguien", "Nadie"], "answer": 0 }, { "question": "Al momento de escribir la canción Cerati trabajaba en...", "options": ["Una farmacia", "Un laboratorio"], "answer": 1 }] }
+      { "type": "lightning", "questions": [{ "question": "La canción fue fusionada con...", "options": ["Por Qué No Puedo Ser Del Jet Set?", "Sobredosis de T.V."], "answer": 0 }, { "question": "¿Quién se supone que viene a despertarte?", "options": ["Alguien", "Nadie"], "answer": 0 }, { "question": "La canción es...", "options": ["Original de Soda Stereo", "Un cover de _Los Encargados_"], "answer": 1 }] }
     ]
   },
   {
@@ -265,24 +266,25 @@
     "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
     "band": "Los Rodríguez",
     "song": "Sin Documentos",
-    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "hints": ["Es una banda **argentina**", "En la banda tocan **dos hermanos**", "«Carente de identificaciones»"],
     "puzzles": [
-      { "type": "disc", "answer": 79382515, "options": [79354385, 79382515, 1443347407] },
       { "type": "year", "answer": 1993 },
-      { "type": "trackNumber", "answer": 4 }
+      { "type": "trackNumber", "answer": 4 },
+      { "type": "verse", "before": "Quiero ser el único que te muerda la ", "answer": "boca", "after": "" }
     ]
   },
   {
     "id": "lamento-boliviano-losenanitosverdes",
     "source": { "type": "itunes", "itunesId": 721632344 },
-    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "clips": [{ "start": 22.7, "end": 24.5 }, { "start": 2.2, "end": 5.1 }, { "start": 10, "end": 15.6 }, { "start": 20, "end": 27.6 }],
     "band": "Los Enanitos Verdes",
     "song": "Lamento Boliviano",
-    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "hints": ["Es una banda **argentina**", "El título hace referencia a **otro país**", "«Sollozo de un país al norte»"],
+    "bonus": { "type": "trivia", "question": "La letra de la canción se desprende de una novela de Gabriel García Márquez", "options": ["Crónica de una muerte anunciada", "Cien años de soledad"], "answer": 0 },
     "puzzles": [
-      { "type": "disc", "answer": 721632150, "options": [321742450, 615614849, 713941111, 721632150, 1443471521, 1443487742] },
       { "type": "year", "answer": 1994 },
-      { "type": "trackNumber", "answer": 2 }
+      { "type": "lightning", "questions": [{ "question": "El cantante venía de otro planeta. ¿De cuál?", "options": ["Saturno", "Marte"], "answer": 1 }, { "question": "La canción es original de...", "options": ["Alcohol Etílico", "Los Súper Ratones"], "answer": 0 }, { "question": "¿Cómo está el cantante?", "options": ["Borracho y loco", "Colgado y loco"], "answer": 0 }] },
+      { "type": "verse", "before": "Es mi ", "answer": "situación", "after": " una desolación" }
     ]
   },
   {
@@ -379,14 +381,14 @@
   {
     "id": "don-miranda",
     "source": { "type": "itunes", "itunesId": 1043847390 },
-    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "clips": [{ "start": 10.6, "end": 11.3 }, { "start": 18.6, "end": 19.4 }, { "start": 2.5, "end": 4.2 }, { "start": 26.5, "end": 30 }],
     "band": "Miranda!",
     "song": "Don",
-    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "hints": ["Es un **dúo** de **Argentina**", "El error más frecuente con el nombre de la canción es pensar que es «**la guitarra de alguien**»", "«Talento»"],
     "puzzles": [
-      { "type": "disc", "answer": 1043847381, "options": [1043847381, 1043848308, 1043848894, 1044479511, 1072704987, 1809840732] },
+      { "type": "disc", "answer": 1043847381, "options": [1043376083, 1043847381, 1043848308, 1043848894, 1044479511, 1072704987] },
       { "type": "year", "answer": 2004 },
-      { "type": "trackNumber", "answer": 2 }
+      { "type": "bpm", "answer": 120 }
     ]
   },
   {
@@ -496,14 +498,14 @@
   {
     "id": "wadu-wadu-virus",
     "source": { "type": "itunes", "itunesId": 401859210 },
-    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "clips": [{ "start": 18, "end": 19.3 }, { "start": 8.5, "end": 9.8 }, { "start": 24.2, "end": 26.8 }, { "start": 0.3, "end": 3.3 }],
     "band": "Virus",
     "song": "Wadu Wadu",
-    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "hints": ["Es una banda **argentina**", "La canción se llama **como el disco** y marca el **debut** de la banda", "*El título son dos palabras ficticias repetidas*"],
     "puzzles": [
-      { "type": "disc", "answer": 401859194, "options": [337610559, 401537369, 401859194, 401881446, 470516834, 1443399318] },
       { "type": "year", "answer": 1981 },
-      { "type": "trackNumber", "answer": 12 }
+      { "type": "arrange", "answer": [401859194, 1529309734, 470515893, 401881446] },
+      { "type": "key", "tonic": "Fa", "mode": "major" }
     ]
   },
   {
@@ -821,14 +823,14 @@
   {
     "id": "basket-case-greenday",
     "source": { "type": "itunes", "itunesId": 1160082180 },
-    "clips": [{ "start": 0, "end": 1 }, { "start": 1, "end": 2 }, { "start": 2, "end": 3 }, { "start": 3, "end": 4 }],
+    "clips": [{ "start": 22.7, "end": 24.6 }, { "start": 19.8, "end": 21.3 }, { "start": 0, "end": 3.4 }, { "start": 12.9, "end": 18.5 }],
     "band": "Green Day",
     "song": "Basket Case",
-    "hints": ["Pista 1 (pendiente)", "Pista 2 (pendiente)", "Pista 3 (pendiente)"],
+    "hints": ["Es una banda **estadounidense**", "Es la canción **más conocida** de la banda", "(Eufemismo) «Caso perdido»"],
     "puzzles": [
-      { "type": "disc", "answer": 1160081985, "options": [210274067, 210332704, 1156539533, 1156548651, 1160079960, 1160081985] },
+      { "type": "disc", "answer": 1160081985, "options": [210274067, 1159778204, 1160079960, 1160081195, 1160081985, 1161539183] },
       { "type": "year", "answer": 1994 },
-      { "type": "trackNumber", "answer": 7 }
+      { "type": "arrange", "answer": [210274067, 1160081985, 1160079960, 1159778204, 1160081195, 1161539183] }
     ]
   },
   {
@@ -855,6 +857,19 @@
       { "type": "disc", "answer": 945562992, "options": [945562992, 945578420, 1109250450] },
       { "type": "year", "answer": 2006 },
       { "type": "trackNumber", "answer": 1 }
+    ]
+  },
+  {
+    "id": "imagenes-retro-sodastereo",
+    "source": { "type": "itunes", "itunesId": 321883408 },
+    "clips": [{ "start": 26.6, "end": 28.5 }, { "start": 13.5, "end": 15.4 }, { "start": 8.4, "end": 12.8 }, { "start": 1.1, "end": 8.3 }],
+    "band": "Soda Stereo",
+    "song": "Imágenes Retro",
+    "hints": ["Es de una banda **argentina**", "*Mis ojos perciben otra vez...*", "«Ilustración *vintage*»"],
+    "puzzles": [
+      { "type": "disc", "answer": 321883378, "options": [309452426, 321882453, 321883378, 321883646, 321884222] },
+      { "type": "trivia", "question": "Según la letra, ¿qué parece esto?", "options": ["Un funeral", "Un casamiento", "Un museo de cera"], "answer": 2 },
+      { "type": "firstSong", "songs": ["Imágenes Retro", "En la Ciudad de la Furia"] }
     ]
   }
 ]

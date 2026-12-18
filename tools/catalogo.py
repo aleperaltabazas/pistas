@@ -155,7 +155,8 @@ DISCOGRAFIAS = {
     "Virus": (1407747416, [
         (401859194, "Wadu-Wadu", 1981), (1443399318, "Recrudece", 1982),
         (1529309734, "Agujero Interior", 1983), (470516834, "Relax", 1984),
-        (470515893, "Locura", 1985), (401881446, "Superficies de Placer", 1987),
+        (470515893, "Locura", 1985), (470518142, "Vivo", 1986),
+        (401881446, "Superficies de Placer", 1987),
         (401537369, "Tierra del Fuego", 1989), (337610559, "9", 1998)]),
     "Los Abuelos de la Nada": (253024820, [
         (1767596479, "Los Abuelos de la Nada", 1982), (1838553572, "Vasos y Besos", 1983),
@@ -274,12 +275,15 @@ RECORTES = {696798568: 8}
 # Discos cuyo trackCount cuenta un ítem que no es una canción (están todos los temas).
 CON_EXTRAS = {574050396, 1065975633, 1478976850}
 
+# Discos en vivo: sus temas se listan sin la marca de versión, con el nombre de la canción.
+EN_VIVO = {470518142}
+
 # Erratas de acentuación recurrentes en los metadatos de la tienda.
 ERRATAS = {
     "Vída": "Vida", "Víento": "Viento", "Víentito": "Vientito", "Airé": "Aire",
     "Divíno": "Divino", "Medíañoche": "Medianoche", "Sobrío": "Sobrio", "Perdída": "Perdida",
     "Veraño": "Verano", "Paisaño": "Paisano", "Llaño": "Llano", "Víolada": "Violada",
-    "Lluvía": "Lluvia", "Díamante": "Diamante", "Canciónes": "Canciones",
+    "Lluvía": "Lluvia", "Díamante": "Diamante", "Interíor": "Interior", "Canciónes": "Canciones",
 }
 
 SUFIJO_EDICION = re.compile(
@@ -288,6 +292,7 @@ SUFIJO_EDICION = re.compile(
     re.IGNORECASE)
 SUFIJO_EXTRA = re.compile(r"\s*[\(\[][^()\[\]]*(?:en vivo|\blive\b|\bdemo\b|bonus)[^()\[\]]*[\)\]]",
                           re.IGNORECASE)
+SUFIJO_VERSION = re.compile(r"\s*[\(\[](?:live|en vivo|estudio versión)[\)\]]$", re.IGNORECASE)
 
 
 def cache_por_defecto():
@@ -333,6 +338,10 @@ def limpiar(titulo):
     titulo = SUFIJO_EDICION.sub("", titulo)
     titulo = re.sub(r"\w+", lambda m: ERRATAS.get(m.group(), m.group()), titulo)
     return unicodedata.normalize("NFC", " ".join(titulo.split()))
+
+
+def sin_marca_de_version(titulo):
+    return SUFIJO_VERSION.sub("", titulo)
 
 
 def depurar(canciones):
@@ -446,7 +455,10 @@ def main():
             if i not in CON_EXTRAS and i not in recortes and not completo(i, discos, temas):
                 problemas.append(f"{banda}: '{titulo}' trae {len(temas[i])}/{info['trackCount']} temas")
             claves = sorted(temas[i])[:recortes.get(i)]
-            canciones = depurar([limpiar(temas[i][k]) for k in claves])
+            nombres = [limpiar(temas[i][k]) for k in claves]
+            if i in EN_VIVO:
+                nombres = [sin_marca_de_version(n) for n in nombres]
+            canciones = depurar(nombres)
             albums.append({"itunesId": i, "title": titulo, "year": anio, "songs": canciones})
             real = int(info.get("releaseDate", "0000")[:4])
             if real != anio:
