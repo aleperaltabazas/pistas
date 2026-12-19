@@ -24,6 +24,7 @@ button.danger { color: #b00020; border-color: #b00020; }
 .pick { display: block; width: 100%; text-align: left; margin-bottom: 2px; }
 .field { display: block; margin-bottom: .4rem; }
 .field > span { display: block; font-size: .85rem; color: #555; }
+.check { display: flex; gap: .4rem; align-items: center; font-size: .85rem; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .row { display: flex; gap: .5rem; align-items: center; margin-bottom: .2rem; }
 .row input:not([type=checkbox]):not([type=radio]) { margin-bottom: 0; }

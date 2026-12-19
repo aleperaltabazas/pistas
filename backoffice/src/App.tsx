@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import type { Catalog } from '../../src/lib/catalog.ts'
 import type { Puzzle } from '../../src/lib/game.ts'
-import { numbering, type Schedule } from '../../src/lib/schedule.ts'
+import { dateKey, numbering, type Schedule } from '../../src/lib/schedule.ts'
 import { loadCatalog, loadPuzzles, loadSchedule, savePuzzles, saveSchedule } from './api.ts'
 import { Calendar } from './Calendar.tsx'
 import { emptyPuzzle } from './challenges.ts'
+import { listPuzzles } from './list.ts'
 import { PuzzleForm } from './PuzzleForm.tsx'
 
 type Data = { puzzles: Puzzle[]; schedule: Schedule; catalog: Catalog }
@@ -17,6 +18,8 @@ export function App() {
   const [draft, setDraft] = useState<Puzzle>(emptyPuzzle)
   const [saving, setSaving] = useState(false)
   const [filter, setFilter] = useState('')
+  const [show, setShow] = useState({ assigned: true, past: false })
+  const [today] = useState(() => dateKey(new Date()))
 
   useEffect(() => {
     Promise.all([loadPuzzles(), loadSchedule(), loadCatalog()]).then(([puzzles, schedule, catalog]) => setData({ puzzles, schedule, catalog }), (e) => setError(String(e)))
@@ -71,7 +74,7 @@ export function App() {
     }
   }
 
-  const shown = puzzles.filter((p) => `${p.song} ${p.band} ${p.id}`.toLowerCase().includes(filter.toLowerCase()))
+  const shown = listPuzzles(puzzles, schedule, today, show).filter((p) => `${p.song} ${p.band} ${p.id}`.toLowerCase().includes(filter.toLowerCase()))
 
   return (
     <>
@@ -89,6 +92,14 @@ export function App() {
           <aside>
             <button type="button" className="primary" onClick={() => open(null)}>+ Puzzle nuevo</button>
             <input placeholder="Filtrar" value={filter} onChange={(e) => setFilter(e.target.value)} />
+            <label className="check">
+              <input type="checkbox" checked={show.assigned} onChange={(e) => setShow({ ...show, assigned: e.target.checked })} />
+              Mostrar puzzles asignados
+            </label>
+            <label className="check">
+              <input type="checkbox" checked={show.past} disabled={!show.assigned} onChange={(e) => setShow({ ...show, past: e.target.checked })} />
+              Mostrar puzzles pasados
+            </label>
             {shown.map((p) => (
               <button type="button" key={p.id} className={`item${p.id === editing ? ' on' : ''}`} onClick={() => open(p.id)}>
                 <b>{numbers[p.id] ? `#${numbers[p.id]}` : '—'}</b> {p.song} <small>{p.band}</small>

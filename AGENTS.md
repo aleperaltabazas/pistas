@@ -28,7 +28,7 @@ Juego diario de adivinar música. React + Vite + TypeScript, corre entero en el 
 
 `npm run backoffice` levanta un editor en `http://127.0.0.1:5174` (`backoffice/`, aparte del juego: no se publica en Pages). Lee y escribe directo `public/puzzles.json` y `public/schedule.json` con el mismo formato de a mano (`backoffice/src/format.ts`: un campo por línea y un desafío por línea), así que los diffs de git quedan chicos. El servidor (`backoffice/server.ts`) solo expone esos dos archivos y exige el header `X-Backoffice`.
 
-- **Puzzles:** se elige la canción del catálogo (busca el `trackId` en iTunes y muestra el link al preview), 4 clips con ▶ para probarlos, 3 hints, 3 desafíos con un editor por tipo (`editors.tsx`) y el extra opcional. El id sale de canción-banda (`makeId`) hasta que se lo edita a mano. Las reglas para poder guardar están en `validate.ts`; si se suma un tipo de desafío, agregarlo también ahí, en `challenges.ts` y en `editors.tsx`.
+- **Puzzles:** se elige la canción del catálogo (busca el `trackId` en iTunes y muestra el link al preview), 4 clips con ▶ para probarlos, 3 hints, 3 desafíos con un editor por tipo (`editors.tsx`) y el extra opcional. El id sale de canción-banda (`makeId`) hasta que se lo edita a mano. Las reglas para poder guardar están en `validate.ts`; si se suma un tipo de desafío, agregarlo también ahí, en `challenges.ts` y en `editors.tsx`. La lista va por `#N` (sin fecha al final, `list.ts`) y se puede ocultar los asignados o mostrar los pasados (por defecto, de hoy en adelante).
 - **Calendario:** vista mensual con el puzzle de cada fecha y su `#N`; asignar o quitar guarda de inmediato. Renombrar un id actualiza sus fechas; borrar un puzzle quita las suyas.
 
 ## Reglas del juego

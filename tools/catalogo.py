@@ -197,6 +197,12 @@ DISCOGRAFIAS = {
         (1443518278, "Testosterona", 2005), (1442768655, "?", 2007),
         (503422550, "La Revuelta", 2012), (828856934, "El Baile Interior", 2014),
         (1079503171, "La Nube Rosa", 2016)]),
+    "Rata Blanca": (220147921, [
+        (1728299131, "Rata Blanca", 1988), (1728732426, "Magos, Espadas y Rosas", 1990),
+        (1443273264, "Guerrero del Arco Iris", 1991), (477001908, "Entre el Cielo y el Infierno", 1994),
+        (403430362, "Rata Blanca VII", 1997), (404594349, "El Camino del Fuego", 2002),
+        (280159766, "La Llave de la Puerta Secreta", 2005), (403438852, "El Reino Olvidado", 2008),
+        (1517788919, "Tormenta Eléctrica", 2015)]),
     "Ratones Paranoicos": (201447820, [
         (430564956, "Ratones Paranoicos", 1986), (471648530, "Los Chicos Quieren Rock", 1988),
         (430563389, "Furtivos", 1989), (471659832, "Tómalo o Déjalo", 1990),
