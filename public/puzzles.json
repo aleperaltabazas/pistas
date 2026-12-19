@@ -187,7 +187,7 @@
     "clips": [{ "start": 6.2, "end": 7.7 }, { "start": 12.7, "end": 14.3 }, { "start": 19, "end": 20 }, { "start": 20.6, "end": 25 }],
     "band": "Soda Stereo",
     "song": "Te Hacen Falta Vítaminas",
-    "hints": ["La banda es **argentina**", "Con esta canción **cierra el último recital en vivo**", "«Careces de micronutrientes esenciales»"],
+    "hints": ["La banda es **argentina**", "Un **médico** podría decirte el título de la canción", "«Careces de micronutrientes esenciales»"],
     "bonus": { "type": "trivia", "question": "Al momento de grabar el vídeoclip Gustavo Cerati se encontraba trabajando en...", "options": ["Una farmacia", "Un laboratorio", "Un consultorio médico"], "answer": 1 },
     "puzzles": [
       { "type": "disc", "answer": 321883646, "options": [309452426, 321882453, 321882757, 321883378, 321883646] },
